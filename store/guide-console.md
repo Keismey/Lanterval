@@ -2,7 +2,7 @@
 
 Pour la 1.0 en test fermé. Les réponses à recopier sont dans `console.md`, les textes dans `fr.md` et `en.md`, les images dans `graphismes/`. Compte développeur déjà prêt (comme pour Oxyblox et Pico-Clinic).
 
-**Prochaine étape : 4.3 (Annonces).** Ce qui est déjà fait est rayé, en fin de page.
+**Prochaine étape : 4.9 (Catégorie et coordonnées).** Ce qui est déjà fait est rayé, en fin de page.
 
 Durée totale : environ 1 h la première fois, puis l'examen de Google (de quelques heures à quelques jours).
 
@@ -10,12 +10,6 @@ Durée totale : environ 1 h la première fois, puis l'examen de Google (de quelq
 
 Sur le **Tableau de bord**, section « Configurer votre application », ouvre chaque tâche une par une. Toutes les réponses sont dans `console.md` › « Contenu de l'application ».
 
-3. **Annonces** : Non.
-4. **Classification du contenu** : e-mail du studio, catégorie **Jeu**, puis le questionnaire (tableau « Classification » de `console.md`). **Enregistrer** › **Envoyer**.
-5. **Public cible et contenu** : 13-15, 16-17, 18 et plus. Attrait pour les enfants : Non.
-6. **Applications d'actualités** : Non.
-7. **Sécurité des données** : « Votre application collecte-t-elle ou partage-t-elle des types de données requis ? » **Non** › suivant › **Envoyer**.
-8. **Applications gouvernementales**, **Fonctionnalités financières**, **Santé** : Non / aucune.
 9. **Catégorie de l'application et coordonnées** : **Jeu de rôle**, e-mail du studio, site `https://keismey.github.io/`.
 10. **Fiche Play Store principale** (menu de gauche : Croissance › Présence sur le Store › Fiche principale) :
     - Nom, description courte, description complète : copie depuis `fr.md` ;
@@ -83,7 +77,13 @@ Sur le **Tableau de bord**, section « Configurer votre application », ouvre ch
 
 
 
-### ~~Étape 4 · items 1 et 2~~
+### ~~Étape 4 · items 1 à 8~~
 
 1. ~~**Règles de confidentialité** : `https://keismey.github.io/confidentialite-lanterval.html`.~~
 2. ~~**Informations de connexion** (ex-« Accès à l'application ») : **Non** pour la 1.0. En 1.1, quand la suite deviendra payante, ce sera Oui, avec un accès pour l'examinateur.~~
+3. ~~**Annonces** : Non.~~
+4. ~~**Classification du contenu** : e-mail du studio, catégorie **Jeu**, puis le questionnaire (tableau « Classification » de `console.md`). **Enregistrer** › **Envoyer**.~~
+5. ~~**Public cible et contenu** : 13-15, 16-17, 18 et plus. Attrait pour les enfants : Non.~~
+6. ~~**Applications d'actualités** : Non.~~
+7. ~~**Sécurité des données** : « Votre application collecte-t-elle ou partage-t-elle des types de données requis ? » **Non** › suivant › **Envoyer**.~~
+8. ~~**Applications gouvernementales**, **Fonctionnalités financières**, **Santé** : Non / aucune.~~
