@@ -2,36 +2,9 @@
 
 Pour la 1.0 en test fermé. Les réponses à recopier sont dans `console.md`, les textes dans `fr.md` et `en.md`, les images dans `graphismes/`. Compte développeur déjà prêt (comme pour Oxyblox et Pico-Clinic).
 
-**Prochaine étape : 4.9 (Catégorie et coordonnées).** Ce qui est déjà fait est rayé, en fin de page.
+**Prochaine étape : 6. Release 1.0.0 envoyée en examen le 2 décembre 2026.** Dès l'accord de Google, envoie le lien du test aux testeurs. Ce qui est déjà fait est rayé, en fin de page.
 
 Durée totale : environ 1 h la première fois, puis l'examen de Google (de quelques heures à quelques jours).
-
-## Étape 4 · Configurer l'application (30 min)
-
-Sur le **Tableau de bord**, section « Configurer votre application », ouvre chaque tâche une par une. Toutes les réponses sont dans `console.md` › « Contenu de l'application ».
-
-9. **Catégorie de l'application et coordonnées** : **Jeu de rôle**, e-mail du studio, site `https://keismey.github.io/`.
-10. **Fiche Play Store principale** (menu de gauche : Croissance › Présence sur le Store › Fiche principale) :
-    - Nom, description courte, description complète : copie depuis `fr.md` ;
-    - Icône : `graphismes/icone-512.png` ;
-    - Image de présentation : `graphismes/presentation-1024x500.png` ;
-    - Captures de téléphone : les 7 images de `graphismes/captures-fr/`, dans l'ordre ;
-    - Vidéo : vide (ou le lien YouTube de la bande-annonce si tu la mets en ligne) ;
-    - **Enregistrer**.
-11. **Traduction anglaise** : en haut de la fiche, **Gérer les traductions** › **Ajouter vos propres traductions** › **anglais (États-Unis) – en-US** › copie `en.md`, et les captures de `graphismes/captures-en/` (l'icône et l'image de présentation peuvent rester les mêmes). **Enregistrer**.
-
-## Étape 5 · Lancer le test fermé (10 min)
-
-1. Menu de gauche › **Tester et publier** › **Tests** › **Test fermé** › piste **Alpha** (ou « Closed testing ») › **Gérer la piste**.
-2. Onglet **Pays/régions** › **Ajouter des pays/régions** › sélectionne tout (ou au moins France, Belgique, Suisse, Canada, Royaume-Uni, États-Unis) › **Enregistrer**.
-3. Onglet **Testeurs** › crée ou réutilise ta **liste d'e-mails** de testeurs (celle d'Oxyblox peut resservir) › **Enregistrer**. Copie le **lien pour rejoindre le test sur le Web** : c'est lui que tu enverras aux testeurs.
-4. **Créer une release** :
-   - « Signature d'application Play » : accepte (Google garde la clé finale ; ta `upload.jks` sert seulement à envoyer les mises à jour) ;
-   - **Importer** › `Lanterval-1.0.0.aab` ;
-   - Nom de la release : `1.0.0` (proposé tout seul) ;
-   - Notes de version : colle le bloc FR de `fr.md` entre `<fr-FR>` et `</fr-FR>`, et celui de `en.md` entre `<en-US>` et `</en-US>` (la Console prépare ces balises) ;
-   - **Suivant** › lis les avertissements (un avertissement sur les symboles de débogage est normal et sans conséquence) › **Enregistrer et publier** (ou **Lancer le déploiement en test fermé**).
-5. **Vue d'ensemble de la publication** (menu de gauche) › **Envoyer les modifications pour examen**.
 
 ## Étape 6 · Après l'envoi
 
@@ -77,7 +50,7 @@ Sur le **Tableau de bord**, section « Configurer votre application », ouvre ch
 
 
 
-### ~~Étape 4 · items 1 à 8~~
+### ~~Étape 4 · tout est fait~~
 
 1. ~~**Règles de confidentialité** : `https://keismey.github.io/confidentialite-lanterval.html`.~~
 2. ~~**Informations de connexion** (ex-« Accès à l'application ») : **Non** pour la 1.0. En 1.1, quand la suite deviendra payante, ce sera Oui, avec un accès pour l'examinateur.~~
@@ -87,3 +60,25 @@ Sur le **Tableau de bord**, section « Configurer votre application », ouvre ch
 6. ~~**Applications d'actualités** : Non.~~
 7. ~~**Sécurité des données** : « Votre application collecte-t-elle ou partage-t-elle des types de données requis ? » **Non** › suivant › **Envoyer**.~~
 8. ~~**Applications gouvernementales**, **Fonctionnalités financières**, **Santé** : Non / aucune.~~
+9. ~~**Catégorie de l'application et coordonnées** : **Jeu de rôle**, e-mail du studio, site `https://keismey.github.io/`.~~
+10. ~~**Fiche Play Store principale** (menu de gauche : Croissance › Présence sur le Store › Fiche principale) :~~
+    - ~~Nom, description courte, description complète : copie depuis `fr.md` ;~~
+    - ~~Icône : `graphismes/icone-512.png` ;~~
+    - ~~Image de présentation : `graphismes/presentation-1024x500.png` ;~~
+    - ~~Captures de téléphone : les 7 images de `graphismes/captures-fr/`, dans l'ordre ;~~
+    - ~~Vidéo : vide (ou le lien YouTube de la bande-annonce si tu la mets en ligne) ;~~
+    - ~~**Enregistrer**.~~
+11. ~~**Traduction anglaise** : en haut de la fiche, **Gérer les traductions** › **Ajouter vos propres traductions** › **anglais (États-Unis) – en-US** › copie `en.md`, et les captures de `graphismes/captures-en/` (l'icône et l'image de présentation peuvent rester les mêmes). **Enregistrer**.~~
+
+### ~~Étape 5 · Lancer le test fermé (10 min)~~
+
+1. ~~Menu de gauche › **Tester et publier** › **Tests** › **Test fermé** › piste **Alpha** (ou « Closed testing ») › **Gérer la piste**.~~
+2. ~~Onglet **Pays/régions** › **Ajouter des pays/régions** › sélectionne tout (ou au moins France, Belgique, Suisse, Canada, Royaume-Uni, États-Unis) › **Enregistrer**.~~
+3. ~~Onglet **Testeurs** › crée ou réutilise ta **liste d'e-mails** de testeurs (celle d'Oxyblox peut resservir) › **Enregistrer**. Copie le **lien pour rejoindre le test sur le Web** : c'est lui que tu enverras aux testeurs.~~
+4. ~~**Créer une release** :~~
+   - ~~« Signature d'application Play » : accepte (Google garde la clé finale ; ta `upload.jks` sert seulement à envoyer les mises à jour) ;~~
+   - ~~**Importer** › `Lanterval-1.0.0.aab` ;~~
+   - ~~Nom de la release : `1.0.0` (proposé tout seul) ;~~
+   - ~~Notes de version : colle le bloc FR de `fr.md` entre `<fr-FR>` et `</fr-FR>`, et celui de `en.md` entre `<en-US>` et `</en-US>` (la Console prépare ces balises) ;~~
+   - ~~**Suivant** › lis les avertissements (un avertissement sur les symboles de débogage est normal et sans conséquence) › **Enregistrer et publier** (ou **Lancer le déploiement en test fermé**).~~
+5. ~~**Vue d'ensemble de la publication** (menu de gauche) › **Envoyer les modifications pour examen**. Si la Console demande d'abord la déclaration **Identifiant publicitaire** : **Non** (aucun SDK de pub ni de mesure dans l'appli).~~
