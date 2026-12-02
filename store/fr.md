@@ -31,6 +31,7 @@ PEINT À LA MAIN
 JOUE À TON RYTHME
 • Environ 6 heures pour l'histoire complète, bien plus pour tout finir.
 • Difficulté normale ou mode Histoire, pour qui veut surtout l'aventure.
+• L'acte 1 est gratuit en entier. La suite de l'aventure (actes 2 à 4, Partie+ et Échos) se débloque par un achat unique : pas de pub, pas d'abonnement, pas de monnaie à acheter. Pendant le test, tout est offert.
 • Jouable hors ligne, sans compte, sans pub.
 • Ta sauvegarde reste sur ton téléphone, et tu peux l'exporter sous forme de code.
 • En français et en anglais.
