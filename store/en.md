@@ -31,6 +31,7 @@ HAND-PAINTED
 PLAY AT YOUR OWN PACE
 • About 6 hours for the full story, much more to complete everything.
 • Normal difficulty or Story mode, if you're mostly here for the adventure.
+• Act 1 is entirely free. The rest of the adventure (Acts 2 to 4, New Game+ and the Echoes) unlocks with a single purchase: no ads, no subscription, no currency to buy. During the test, everything is free.
 • Plays offline, no account, no ads.
 • Your save stays on your phone, and you can export it as a code.
 • In English and French.
