@@ -92,6 +92,11 @@ const IMAGES = {
   'pano.ulric': { fichier: 'img/panoramas/ulric.webp', sujet: 'À Forgecendre libérée, Ulric soulève Tobi à bout de bras, les mineurs applaudissent' },
   'pano.serpent': { fichier: 'img/panoramas/serpent.webp', sujet: 'Le Serpent d\'azur enroulé autour d\'un pilier du sanctuaire, le cristal d\'azur au-dessus de l\'autel, les héros et Tavor' },
   'pano.escalier': { fichier: 'img/panoramas/escalier.webp', sujet: 'Au pied de l\'Escalier de brume, Kael pose le pied sur la première marche, les autres héros, Varen et Orvan derrière lui' },
+  // 1.0.1 : placés dans une liste imbriquée (« si » toujours vrai) pour ne pas décaler les numéros de reprise
+  'pano.embuscade': { fichier: 'img/panoramas/embuscade.webp', sujet: 'Dans la grotte, la silhouette encapuchonnée barre le chemin, deux ombres sortent des parois' },
+  'pano.vouivre': { fichier: 'img/panoramas/vouivre.webp', sujet: 'Au cœur du marais, la Vouivre jaillit de l\'eau près de la dernière lanterne' },
+  'pano.epee-aldric': { fichier: 'img/panoramas/epee-aldric.webp', sujet: 'Au matin, dans la forge, Hilde tend l\'épée reforgée d\'Aldric à Kael' },
+  'pano.liss': { fichier: 'img/panoramas/liss.webp', sujet: 'Chez Liss, la grand-mère tient le cerf-volant réparé devant Nev et Varen' },
   'pano.fleur': { fichier: 'img/panoramas/fleur.webp', sujet: 'La fleur-lanterne qui brille au pied de la lanterne de Lanterval, Pia à genoux à côté' },
 
   // ---------- Héros (tournés vers la gauche) ----------

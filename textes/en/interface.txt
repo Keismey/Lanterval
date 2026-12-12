@@ -1217,6 +1217,7 @@ Jump to a step, give gold…
 Gallery in the Codex: see every panorama you have discovered again, full size.
 Reread dialogue: the small button at the top of the text box shows the latest lines.
 Options: normal or large text size. Long dialogue scrolls inside its box as it is written.
+Four new panoramas: the ambush in the cave, the marsh wyvern, the sword reforged by Hilde, Liss welcoming Nev and Varen home.
 ## Version 0.10.6
 Keeper of memories reworked as a bulwark: more HP and Defence, swords and heavy armour. Recall makes them repeat an ally's last technique, with that ally's element; Remembrance strikes the weakness the Codex knows.
 Multi-hit techniques (Flurry, Double shot) now remove at most two guard points per target and per action, and fill Union only once.
