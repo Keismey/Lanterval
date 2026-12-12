@@ -195,11 +195,13 @@ function openCodex(tab) {
     }).join('')}</div>`;
     else if (tab === 'classes') body = classesHtml();
     else if (tab === 'perso') body = persoHtml();
+    else if (tab === 'galerie') body = galerieHtml();
     else body = helpHtml();
     const onglet = (k, nom, neuf) => `<button class="tab txt ${tab === k ? 'on' : ''}" data-t="${k}">${esc(nom)}${neuf ? '<span class="pastille"></span>' : ''}</button>`;
-    const sh = modal('grand', sheetHead(t('menu.codex')) + `<div class="tabs">${onglet('best', t('codex.bestiaire'))}${onglet('classes', t('codex.classes'))}${onglet('perso', t('codex.perso'), persoNouveautes())}${onglet('help', t('aide.titre'))}</div>` + body);
+    const sh = modal('grand', sheetHead(t('menu.codex')) + `<div class="tabs">${onglet('best', t('codex.bestiaire'))}${onglet('classes', t('codex.classes'))}${onglet('perso', t('codex.perso'), persoNouveautes())}${onglet('galerie', t('codex.galerie'))}${onglet('help', t('aide.titre'))}</div>` + body);
     sh.querySelector('#mclose').onclick = closeModal;
     sh.querySelectorAll('[data-t]').forEach(b => b.onclick = () => { tab = b.dataset.t; draw(); });
+    sh.querySelectorAll('.gal-vue[data-pano]').forEach(b => b.onclick = () => voirPanorama(b.dataset.pano));
     // déplier un personnage marque ses infos comme lues : les pastilles s'éteignent, les nouvelles infos restent surlignées
     sh.querySelectorAll('details[data-p]').forEach(d => d.addEventListener('toggle', () => {
       if (!d.open) return;
@@ -211,6 +213,32 @@ function openCodex(tab) {
   };
   draw();
 }
+// galerie (1.0.1) : les panoramas déjà vus, dans l'ordre de l'histoire ; les autres restent cachés
+function galerieHtml() {
+  const L = panoramasListe(), vus = L.filter(x => S.panos && S.panos[x.id]).length;
+  return `<p class="note">${esc(t('codex.galerie.aide', { n: vus, total: L.length }))}</p><div class="galerie">${L.map(x => S.panos && S.panos[x.id]
+    ? `<button class="gal-vue" data-pano="${x.id}" aria-label="${esc(t(x.titre))}"><img alt="" loading="lazy" src="${IMAGES[x.id].fichier}"><span>${esc(t(x.titre))}</span></button>`
+    : `<div class="gal-cache"><span>???</span></div>`).join('')}</div>`;
+}
+// un panorama en grand, par-dessus le Codex ; un appui le referme
+function voirPanorama(id) {
+  const x = panoramasListe().find(p => p.id === id); if (!x) return;
+  const d = document.createElement('div'); d.className = 'gal-plein'; d.setAttribute('role', 'dialog'); d.tabIndex = -1;
+  d.innerHTML = `<img alt="" src="${IMAGES[id].fichier}"><p>${esc(t(x.titre))}</p><span class="go">${esc(t('codex.galerie.fermer'))}</span>`;
+  const fermer = () => { d.remove(); document.removeEventListener('keydown', touche, true); };
+  const touche = e => { if (e.key === 'Escape' || e.key === 'Enter' || e.key === ' ') { e.preventDefault(); e.stopPropagation(); fermer(); } };
+  d.onclick = fermer; document.addEventListener('keydown', touche, true);
+  document.body.appendChild(d); d.focus();
+}
+
+/* ---------- Relire les derniers dialogues (1.0.1) ---------- */
+function openRelire() {
+  const sh = modal('grand', sheetHead(t('relire.titre')) + `<p class="note">${esc(t('relire.aide'))}</p><div class="relu">${RELU.map(b =>
+    `<div class="relu-b ${b.qui ? '' : 'recit'}">${b.qui ? `<div class="relu-qui">${av(b.qui)}<b>${esc(b.nom)}</b></div>` : ''}<p>${html(b.texte)}</p></div>`).join('')}</div>`);
+  sh.querySelector('#mclose').onclick = closeModal;
+  requestAnimationFrame(() => { sh.scrollTop = sh.scrollHeight; });   // la dernière réplique en bas, comme dans une messagerie
+}
+
 // classes débloquées, leurs armes, leurs statistiques et leurs techniques ; les autres restent verrouillées
 function classesHtml() {
   const pct = (k, v) => t('codex.pct', { stat: t('stat.' + k), v: (v > 1 ? '+' : '−') + Math.round(Math.abs(v - 1) * 100) });
@@ -347,6 +375,7 @@ function openOptions(vue) {
       { k: 'lang', ic: 'globe', label: esc(t('options.langue')), sub: esc(t('options.langue.sous')) },
       { k: 'save', ic: 'save', label: esc(t('options.sauvegarde')), sub: esc(t('options.sauvegarde.sous')) },
       { k: 'texte', ic: 'scroll', label: esc(t('options.texte', { v: t('options.texte.' + OPT.texte) })), sub: esc(t('options.texte.sous')) },
+      { k: 'taille', ic: 'taille', label: esc(t('options.taille', { v: t('options.taille.' + OPT.taille) })), sub: esc(t('options.taille.sous')) },
       { k: 'rapide', ic: 'play', label: esc(t(OPT.rapide ? 'options.combats.rapides' : 'options.combats.normaux')), sub: esc(t('options.combats.sous')) },
       { k: 'chrono', ic: 'clock', label: esc(t(OPT.chrono ? 'options.chrono.oui' : 'options.chrono.non')), sub: esc(t('options.chrono.sous')) },
       ...(pleinEcranPossible() ? [{ k: 'plein', ic: 'expand', label: esc(t(document.fullscreenElement ? 'options.plein.quitter' : 'options.plein')), sub: esc(t('options.plein.sous')) }] : []),
@@ -371,6 +400,7 @@ function openOptions(vue) {
     bind(el, o, k => {
       if (k === 'lang') { OPT.lang = LANG === 'fr' ? 'en' : 'fr'; sauverOptions(); choisirLangue(OPT.lang); document.documentElement.lang = LANG; hud(); if (libre) { closeModal(); renderStable(); openOptions(); } else draw(); }
       else if (k === 'texte') { OPT.texte = VITESSES[(VITESSES.indexOf(OPT.texte) + 1) % VITESSES.length]; sauverOptions(); draw(); }
+      else if (k === 'taille') { OPT.taille = OPT.taille === 'grand' ? 'normal' : 'grand'; sauverOptions(); appliquerTaille(); draw(); }
       else if (k === 'rapide') { OPT.rapide = !OPT.rapide; sauverOptions(); draw(); }
       else if (k === 'chrono') { OPT.chrono = !OPT.chrono; sauverOptions(); hud(); draw(); }
       else if (k === 'histoire') { S.histoire = !S.histoire; save(); draw(); }

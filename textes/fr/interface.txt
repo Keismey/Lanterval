@@ -1048,6 +1048,21 @@ Personnages
 == codex.perso.aide
 Les personnages importants de l'histoire : touche un nom pour lire sa fiche. Elle s'enrichit au fil de l'aventure ; une pastille rouge signale une nouveauté.
 
+== codex.galerie
+Galerie
+
+== codex.galerie.aide
+Les panoramas déjà vus dans l'aventure : touche une image pour la revoir en grand. {n} sur {total}.
+
+== codex.galerie.fermer
+Touche pour fermer
+
+== relire.titre
+Relire les dialogues
+
+== relire.aide
+Les dernières répliques, de la plus ancienne à la plus récente.
+
 == codex.classes.aide
 Les classes débloquées et leurs techniques : touche une classe pour la déplier. Une technique de « l'élément du héros » prend l'élément de celui qui l'utilise.
 
@@ -1270,6 +1285,18 @@ instantané
 == options.texte.sous
 Vitesse d'affichage des dialogues
 
+== options.taille
+Taille du texte : {v}
+
+== options.taille.normal
+normale
+
+== options.taille.grand
+grande
+
+== options.taille.sous
+Taille des dialogues
+
 == options.son
 Musique et bruitages
 
@@ -1364,6 +1391,10 @@ Sauter à une étape, donner de l'or…
 # Une ligne par point ; « ## » ouvre une version.
 
 == notes.version
+## Version 1.0.1
+Galerie dans le Codex : revois en grand tous les panoramas déjà découverts.
+Relire les dialogues : le petit bouton en haut du cadre de texte montre les dernières répliques.
+Options : taille du texte normale ou grande. Un long dialogue défile dans son cadre en suivant l'écriture.
 ## Version 0.10.6
 Gardien des souvenirs repensé en rempart : plus de PV et de Défense, épées et armures lourdes. Rappel lui fait refaire la dernière technique d'un allié, avec l'élément de cet allié ; Souvenir frappe la faiblesse que le Codex connaît.
 Les techniques à plusieurs coups (Rafale, Double tir) enlèvent au plus deux points de garde par cible et par action, et ne remplissent l'Union qu'une fois.

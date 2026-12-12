@@ -1,5 +1,11 @@
 # État du projet
 
+## Version 1.0.1 (2026-12-12) : galerie, relire les dialogues, taille du texte
+- Galerie dans le Codex (onglet `galerie`, `galerieHtml`, `voirPanorama` dans moteur/menus.js) : panoramas vus (`S.panos`, noté par l'événement `panorama`), dans l'ordre de l'histoire (`panoramasListe` dans etat.js). Une sauvegarde d'avant retrouve ses panoramas par les dialogues déjà lus (`panoramasVusAvant(S.vus)` dans `migrer`) ; gardés en partie+.
+- Relire les dialogues : les 40 dernières bulles (`RELU` dans recit.js, en mémoire seulement), bouton `#p-relire` en haut du panneau (dès la 2e bulle), fenêtre `openRelire`.
+- Options : taille du texte normale ou grande (`OPT.taille`, classe `texte-grand` sur body). `typeIn` fait défiler le panneau avec l'écriture quand le texte déborde ; un appui pour tout afficher (ou la fin de l'écriture) met le défilement en bas.
+- Panoramas à venir (prompts dans /mnt/project-files/lanterval-panoramas-1-0-1/) : embuscade a1.e6, Vouivre a2.e3, épée reforgée a3.e10, Liss (cerfvolant e4). À ajouter sans décaler les numéros de reprise (dans une liste imbriquée ou en remplaçant un événement par une liste qui le contient).
+
 ## Appli Android et fiche Play Store (2026-11-25, sans changement de version du jeu)
 - `node outils/appli.js DOSSIER` : version appli (sans service worker ni Cloudflare, `window.LV_APPLI`, `android-app/ks-back.js`, ks-studio avec `DIR = 'Lanterval'`, synchro coupée, bug ouvert sur le hub dans le navigateur, pas de bouton « Télécharger le fichier »). `APPLI` (moteur/base.js) : pas de Soutien ni de Hub dans les Options, pas de bouton Plein écran, retour sur l'écran titre = « Quitter Lanterval ? » (`retour.quitter`).
 - `android-app/` (Capacitor `com.keismey.lanterval`, plein écran Android, icônes), workflows « Appli Android » (APK de test sans clé, AAB + APK signés avec `KEYSTORE_BASE64` et `KEYSTORE_PASSWORD`) et « Créer la clé Android (une seule fois) ».
