@@ -99,7 +99,7 @@ ACTES.push({
 
     { id: 'a1.e6', lieu: 'grotte.f', evenements: [
       ['traversee', 'grotte.e', { milieu: [
-        ['dialogue', 'a1.e6.embuscade'],
+        ['si', true, [['panorama', 'pano.embuscade'], ['dialogue', 'a1.e6.embuscade']]],
         ['combat', 'ombre ombre'],
         ['dialogue', 'a1.e6.fuite']
       ] }],

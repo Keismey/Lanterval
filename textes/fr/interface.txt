@@ -1395,6 +1395,7 @@ Sauter à une étape, donner de l'or…
 Galerie dans le Codex : revois en grand tous les panoramas déjà découverts.
 Relire les dialogues : le petit bouton en haut du cadre de texte montre les dernières répliques.
 Options : taille du texte normale ou grande. Un long dialogue défile dans son cadre en suivant l'écriture.
+Quatre nouveaux panoramas : l'embuscade dans la grotte, la Vouivre du marais, l'épée reforgée par Hilde, Liss qui retrouve Nev et Varen.
 ## Version 0.10.6
 Gardien des souvenirs repensé en rempart : plus de PV et de Défense, épées et armures lourdes. Rappel lui fait refaire la dernière technique d'un allié, avec l'élément de cet allié ; Souvenir frappe la faiblesse que le Codex connaît.
 Les techniques à plusieurs coups (Rafale, Double tir) enlèvent au plus deux points de garde par cible et par action, et ne remplissent l'Union qu'une fois.

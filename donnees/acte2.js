@@ -39,7 +39,7 @@ ACTES.push({
         ['combat', 'crapaud follet crapaud'],
         ['dialogue', 'a2.e3.deuxieme.fin']
       ] }],
-      ['dialogue', 'a2.e3.coeur'],
+      ['si', true, [['panorama', 'pano.vouivre'], ['dialogue', 'a2.e3.coeur']]],
       ['combat', 'vouivre', { boss: true, conseil: 'a2.e3.conseil' }],
       ['decor'],
       ['dialogue', 'a2.e3.troisieme'],

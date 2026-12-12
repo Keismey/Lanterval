@@ -639,7 +639,7 @@ const ANNEXES = {
         ['message', 'cerfvolant.e3.message']
       ] },
       { lieu: 'liss', evenements: [
-        ['dialogue', 'cerfvolant.e4.pardon'],
+        ['si', true, [['panorama', 'pano.liss'], ['dialogue', 'cerfvolant.e4.pardon']]],
         ['gagne', 'fildevent'],
         ['dialogue', 'cerfvolant.e4.fin']
       ] }

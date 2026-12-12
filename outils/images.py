@@ -216,6 +216,11 @@ LISTE = [
     ('panorama-mira-hilde.jpg', 'panoramas/mira-hilde.webp', 'decor', {'largeur': 1584}),
     ('panorama-serpent.jpg', 'panoramas/serpent.webp', 'decor', {'largeur': 1584}),
     ('panorama-escalier.jpg', 'panoramas/escalier.webp', 'decor', {'largeur': 1584}),
+    # 1.0.1 (Nano Banana, Keismey) : les dernières scènes sans image
+    ('panorama-embuscade.jpg', 'panoramas/embuscade.webp', 'decor', {'largeur': 1584}),
+    ('panorama-vouivre.jpg', 'panoramas/vouivre.webp', 'decor', {'largeur': 1584}),
+    ('panorama-epee-aldric.jpg', 'panoramas/epee-aldric.webp', 'decor', {'largeur': 1584}),
+    ('panorama-liss.jpg', 'panoramas/liss.webp', 'decor', {'largeur': 1584}),
 ]
 
 

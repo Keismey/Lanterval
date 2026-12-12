@@ -125,7 +125,7 @@ ACTES.push({
       ['dialogue', 'a3.e10.forge'],
       ['perd', 'epee-pere'],
       ['gagne', 'epee-aldric'],
-      ['dialogue', 'a3.e10.epee'],
+      ['si', true, [['panorama', 'pano.epee-aldric'], ['dialogue', 'a3.e10.epee'], ['decor']]],
       ['dialogue', 'a3.e10.nev'],
       ['drapeau', 'charrette'],
       ['dialogue', 'a3.e10.charrette'],
