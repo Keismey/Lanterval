@@ -16,6 +16,9 @@ function hud() {
   $('#hb-inv').onclick = () => openInv('obj'); $('#hb-eq').onclick = () => { if (!B) openParty(); }; $('#hb-cx').onclick = () => openCodex(persoNouveautes() ? 'perso' : 'best'); $('#hb-j').onclick = openJournal; $('#hb-opt').onclick = () => openOptions();
 }
 
+// taille du texte des dialogues (Options, 1.0.1) : normal ou grand
+function appliquerTaille() { document.body.classList.toggle('texte-grand', OPT.taille === 'grand'); }
+
 // Affiche un texte dans le panneau et attend un choix. Renvoie la clé du bouton choisi.
 // o.instant : tout le texte d'un coup, sans l'écrire lettre par lettre (bilans)
 function show(text, o = {}) {
@@ -24,12 +27,14 @@ function show(text, o = {}) {
     const ch = (o.choices || [{ label: esc(t('continuer')), k: 0, ic: 'run' }]).map(x => typeof x === 'string' ? { label: x, ic: 'run' } : x);
     // o.bourse : l'or à côté du nom ; o.court : la réplique tient sur une ligne (un appui la déplie) ; o.acts : classe de la liste
     const bourse = o.bourse ? `<span class="pillv gold">${ic('coin')}${S.gold} ${esc(t('po'))}</span>` : '';
-    p.innerHTML = `${o.title ? `<div class="ptitle">${esc(o.title)}</div>` : ''}${o.who ? `<div class="who ${o.court ? 'court' : ''}">${av(o.portrait)}<div class="who-t"><b>${esc(o.who)}</b>${o.court ? `<div class="ptext ligne">${text}</div>` : ''}</div>${bourse}</div>` : ''}
+    const relire = o.relire && RELU.length > 1 ? `<button class="ibtn relire" id="p-relire" aria-label="${esc(t('relire.titre'))}" title="${esc(t('relire.titre'))}">${ic('histo')}</button>` : '';
+    p.innerHTML = `${relire}${o.title ? `<div class="ptitle">${esc(o.title)}</div>` : ''}${o.who ? `<div class="who ${o.court ? 'court' : ''}">${av(o.portrait)}<div class="who-t"><b>${esc(o.who)}</b>${o.court ? `<div class="ptext ligne">${text}</div>` : ''}</div>${bourse}</div>` : ''}
       ${o.court && o.who ? '' : `<div class="ptext">${text}</div>`}${o.note ? `<p class="note">${o.note}</p>` : ''}${o.tabs ? `<div class="tabs ptabs">${o.tabs.map(x => `<button class="tab txt ${x.cls || ''} ${x.k === o.tab ? 'on' : ''}" data-t="${x.k}">${esc(x.label)}</button>`).join('')}</div>` : ''}<div class="acts ${o.acts || ''}">${btns(ch)}</div>`;
     const ligne = p.querySelector('.ptext.ligne'); if (ligne) ligne.onclick = () => ligne.classList.toggle('ouverte');
     let fini = false;
     const choisir = k => { if (fini) return; fini = true; document.removeEventListener('click', partout); res(k); };
     bind(p, ch, choisir);
+    if (relire) p.querySelector('#p-relire').onclick = openRelire;
     // onglets (boutiques) : renvoie 'tab:<clé>'
     p.querySelectorAll('.ptabs .tab').forEach(b => b.onclick = () => choisir('tab:' + b.dataset.t)); p.scrollTop = 0; hud(); if (!o.instant) typeIn(p);
     // un seul bouton (« Continuer », « Combattre »…) : un appui n'importe où dans la scène ou le texte suffit

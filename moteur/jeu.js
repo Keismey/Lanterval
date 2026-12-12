@@ -239,7 +239,7 @@ function confirmer(cle, oui) {
 
 /* ---------- Démarrage ---------- */
 (async function demarrer() {
-  chargerOptions();
+  chargerOptions(); appliquerTaille();
   const q = new URLSearchParams(location.search).get('lang');
   if (q) { OPT.lang = q; sauverOptions(); }
   await chargerTextes();

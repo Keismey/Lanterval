@@ -654,3 +654,30 @@ img[src^="img/"]{image-rendering:auto!important}
 .cj-stats small{font-weight:700;font-size:11.5px;margin-left:4px}
 .cj-sac{color:var(--gold2);font-weight:600}
 .cj-fiche .ctech b .cj-el{margin-left:2px}
+
+/* 1.0.1 : texte grand (Options), relire les dialogues, galerie des panoramas */
+.texte-grand .ptext{font-size:18.5px;line-height:1.5}
+.texte-grand .ptext.ligne{font-size:16px}
+.texte-grand .who-t b{font-size:16.5px}
+.texte-grand .relu-b p{font-size:18px}
+.panel .relire{position:sticky;top:0;align-self:flex-end;z-index:2;width:34px;height:34px;margin-bottom:-44px;background:var(--surface2);opacity:.85}
+.panel .relire svg{width:17px;height:17px}
+.panel .relire+.ptitle,.panel .relire+.who{padding-right:40px}
+.relu{display:flex;flex-direction:column;gap:8px}
+.relu-b{background:var(--surface2);border:1px solid var(--line);border-radius:14px;padding:10px 12px}
+.relu-b.recit{background:transparent;border-style:dashed}
+.relu-b p{margin:0;line-height:1.5}
+.relu-b p b{color:var(--gold2)}
+.relu-qui{display:flex;align-items:center;gap:8px;margin-bottom:6px}
+.relu-qui .av{width:30px;height:30px;border-radius:9px}
+.galerie{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
+.gal-vue,.gal-cache{position:relative;aspect-ratio:21/9;border-radius:12px;overflow:hidden;border:1px solid var(--line);background:var(--surface2);padding:0}
+.gal-vue{cursor:pointer;color:inherit;font:inherit}
+.gal-vue img{width:100%;height:100%;object-fit:cover;display:block}
+.gal-vue span{position:absolute;left:0;right:0;bottom:0;padding:14px 8px 5px;font-size:11.5px;font-weight:600;text-align:left;line-height:1.25;background:linear-gradient(transparent,rgba(0,0,0,.8));color:#f0e6cc}
+.gal-vue:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.gal-cache{display:grid;place-items:center;color:var(--muted);font-weight:700;border-style:dashed}
+.gal-plein{position:fixed;inset:0;z-index:60;background:rgba(5,6,16,.94);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:16px;cursor:pointer;animation:spIn .25s ease}
+.gal-plein img{max-width:100%;max-height:calc(100% - 70px);object-fit:contain;border-radius:10px;box-shadow:0 10px 40px rgba(0,0,0,.6)}
+.gal-plein p{margin:0;font-family:var(--f-title);font-size:16px;color:#f0e6cc;text-align:center}
+.gal-plein .go{font-size:12px;color:var(--muted)}

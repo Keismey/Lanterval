@@ -92,21 +92,30 @@ function typeIn(root) {
   const k = OPT.texte === 'rapide' ? .4 : 1;
   let i = 0, c = 0, tm;
   const eat = e => { e.preventDefault(); e.stopPropagation(); };
-  const end = () => {
+  // texte plus haut que le cadre (texte grand, petit écran) : le cadre défile avec l'écriture,
+  // et finit en bas quand tout est affiché (fin normale ou appui pour tout afficher)
+  const suivre = vu => {
+    if (root.scrollHeight <= root.clientHeight + 1) return;
+    const r = document.createRange(); r.setStart(vu, vu.nodeValue.length); r.collapse(true);
+    const c = r.getClientRects()[0] || r.getBoundingClientRect(), bas = root.getBoundingClientRect().bottom - 12;
+    if (c && c.bottom > bas) root.scrollTop += c.bottom - bas;
+  };
+  const end = auBout => {
     clearTimeout(tm);
     for (const [vu, cache, v] of morceaux) { vu.nodeValue = v; cache.remove(); }
     document.removeEventListener('pointerdown', skip, true); TW = null;
+    if (auBout && root.scrollHeight > root.clientHeight + 1) root.scrollTop = root.scrollHeight;
   };
   const skip = e => {
-    if (e.target.closest && e.target.closest('#hud,#modal,#ks-dlg')) return;
-    eat(e); end();
+    if (e.target.closest && e.target.closest('#hud,#modal,#ks-dlg,.relire')) return;
+    eat(e); end(true);
     document.addEventListener('click', eat, { capture: true, once: true });
     setTimeout(() => document.removeEventListener('click', eat, true), 500);
   };
   const tick = () => {
-    if (i >= morceaux.length) return end();
+    if (i >= morceaux.length) return end(true);
     const [vu, cache, v] = morceaux[i], ch = v[c++];
-    vu.nodeValue = v.slice(0, c); cache.textContent = v.slice(c);
+    vu.nodeValue = v.slice(0, c); cache.textContent = v.slice(c); suivre(vu);
     if (c >= v.length) { cache.remove(); i++; c = 0; }
     tm = setTimeout(tick, (/[.!?…]/.test(ch) ? 160 : /[,;:]/.test(ch) ? 80 : 20) * k);
   };

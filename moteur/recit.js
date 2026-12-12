@@ -1,6 +1,8 @@
 /* Lanterval · le récit : joue dans l'ordre les événements d'une étape (donnees/acte1.js, annexes.js).
    En mode silencieux (outil de test), seuls les changements d'état sont appliqués : ni texte, ni combat. */
 
+// Les dernières bulles lues (relire les dialogues, 1.0.1) : en mémoire seulement, pas dans la sauvegarde
+const RELU = [], RELU_MAX = 40;
 // Joue les bulles d'un repère. Si le repère contient un choix (« > id : texte »), renvoie l'id choisi.
 async function dialogue(cle, ctx, suite) {
   const L = lignes(cle);
@@ -25,6 +27,8 @@ async function dialogue(cle, ctx, suite) {
     else if (b.bouton) o.choices = [{ label: html(b.bouton), ic: i === dernier && suite === 'combat' ? 'sword' : 'run', cls: i === dernier && suite === 'combat' ? 'main' : '' }];
     else if (i === dernier && suite === 'combat') o.choices = [{ label: esc(t('combattre')), ic: 'sword', cls: 'main' }];
     if (passable && i < dernier) o.choices = [...(o.choices || [{ label: esc(t('continuer')), k: 0, ic: 'run' }]), { k: '__passer', label: esc(t('recit.passer')), ic: 'play', cls: 'ghost' }];
+    RELU.push({ nom: b.qui ? b.nom : null, qui: b.qui || null, titre, texte: b.texte }); if (RELU.length > RELU_MAX) RELU.shift();
+    o.relire = true;
     choix = await show(b.tuto ? encadreTuto(html(b.texte)) : html(b.texte), o);
     if (choix === '__passer') { if (opts.length) { i = dernier - 1; continue; } break; }
   }
@@ -34,7 +38,7 @@ async function dialogue(cle, ctx, suite) {
 
 const EVENEMENTS = {
   async dialogue([cle], ctx, suite) { if (!ctx.silencieux) await dialogue(cle, ctx, suite); },
-  async panorama([id], ctx) { if (!ctx.silencieux) { setDecor(id, { pano: true }); ovc().innerHTML = ''; SON.panorama(id); } },
+  async panorama([id], ctx) { if (S.panos) S.panos[id] = 1; if (!ctx.silencieux) { setDecor(id, { pano: true }); ovc().innerHTML = ''; SON.panorama(id); } },
   async decor(a, ctx) { if (!ctx.silencieux) { SON.ambiance(); setDecor(decorDuLieu(lieuActuel()), { lueur: lueurDuLieu(lieuActuel()) }); ovc().innerHTML = ''; } },
   async rejoint([id]) { join(id); },
   async presente([id], ctx) { if (!ctx.silencieux) await joinCard(id, id === 'kael' ? t('recit.heros') : t('recit.rejoint', { nom: t('parle.' + id) })); },

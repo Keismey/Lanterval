@@ -10,7 +10,7 @@ let B = null;      // le combat en cours
 let busy = false;  // une séquence (dialogue, combat, trajet) est en cours
 
 /* ---------- Options (gardées même si la partie est effacée) ---------- */
-const OPT = { lang: null, texte: 'normal', rapide: false, chrono: false, notes: '', musique: 7, bruitages: 7 };
+const OPT = { lang: null, texte: 'normal', taille: 'normal', rapide: false, chrono: false, notes: '', musique: 7, bruitages: 7 };
 function chargerOptions() { try { Object.assign(OPT, JSON.parse(localStorage.getItem(CLE_OPTIONS) || '{}')); } catch (e) {} }
 function sauverOptions() { try { localStorage.setItem(CLE_OPTIONS, JSON.stringify(OPT)); } catch (e) {} }
 
@@ -20,7 +20,7 @@ function mkC(id) { const h = HEROS[id]; const c = { id, lvl: 1, xp: 0, hp: 0, pp
 function newState() {
   const s = { v: FORMAT, version: VERSION, gold: 40, inv: { herbe: 3, tonique: 1 }, bag: {}, imp: [],
     etapes: [], annexes: {}, f: {}, jobs: ['guerrier'], chars: {}, z: {}, loc: 'lanterval', screen: 'title',
-    best: {}, codex: {}, vus: {}, auto: false, msg: '', plus: 0, fins: 0, auberge: 'lanterval', perso: {}, morceaux: {},
+    best: {}, codex: {}, vus: {}, auto: false, msg: '', plus: 0, fins: 0, auberge: 'lanterval', perso: {}, morceaux: {}, panos: {},
     st: { time: 0, fights: 0, qfights: 0, explores: 0, trav: 0, taps: 0, autoTurns: 0, log: [] } };
   for (const id of ORDRE_HEROS) s.chars[id] = mkC(id);
   for (const id in LIEUX) if (LIEUX[id].type === 'zone' && LIEUX[id].tresors) s.z[id] = mkZ();
@@ -42,6 +42,8 @@ function migrer(s) {
   if (!s.auberge) s.auberge = 'lanterval';
   if (!s.perso) s.perso = {};
   if (!s.morceaux) s.morceaux = {};
+  // 1.0.1 : galerie des panoramas ; une partie d'avant retrouve ceux qu'elle a vus grâce aux dialogues déjà lus
+  if (!s.panos) s.panos = panoramasVusAvant(s.vus || {});
   // une arme réservée à un personnage (heros dans objets.js) retourne au sac si quelqu'un d'autre la porte
   for (const id in s.chars) for (const p of ['arme', 'armure', 'acc']) {
     const c = s.chars[id], e = c.eq && EQUIPEMENT[c.eq[p]];
@@ -59,7 +61,7 @@ function effacerPartie() { try { localStorage.removeItem(CLE); localStorage.remo
 function partiePlus() {
   const old = S, s = newState();
   s.plus = (old.plus || 0) + 1; s.fins = old.fins || 0; s.finVue = old.finVue || 0;
-  s.jobs = [...old.jobs]; s.best = old.best; s.codex = old.codex; s.bag = old.bag; s.vus = old.vus || {};
+  s.jobs = [...old.jobs]; s.best = old.best; s.codex = old.codex; s.bag = old.bag; s.vus = old.vus || {}; s.panos = { ...(old.panos || {}) };
   s.souvenirs = { ...(old.souvenirs || {}) };   // épilogues complets déjà vus, cumulés d'une partie à l'autre
   for (const id of ORDRE_HEROS) { const o = old.chars[id], c = s.chars[id]; c.lvl = o.lvl; c.xp = o.xp; c.job = o.job; c.eq = { ...o.eq }; fullC(c); }
   // les Échos rôdent dès le début : chacun apparaît près de son original une fois celui-ci abattu
@@ -245,4 +247,36 @@ function regionsDu(id) { const r = LIEUX[id].region; return !r ? ['vallee'] : ty
 function regionDe(pos) {
   const [id, c] = pos.split('.'), r = LIEUX[id].region;
   return !r ? 'vallee' : typeof r === 'string' ? r : r[c] || Object.values(r)[0];
+}
+
+/* ---------- Galerie des panoramas (1.0.1) ---------- */
+// Tous les panoramas du jeu dans l'ordre de l'histoire (actes, puis quêtes annexes), avec le titre de leur étape
+// et le dialogue le plus proche dans la même liste d'événements (pour retrouver ceux des parties d'avant).
+let PANOS_LISTE = null;
+function panoramasListe() {
+  if (PANOS_LISTE) return PANOS_LISTE;
+  const L = [], vu = new Set();
+  const parcourir = (evts, titre) => {
+    (evts || []).forEach((ev, i) => {
+      const [type, ...a] = ev;
+      if (type === 'panorama' && !vu.has(a[0]) && IMAGES[a[0]]) {
+        vu.add(a[0]);
+        let cle = null;
+        for (let d = 1; d < evts.length && !cle; d++) for (const j of [i + d, i - d]) if (evts[j] && evts[j][0] === 'dialogue') { cle = evts[j][1]; break; }
+        L.push({ id: a[0], titre, cle });
+      }
+      if (type === 'traversee' && a[1] && a[1].milieu) parcourir(a[1].milieu, titre);
+      if (type === 'choix' && a[1]) for (const k in a[1]) parcourir(a[1][k], titre);
+      if (type === 'si') { parcourir(a[1], titre); parcourir(a[2], titre); }
+    });
+  };
+  const etape = (e, titre) => { if (e.parmi) e.parmi.forEach(m => parcourir(m.evenements, titre)); else parcourir(e.evenements, titre); };
+  for (const a of ACTES) for (const e of a.etapes) etape(e, e.id + '.titre');
+  for (const id in ANNEXES) { parcourir(ANNEXES[id].offre, id + '.titre'); ANNEXES[id].etapes.forEach(e => etape(e, id + '.titre')); }
+  return (PANOS_LISTE = L);
+}
+function panoramasVusAvant(vus) {
+  const p = {};
+  for (const x of panoramasListe()) if (x.cle && vus[x.cle]) p[x.id] = 1;
+  return p;
 }

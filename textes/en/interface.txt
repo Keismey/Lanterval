@@ -891,6 +891,21 @@ Characters
 == codex.perso.aide
 The key characters of the story: tap a name to read their entry. It grows as the adventure goes on; a red dot marks something new.
 
+== codex.galerie
+Gallery
+
+== codex.galerie.aide
+The panoramas you have seen on your journey: tap an image to see it full size. {n} of {total}.
+
+== codex.galerie.fermer
+Tap to close
+
+== relire.titre
+Reread dialogue
+
+== relire.aide
+The latest lines, from oldest to newest.
+
 == codex.classes.aide
 Unlocked classes and their techniques: tap a class to expand it. A technique of “the hero's element” takes the element of whoever uses it.
 
@@ -1095,6 +1110,18 @@ instant
 == options.texte.sous
 Dialogue display speed
 
+== options.taille
+Text size: {v}
+
+== options.taille.normal
+normal
+
+== options.taille.grand
+large
+
+== options.taille.sous
+Dialogue size
+
 == options.son
 Music and sound effects
 
@@ -1186,6 +1213,10 @@ Test mode
 Jump to a step, give gold…
 
 == notes.version
+## Version 1.0.1
+Gallery in the Codex: see every panorama you have discovered again, full size.
+Reread dialogue: the small button at the top of the text box shows the latest lines.
+Options: normal or large text size. Long dialogue scrolls inside its box as it is written.
 ## Version 0.10.6
 Keeper of memories reworked as a bulwark: more HP and Defence, swords and heavy armour. Recall makes them repeat an ally's last technique, with that ally's element; Remembrance strikes the weakness the Codex knows.
 Multi-hit techniques (Flurry, Double shot) now remove at most two guard points per target and per action, and fill Union only once.
