@@ -1843,6 +1843,24 @@ Mettre à jour
 == ef.boss
 Boss
 
+== fin.region
+Nouvelle région
+
+== fin.region.vallee
+La Vallée
+
+== fin.region.cote
+La Côte de Salvent
+
+== fin.region.cendre
+Les Plaines de Cendre
+
+== fin.region.vents
+Les Hauts-Vents
+
+== fin.quete
+Quête accomplie
+
 == st.garde
 Garde
 

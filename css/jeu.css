@@ -843,3 +843,69 @@ img[src^="img/"]{image-rendering:auto!important}
 .einfo:not(.seul) .erow{gap:2px}
 .einfo:not(.seul) .elc{width:15px;height:15px;font-size:8.5px}
 .einfo:not(.seul) .shield{width:15px;height:17px;font-size:9.5px}
+/* ---------- Finitions (moteur/finitions.js) ---------- */
+/* 1. traînée des barres, héros en danger */
+.fin-trainee{position:absolute;top:0;bottom:0;background:rgba(255,255,255,.85);border-radius:0 4px 4px 0;transform-origin:left;box-shadow:0 0 6px #fff;animation:finTrainee 1.4s ease-in both}
+.bar.fin-touche{overflow:visible;animation:finTouche .45s ease-out}
+@keyframes finTouche{0%{box-shadow:0 0 0 2px #fff,0 0 12px 3px rgba(255,255,255,.9)}100%{box-shadow:none}}
+.einfo .bar.fin-touche{transform-origin:center}
+@keyframes finTrainee{0%,40%{transform:scaleX(1);opacity:1}100%{transform:scaleX(0);opacity:.7}}
+.pcard.fin-danger{animation:finDanger 1.1s ease-in-out infinite}
+.pcard.fin-danger .bar:not(.pp){box-shadow:0 0 6px rgba(255,80,80,.8)}
+@keyframes finDanger{50%{border-color:rgba(255,90,90,.9);box-shadow:inset 0 0 12px rgba(255,60,60,.35)}}
+/* 2. jauge d'Union */
+.pips b.fin-neuf{animation:finPip .7s ease-out}
+@keyframes finPip{0%{transform:rotate(45deg) scale(2.2);box-shadow:0 0 18px 6px #fff3c0;background:#fff}100%{transform:rotate(45deg)}}
+.pips.fin-pleine{border-color:var(--gold);animation:finPleine 1.4s ease-in-out infinite}
+@keyframes finPleine{50%{box-shadow:0 0 14px rgba(233,185,73,.75)}}
+.btn.fin-prete{position:relative;overflow:hidden;animation:finPleine 1.4s ease-in-out infinite}
+.btn.fin-prete::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,transparent 35%,rgba(255,240,190,.45) 50%,transparent 65%);background-size:250% 100%;animation:efNiv 1.6s ease-in-out infinite}
+/* 3. enchaînement */
+.chain.fin-n1{color:#fff4cf}.chain.fin-n2{color:#ffd166;border-color:rgba(255,209,102,.6)}.chain.fin-n3{color:#ff8a4c;border-color:rgba(255,138,76,.7);text-shadow:0 0 8px rgba(255,120,60,.7)}
+.chain.fin-monte{animation:finMonte .5s cubic-bezier(.2,1.6,.4,1)}
+@keyframes finMonte{0%{transform:scale(1.7)}100%{transform:none}}
+/* 4. ambiance des lieux */
+.fin-amb{position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:1}
+.fin-amb i{position:absolute;left:var(--x);top:var(--y);border-radius:50%;animation-duration:var(--t);animation-delay:var(--r);animation-iteration-count:infinite;animation-timing-function:linear}
+.fin-neige i{width:calc(4.5px * var(--s));height:calc(4.5px * var(--s));background:#fff;opacity:.9;box-shadow:0 0 3px rgba(255,255,255,.8);animation-name:finNeige}
+@keyframes finNeige{0%{top:-4%;transform:translateX(0)}50%{transform:translateX(16px)}100%{top:104%;transform:translateX(4px)}}
+.fin-lucioles i{width:4px;height:4px;background:#fff3a0;box-shadow:0 0 6px 2px rgba(255,230,120,.8);animation-name:finLuciole;animation-timing-function:ease-in-out}
+@keyframes finLuciole{0%,100%{transform:translate(0,0);opacity:0}25%{opacity:1}50%{transform:translate(18px,-14px);opacity:.3}75%{transform:translate(-8px,-26px);opacity:1}}
+.fin-poussiere i{width:calc(3px * var(--s));height:calc(3px * var(--s));background:rgba(255,236,200,.55);animation-name:finPoussiere;animation-timing-function:ease-in-out}
+@keyframes finPoussiere{0%,100%{transform:translate(0,0);opacity:0}50%{transform:translate(14px,10px);opacity:.8}}
+.fin-brume i{width:70%;height:22%;border-radius:50%;background:radial-gradient(closest-side,rgba(230,235,255,.35),transparent);filter:blur(6px);left:calc(var(--x) - 40%);top:calc(30% + var(--y) * .6);animation-name:finBrume;animation-duration:calc(var(--t) * 2.5);animation-timing-function:ease-in-out}
+@keyframes finBrume{0%,100%{transform:translateX(-12%)}50%{transform:translateX(12%)}}
+.fin-embruns i{width:calc(3px * var(--s));height:calc(3px * var(--s));background:rgba(220,245,255,.85);animation-name:finEmbrun;animation-timing-function:ease-out}
+@keyframes finEmbrun{0%{top:100%;transform:translateX(0);opacity:0}15%{opacity:.9}100%{top:35%;transform:translateX(-40px);opacity:0}}
+.fin-cendres i{width:calc(3px * var(--s));height:calc(3px * var(--s));background:#b8b2ad;opacity:.75;animation-name:finCendre}
+@keyframes finCendre{0%{top:-4%;transform:translateX(0) rotate(0)}50%{transform:translateX(-20px) rotate(180deg)}100%{top:104%;transform:translateX(10px) rotate(360deg)}}
+.fin-braises i{width:calc(3px * var(--s));height:calc(3px * var(--s));background:#ffb347;box-shadow:0 0 5px 1px rgba(255,120,40,.9);animation-name:finBraise}
+@keyframes finBraise{0%{top:102%;transform:translateX(0);opacity:0}10%{opacity:1}100%{top:-4%;transform:translateX(25px);opacity:0}}
+.fin-vent i{width:calc(60px * var(--s));height:1.5px;border-radius:2px;background:linear-gradient(90deg,transparent,rgba(255,255,255,.6),transparent);animation-name:finVent;animation-duration:calc(var(--t) * .45)}
+@keyframes finVent{0%{left:-30%;opacity:0}20%{opacity:1}80%{opacity:1}100%{left:110%;opacity:0}}
+/* 5. nouvelle région */
+.fin-region .ef-boss{background:linear-gradient(90deg,transparent,rgba(10,16,40,.85) 20%,rgba(10,16,40,.85) 80%,transparent);border-color:rgba(233,185,73,.7);animation-duration:3s}
+.fin-region .ef-boss small{color:var(--gold2)}
+.fin-region .ef-boss b{text-shadow:0 0 12px rgba(233,185,73,.7)}
+/* 6. quête accomplie */
+.fin-ruban{position:absolute;left:50%;top:30%;z-index:8;pointer-events:none;transform:translateX(-50%);animation:finRuban 3s ease-out both}
+.fin-ruban div{position:relative;padding:8px 30px;text-align:center;background:linear-gradient(#f6d47c,#c9952f);color:#2a1b00;clip-path:polygon(0 0,100% 0,94% 50%,100% 100%,0 100%,6% 50%);box-shadow:0 4px 18px rgba(0,0,0,.4)}
+.fin-ruban small{display:block;font:800 10px var(--f-ui);letter-spacing:.35em;text-transform:uppercase}
+.fin-ruban b{display:block;font:700 18px var(--f-title);white-space:nowrap}
+@keyframes finRuban{0%{opacity:0;transform:translateX(-50%) scaleX(.1)}12%{opacity:1;transform:translateX(-50%) scaleX(1.06)}18%{transform:translateX(-50%)}85%{opacity:1}100%{opacity:0;transform:translateX(-50%) translateY(-12px)}}
+/* 7. or */
+.pillv.gold.fin-gain{animation:finGain 1.1s ease-out}
+.pillv.gold.fin-perte{animation:finPerteB 1.1s ease-out}
+@keyframes finGain{0%{box-shadow:0 0 0 0 rgba(255,210,90,0)}25%{box-shadow:0 0 0 3px rgba(255,210,90,.9),0 0 18px 6px rgba(255,200,80,.75);border-color:#ffd77a}100%{box-shadow:0 0 0 0 rgba(255,210,90,0)}}
+@keyframes finPerteB{0%{box-shadow:0 0 0 0 rgba(255,80,70,0)}25%{box-shadow:0 0 0 3px rgba(255,90,80,.9),0 0 18px 6px rgba(255,70,60,.7);border-color:#ff6a5a;color:#ffb0a0}100%{box-shadow:0 0 0 0 rgba(255,80,70,0)}}
+/* 8. carte : tracé débloqué */
+.map line.fin-neuf{stroke:#fff6d2;filter:drop-shadow(0 0 3px #ffd77a)}
+.map .node.fin-pop .dot{animation:finPop .7s cubic-bezier(.2,1.6,.4,1)}
+@keyframes finPop{0%{transform:scale(2.4);box-shadow:0 0 18px 8px #ffe9a8}100%{transform:none}}
+/* 9. fondu entre écrans */
+.fin-fondu{animation:finFondu .35s ease-out}
+@keyframes finFondu{0%{opacity:0;filter:brightness(.4)}100%{opacity:1;filter:none}}
+/* 10. portrait de celui qui parle */
+.who .av.fin-parle{animation:finParle .45s cubic-bezier(.2,1.6,.4,1)}
+@keyframes finParle{0%{transform:translateY(6px) scale(.85);box-shadow:0 0 0 0 rgba(233,185,73,0)}60%{box-shadow:0 0 12px 2px rgba(233,185,73,.6)}100%{transform:none;box-shadow:0 0 0 0 rgba(233,185,73,0)}}
+.fin-pointe{position:absolute;width:12px;height:12px;margin:-6px;border-radius:50%;background:#fff8dc;box-shadow:0 0 10px 5px rgba(255,215,120,.85);pointer-events:none;z-index:2}

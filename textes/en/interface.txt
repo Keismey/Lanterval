@@ -1811,6 +1811,24 @@ Update
 == ef.boss
 Boss
 
+== fin.region
+New region
+
+== fin.region.vallee
+The Valley
+
+== fin.region.cote
+The Salvent Coast
+
+== fin.region.cendre
+The Cendre Plains
+
+== fin.region.vents
+The High Winds
+
+== fin.quete
+Quest complete
+
 == st.garde
 Guard
 

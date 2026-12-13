@@ -45,6 +45,7 @@ function renderStable() {
   else if (S.screen === 'map') renderMap();
   else if (LIEUX[lieuActuel()].type === 'village') { S.screen = 'village'; renderVillage(); }
   else { S.screen = 'zone'; renderZone(); }
+  finFondu(); finRegion();
 }
 
 /* ---------- Écran d'accueil et écran titre ----------

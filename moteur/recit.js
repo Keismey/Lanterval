@@ -181,7 +181,7 @@ async function jouerAnnexe(id, silencieux, morceau) {
     delete S.morceaux[id];
   }
   S.annexes[id] = n + 1;
-  if (annexeFinie(id) && !silencieux) { SON.jingle('quete'); logR('journal.log.annexeFinie', { titre: id + '.titre' }); }
+  if (annexeFinie(id) && !silencieux) { SON.jingle('quete'); finQuete(t(id + '.titre')); logR('journal.log.annexeFinie', { titre: id + '.titre' }); }
 }
 
 /* Générique de fin, en plein écran sur le village en paix : les lignes de « generique » apparaissent une à une
