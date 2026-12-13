@@ -373,7 +373,7 @@ async function heroAct(h, a) {
   if (a.type === 'union') {
     B.union = 0; B.streak++; B.inUnion = true;
     bMsg(tx('combat.union.texte'));
-    await unionDebut(aliveH(), aliveE());   // mise en scène seule (moteur/union.js)
+    await unionDebut();   // mise en scène seule (moteur/union.js)
     const lines = []; let total = 0;
     for (const e of aliveE()) for (const m of aliveH()) {
       if (e.hp <= 0) break;
