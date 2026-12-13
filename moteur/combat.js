@@ -45,7 +45,7 @@ function bCards() {
   const el = $('#pcards'); if (!el) return;
   el.innerHTML = B.team.map(h => {
     const s = hs(h);
-    return `<div class="pcard ${B.cur === h ? 'act' : ''} ${h.hp <= 0 ? 'ko' : ''}" data-h="${h.id}"><div class="pc-top">${av(h.id, 'sm')}<div class="pc-n"><b>${esc(nomH(h))}</b><span>${esc(t('classe.' + h.job))}${h.courage > 0 ? ' · ' + esc(t('combat.courage.court')) : ''}${h.rage > 0 ? ' · ' + esc(t('combat.rage.court')) : ''}${h.esquive ? ' · ' + esc(t('combat.esquive.court')) : ''}${h.enchant > 0 ? ' · ' + esc(t('combat.enchant.court')) : ''}${h.saut ? ' · ' + esc(t('combat.saut.court')) : ''}${h.oubli > 0 ? ' · ' + esc(t('combat.oubli.court')) : ''}${ETATS.filter(x => h[x]).map(x => ` · <b class="etat ${x}">${esc(t('etat.' + x + '.court'))}</b>`).join('')}</span></div></div>
+    return `<div class="pcard ${B.cur === h ? 'act' : ''} ${h.hp <= 0 ? 'ko' : ''} ${ETATS.filter(x => h[x]).map(x => 'e-' + x).join(' ')} ${h.hp > 0 ? ['courage', 'rage', 'enchant'].filter(x => h[x] > 0).map(x => 'b-' + x).join(' ') + (h.guard || h.taunt ? ' b-garde' : '') + (B.sceau > 0 ? ' b-sceau' : '') : ''}" data-h="${h.id}" style="--elc:var(--el-${HEROS[h.id].el})">${h.hp > 0 && ETATS.some(x => h[x]) ? '<span class="ef-etat"><i></i><i></i><i></i><i></i><i></i></span>' : ''}<div class="pc-top">${av(h.id, 'sm')}<div class="pc-n"><b>${esc(nomH(h))}</b><span>${esc(t('classe.' + h.job))}${h.courage > 0 ? ' · ' + esc(t('combat.courage.court')) : ''}${h.rage > 0 ? ' · ' + esc(t('combat.rage.court')) : ''}${h.esquive ? ' · ' + esc(t('combat.esquive.court')) : ''}${h.enchant > 0 ? ' · ' + esc(t('combat.enchant.court')) : ''}${h.saut ? ' · ' + esc(t('combat.saut.court')) : ''}${h.oubli > 0 ? ' · ' + esc(t('combat.oubli.court')) : ''}${ETATS.filter(x => h[x]).map(x => ` · <b class="etat ${x}">${esc(t('etat.' + x + '.court'))}</b>`).join('')}</span></div></div>
    <div class="bar ${h.hp / s.hp < .3 ? 'low' : ''}"><i style="width:${h.hp / s.hp * 100}%"></i></div><div class="pc-v"><span>${esc(t('stat.hp'))}</span><b>${h.hp}/${s.hp}</b></div>
    <div class="bar pp"><i style="width:${h.pp / s.pp * 100}%"></i></div><div class="pc-v"><span>${esc(t('stat.pp'))}</span><b>${h.pp}/${s.pp}</b></div></div>`;
   }).join('') + (B.team.length < 3 ? Array(3 - B.team.length).fill(`<div class="pcard empty">${esc(t('combat.vide'))}</div>`).join('') : '');
@@ -110,6 +110,7 @@ async function battle(ids, o) {
   $('#app').classList.add('inb'); SON.combat(ids, o);
   setDecor(decorDuLieu(o.zone || lieuActuel()));
   poserMonstres(B.enemies);
+  effetEntree(B.boss, nomsEnnemis());
   $('#panel').innerHTML = `<div class="pcards" id="pcards"></div><div class="msgline" id="bmsg"></div><div class="cmds" id="bcmd"></div>`;
   bDraw();
   bMsg(o.perdu ? tx('combat.ecrasant') : o.boss ? tx('combat.boss') : esc(t('combat.debut', { noms: nomsEnnemis() })));
@@ -196,6 +197,8 @@ async function ecranVictoire(xp, gold, avant) {
       <div class="vx"><div class="xtrack"><i style="width:${pc(x0, lvl)}%"></i></div><span class="vup"></span></div></div>`).join('')}</div></div>
     <div class="cmds" id="bcmd"></div>`;
   hud(); SON.musique(null); SON.jingle('victoire');
+  const [px, po] = document.querySelectorAll('.vgain .pill');
+  effetCompteur(px, xp, n => t('combat.victoire.xp', { xp: n })); effetCompteur(po, gold, n => t('combat.victoire.or', { or: n }));
   const choix = menu([{ k: 1, ic: 'run', label: esc(t('continuer')), cls: 'wide main' }]);
   // les barres se remplissent ; un niveau gagné remplit la barre, puis elle repart du nouveau niveau
   await wait(250);
@@ -204,7 +207,7 @@ async function ecranVictoire(xp, gold, avant) {
     const bar = row.querySelector('.xtrack>i');
     if (h.lvl === lvl) { bar.style.width = pc(h.xp, h.lvl) + '%'; continue; }
     bar.style.width = '100%';
-    setTimeout(() => { SON.bruitage('niveau'); row.classList.add('up'); row.querySelector('.vlv').textContent = t('combat.victoire.niv', { n: h.lvl }); row.querySelector('.vup').textContent = t('combat.victoire.up', { n: h.lvl }); bar.style.transition = 'none'; bar.style.width = '0%'; void bar.offsetWidth; bar.style.transition = ''; bar.style.width = pc(h.xp, h.lvl) + '%'; }, 650);
+    setTimeout(() => { SON.bruitage('niveau'); row.classList.add('up'); effetNiveau(row); row.querySelector('.vlv').textContent = t('combat.victoire.niv', { n: h.lvl }); row.querySelector('.vup').textContent = t('combat.victoire.up', { n: h.lvl }); bar.style.transition = 'none'; bar.style.width = '0%'; void bar.offsetWidth; bar.style.transition = ''; bar.style.width = pc(h.xp, h.lvl) + '%'; }, 650);
   }
   await choix;
 }
@@ -309,12 +312,12 @@ async function strike(e, els, base, mult, brise = 1.5, corrode = false, aerien =
   await hitFlash(e);
   let line = esc(tag + t('combat.perd', { nom: e.name, n: dmg }));
   if ((weak || corrode) && e.shield <= 0 && !e.broken && e.hp > 0) {
-    e.broken = true; e.next += 50 / e.spd; fx(x, y - 10, esc(t('combat.fx.brise')), 'brk'); SON.bruitage('brise'); if (!B.inUnion) B.union = Math.min(3, B.union + 1);
+    e.broken = true; e.next += 50 / e.spd; effetBrise(e); SON.bruitage('brise'); if (!B.inUnion) B.union = Math.min(3, B.union + 1);
     line += ' ' + tx('combat.brise');
     if (e.air) { e.air = false; line += ' ' + tx('combat.air.chute', { nom: e.name }); }
     if (e.charged) { e.charged = false; line += ' ' + tx('combat.charge.annulee'); }
   }
-  if (e.hp <= 0) { e.dying = true; SON.bruitage('vaincu'); line += ' ' + esc(t(MONSTRES[e.id].f ? 'combat.vaincue' : 'combat.vaincu', { nom: e.name })); bOverlay(); await wait(200); e.dying = false; }
+  if (e.hp <= 0) { e.dying = true; SON.bruitage('vaincu'); effetMort(e); line += ' ' + esc(t(MONSTRES[e.id].f ? 'combat.vaincue' : 'combat.vaincu', { nom: e.name })); bOverlay(); await wait(450); e.dying = false; }
   bOverlay();
   return line;
 }
@@ -490,12 +493,13 @@ async function atterrir(h) {
 // renvoie les dégâts, ou null si le héros a esquivé
 async function dmgHero(c, raw) {
   const s = hs(c);
-  if (c.esquive) { c.esquive = false; SON.bruitage('rate'); bCards(); heroFx(c, esc(t('combat.esquive.court')), 'heal'); await wait(160); return null; }
+  if (c.esquive) { c.esquive = false; bCards(); effetEsquive(c); heroFx(c, esc(t('combat.esquive.court')), 'heal'); await wait(160); return null; }
   let d = Math.max(1, Math.round((raw - s.def * (c.rage > 0 ? .7 : 1) * (c.taunt ? .9 : .6)) * rnd(.9, 1.1)));
   if (c.guard) d = Math.max(1, Math.round(d / 2));
   if (B.wall && B.wall.hp > 0) d = Math.max(1, Math.round(d / 2));
   if (B.sceau > 0) d = Math.max(1, Math.round(d * 2 / 3));
-  c.hp = Math.max(0, c.hp - d); bCards(); heroFx(c, d, ''); SON.bruitage(c.hp ? 'recu' : 'ko'); await hitFlash(c);
+  if (B.cur && B.cur.isEnemy) effetAssaut(B.cur);
+  c.hp = Math.max(0, c.hp - d); bCards(); heroFx(c, d, ''); SON.bruitage(c.hp ? 'recu' : 'ko'); effetCoupRecu(c, d, s.hp); if (!c.hp) effetKO(c); await hitFlash(c);
   return d;
 }
 
@@ -582,6 +586,7 @@ async function enemyAct(e) {
   const fort = capacite(e, 'fort'), coup = fort && Math.random() < fort.chance;
   const dbl = capacite(e, 'double'), fois = !coup && dbl && !(dbl.garde && e.broken) && Math.random() < dbl.chance ? 2 : 1;
   const drain = capacite(e, 'drain'), mord = !coup && fois === 1 && drain && Math.random() < drain.chance;
+  if (coup) effetCoupFort();
   const lignes = [];
   for (let i = 0; i < fois; i++) {
     const vivants = aPortee(); if (!vivants.length) break;

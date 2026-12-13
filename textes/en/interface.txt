@@ -1807,3 +1807,6 @@ A new version of Lanterval is available on the Play Store. Update the game to ke
 
 == maj.bouton
 Update
+
+== ef.boss
+Boss

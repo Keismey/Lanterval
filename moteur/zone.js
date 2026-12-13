@@ -116,7 +116,7 @@ async function explore(id) {
   if (fixe) {
     z.streak = 0;
     const f = pick(reste);
-    recompense(f); z.found.push(f.id); SON.bruitage('trouve');
+    recompense(f); z.found.push(f.id); SON.bruitage('trouve'); effetTresor();
     ovc().innerHTML = zoneOverlay(id);
     await show(`<span class="tag ${f.type === 'lieu' ? 'lieu' : ''}">${esc(t('zone.tag.' + f.type))}</span><b>${esc(t(`${id}.${f.id}.nom`))}</b><br>${tx(`${id}.${f.id}.texte`)}`, { title: nomLieu(id) });
     logR('journal.log.decouverte', { lieu: 'lieu.' + id + '.nom', nom: `${id}.${f.id}.nom`, p: pct(id) });
