@@ -119,7 +119,7 @@ const SON = (() => {
     ouvre: () => note([420, 840], .09, 'triangle', .13),
     ferme: () => note([760, 380], .08, 'triangle', .11),
     erreur: () => { note(196, .08, 'square', .06); note(165, .12, 'square', .06, .09); },
-    coup: () => { souffle([2400, 500], .1, 'bandpass', .5, 0, 1.2); note([150, 55], .12, 'sine', .45); },
+    coup: () => { souffle([2400, 400], .14, 'bandpass', .55, 0, 1.2); note([150, 45], .18, 'sine', .55); },
     faiblesse: () => { souffle([3000, 600], .12, 'bandpass', .55, 0, 1.2); note([180, 60], .14, 'sine', .5); note(1568, .18, 'triangle', .16, .02); note(2093, .22, 'triangle', .12, .07); },
     resiste: () => { souffle(380, .12, 'lowpass', .45); note([110, 70], .1, 'sine', .25); },
     brise: () => { souffle(5000, .35, 'highpass', .35); [2637, 3136, 3951, 4699].forEach((f, i) => note(f, .4 - i * .05, 'sine', .1, i * .025)); note([200, 60], .2, 'sine', .4); },
@@ -134,13 +134,21 @@ const SON = (() => {
     elE: () => { for (let i = 0; i < 4; i++) note([300 + i * 90, 900 + i * 150], .09, 'sine', .2, i * .07); souffle(1500, .35, 'lowpass', .12); },
     elV: () => souffle([500, 3200], .45, 'bandpass', .4, 0, 3, .12),
     unionImpact: () => { note([120, 32], .9, 'sine', .7); souffle([1800, 90], .8, 'lowpass', .6, 0, 1, .005); note([2400, 300], .25, 'triangle', .08); },
+    // coup de sort : pas de « paf » sourd, un éclat cristallin et un souffle qui s'ouvre
+    coupMag: () => { souffle([700, 5000], .28, 'bandpass', .32, 0, 3, .01); note([1320, 660], .3, 'sine', .14); note([1980, 990], .25, 'triangle', .06, .02); note([220, 110], .2, 'sine', .22); },
+    faiblesseMag: () => { souffle([700, 5000], .3, 'bandpass', .36, 0, 3, .01); note([220, 110], .2, 'sine', .25); note(1568, .3, 'sine', .14, .03); note(2349, .35, 'sine', .1, .09); note(3136, .3, 'sine', .06, .14); },
+    // coup d'arme simple : plus sec et plus métallique que le choc lourd des techniques physiques
+    coupLame: () => { souffle([4200, 900], .09, 'bandpass', .45, 0, 1.4); note([260, 90], .08, 'sine', .3); note(2900, .07, 'square', .025, .01); },
+    lame: () => souffle([5200, 1800], .12, 'highpass', .28, 0, 1.5, .01),
+    sort: () => { arpege([659, 880, 1175], .05, .3, 'sine', .07); souffle([600, 3000], .3, 'bandpass', .12, 0, 2, .15); },
     union: () => { arpege([392, 523, 659, 784], .04, .5, 'sawtooth', .05); souffle([800, 4000], .5, 'bandpass', .2, 0, 1, .1); },
     or: () => { note(1568, .07, 'square', .06); note(2093, .2, 'square', .06, .06); },
     trouve: () => arpege([784, 988, 1175, 1568], .07, .3, 'triangle', .13),
     palier: () => { arpege([523, 659, 784, 1047, 1319], .08, .5, 'triangle', .13); note(2093, .8, 'sine', .07, .4); },
     niveau: () => { arpege([523, 659, 784], .07, .2, 'square', .06); [1047, 1319, 1568].forEach(f => note(f, .7, 'triangle', .1, .24)); },
     // jingles : de courtes phrases jouées par-dessus la musique, qui s'efface un instant
-    victoire: () => { cuivre([[523, 0, .1], [523, .12, .1], [523, .24, .1], [523, .36, .3], [415, .7, .3], [466, 1.02, .3], [523, 1.34, .25], [466, 1.62, .1], [523, 1.74, 1.1]]); accord([262, 330, 392], 1.74, 1.2); harpe([1047, 1319, 1568, 2093], 1.8, .06); },
+    // fanfare originale de Lanterval (1.0.2) : remplace l'ancienne, trop proche de la fanfare de victoire d'un autre jeu
+    victoire: () => { cuivre([[523, 0, .11], [784, .14, .11], [659, .28, .11], [1047, .42, .4], [880, .92, .13], [988, 1.08, .13], [1047, 1.24, .13], [1175, 1.4, .2], [1047, 1.64, 1.05]]); accord([262, 330, 392], 1.64, 1.2); note(131, 1.3, 'triangle', .07, 1.64, .02); harpe([1047, 1319, 1568, 2093], 1.7, .06); },
     defaite: () => { flute([[440, 0, .5], [415, .5, .5], [392, 1, .5], [330, 1.5, 1.4]]); accord([220, 262, 330], 1.5, 1.6, .05); },
     quete: () => { harpe([523, 659, 784, 1047, 1319, 1568, 2093], 0, .05); cuivre([[784, .4, .25], [1047, .66, .25], [988, .92, .2], [1047, 1.12, 1]]); accord([523, 659, 784], 1.12, 1.2); },
     objet: () => { harpe([587, 740, 880, 1175, 1480, 1760, 2349], 0, .045); note(2349, 1.4, 'sine', .08, .4, .05); note(2960, 1.2, 'sine', .05, .5, .05); accord([587, 740, 880], .35, 1.3, .05); },
