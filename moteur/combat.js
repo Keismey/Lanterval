@@ -319,7 +319,7 @@ async function strike(e, els, base, mult, brise = 1.5, corrode = false, aerien =
     if (e.air) { e.air = false; line += ' ' + tx('combat.air.chute', { nom: e.name }); }
     if (e.charged) { e.charged = false; line += ' ' + tx('combat.charge.annulee'); }
   }
-  if (e.hp <= 0 && B.boss && !aliveE().length && !MONSTRES[e.id].fin) { e.dying = true; await finCoupFinal(e); line += ' ' + esc(t(MONSTRES[e.id].f ? 'combat.vaincue' : 'combat.vaincu', { nom: e.name })); e.dying = false; }
+  if (e.hp <= 0 && B.boss && !aliveE().length && !MONSTRES[e.id].fin) { e.dying = true; await finBarreVide(e); await finCoupFinal(e); line += ' ' + esc(t(MONSTRES[e.id].f ? 'combat.vaincue' : 'combat.vaincu', { nom: e.name })); e.dying = false; }
   else if (e.hp <= 0) { e.dying = true; SON.bruitage('vaincu'); effetMort(e); line += ' ' + esc(t(MONSTRES[e.id].f ? 'combat.vaincue' : 'combat.vaincu', { nom: e.name })); bOverlay(); await wait(450); e.dying = false; }
   bOverlay();
   return line;
