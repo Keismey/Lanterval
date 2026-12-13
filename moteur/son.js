@@ -142,8 +142,6 @@ const SON = (() => {
     unionPip: () => { note(1760, .12, 'sine', .1); note(2637, .2, 'sine', .07, .05); souffle(7000, .2, 'highpass', .06, .02); },
     chaine: () => { note([660, 990], .12, 'triangle', .1); note(1320, .15, 'sine', .06, .06); },
     region: () => { [262, 392, 523].forEach(f => note(f, 1.6, 'triangle', .07, 0, .25)); note(784, 1.2, 'sine', .06, .35, .2); souffle([300, 1200], 1.2, 'bandpass', .08, 0, 1, .4); },
-    pieces: () => { for (let i = 0; i < 4; i++) { note(1900 + i * 120, .06, 'square', .035, .25 + i * .06); note(2800 + i * 90, .08, 'sine', .04, .26 + i * .06); } },
-    depense: () => { for (let i = 0; i < 3; i++) note(1700 - i * 150, .06, 'square', .03, i * .05); },
     trace: () => { souffle([800, 2500], 1.3, 'bandpass', .05, 0, 2, .3); note(1047, .5, 'sine', .05, 1.3); note(1568, .6, 'sine', .05, 1.38); },
     malus: () => { arpege([622, 523, 415], .07, .25, 'triangle', .09); souffle([1200, 300], .3, 'lowpass', .1); },
     entree: () => { souffle([300, 4000], .35, 'bandpass', .35, 0, 1.5, .02); note([660, 1320], .2, 'triangle', .08); },

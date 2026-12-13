@@ -4,16 +4,20 @@
    9 fondu entre les écrans · 10 portrait de celui qui parle. */
 
 /* ---------- 1. Barres de PV : traînée blanche, héros en danger ---------- */
-const FIN_PV = {};
+const FIN_PV = {}, FIN_TR = {};
 function finBarres() {
   if (!B) return;
+  // les cadres sont redessinés souvent : la traînée en cours est remise à chaque fois, là où elle en était
   const voir = (cle, bar, pct) => {
     if (!bar) return;
-    const avant = FIN_PV[cle]; FIN_PV[cle] = pct;
-    if (avant === undefined || avant <= pct + .5) return;
-    const tr = document.createElement('b'); tr.className = 'fin-trainee';
-    tr.style.left = pct + '%'; tr.style.width = (avant - pct) + '%';
-    bar.appendChild(tr); setTimeout(() => tr.remove(), 1100);
+    const avant = FIN_PV[cle], now = performance.now(); FIN_PV[cle] = pct;
+    if (avant !== undefined && avant > pct + .5) { const tr = FIN_TR[cle]; FIN_TR[cle] = { de: tr && now - tr.t0 < 1400 ? Math.max(tr.de, avant) : avant, a: pct, t0: now }; efRelance(bar, 'fin-touche'); }
+    const tr = FIN_TR[cle]; if (!tr) return;
+    const ecoule = now - tr.t0; if (ecoule >= 1400) { delete FIN_TR[cle]; return; }
+    bar.querySelectorAll('.fin-trainee').forEach(x => x.remove());
+    const b = document.createElement('b'); b.className = 'fin-trainee';
+    b.style.left = tr.a + '%'; b.style.width = (tr.de - tr.a) + '%'; b.style.animationDelay = -ecoule + 'ms';
+    bar.appendChild(b); setTimeout(() => b.remove(), 1400 - ecoule);
   };
   B.team.forEach(h => {
     const c = document.querySelector(`.pcard[data-h="${h.id}"]`); if (!c) return;
@@ -42,7 +46,7 @@ function finMeta() {
   }
   FIN_CHAINE = B.streak;
 }
-function finCombatDebut() { FIN_UNION = 0; FIN_CHAINE = 0; for (const k in FIN_PV) delete FIN_PV[k]; }
+function finCombatDebut() { FIN_UNION = 0; FIN_CHAINE = 0; for (const k in FIN_PV) delete FIN_PV[k]; for (const k in FIN_TR) delete FIN_TR[k]; }
 
 /* ---------- 4. Ambiance des lieux : de légères particules sur le décor ---------- */
 const AMBIANCES = {
@@ -81,27 +85,13 @@ function finQuete(titre) {
   efGerbe(50, 42, '#ffd77a', 22, { force: 1.2 });
 }
 
-/* ---------- 7. Or : les pièces volent vers la bourse, le compteur défile ---------- */
+/* ---------- 7. Or : halo qui pulse sur la bourse, doré au gain, rouge à la dépense ---------- */
 let FIN_OR = null;
 function finOr() {
   const p = document.querySelector('#hud .pillv.gold'); if (!p || !S) return;
   const avant = FIN_OR; FIN_OR = S.gold;
   if (avant === null || avant === S.gold) return;
-  const n = p.childNodes[1]; if (!n || n.nodeType !== 3) return;
-  const gain = S.gold > avant, t0 = performance.now(), dur = 650, fin = S.gold;
-  const pas = now => { const k = Math.min(1, (now - t0) / dur); if (FIN_OR !== fin) return; n.textContent = Math.round(avant + (fin - avant) * (1 - Math.pow(1 - k, 3))); if (k < 1) requestAnimationFrame(pas); };
-  n.textContent = avant; requestAnimationFrame(pas);
-  p.classList.remove('fin-gain', 'fin-perte'); void p.offsetWidth; p.classList.add(gain ? 'fin-gain' : 'fin-perte');
-  const app = $('#app').getBoundingClientRect(), r = p.getBoundingClientRect(), bx = r.left + 16 - app.left, by = r.top + r.height / 2 - app.top;
-  const sx = app.width / 2, sy = app.height * .42, nb = Math.min(8, 3 + Math.floor(Math.abs(fin - avant) / 20));
-  for (let i = 0; i < nb; i++) {
-    const c = document.createElement('i'); c.className = 'fin-piece';
-    const [x0, y0, x1, y1] = gain ? [sx + rnd(-40, 40), sy + rnd(-20, 20), bx, by] : [bx, by, bx + rnd(-30, 50), by + rnd(60, 110)];
-    c.style.cssText = `left:${x0}px;top:${y0}px;--dx:${x1 - x0}px;--dy:${y1 - y0}px;animation-delay:${i * 55}ms`;
-    if (!gain) c.classList.add('perte');
-    $('#app').appendChild(c); setTimeout(() => c.remove(), 900 + i * 55);
-  }
-  SON.bruitage(gain ? 'pieces' : 'depense');
+  efRelance(p, S.gold > avant ? 'fin-gain' : 'fin-perte');
 }
 
 /* ---------- 8. Carte : le chemin débloqué se dessine (sans bloquer : on peut partir tout de suite) ---------- */
