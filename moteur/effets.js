@@ -61,11 +61,6 @@ function effetCompteur(el, fin, fmt) {
   requestAnimationFrame(pas);
 }
 function effetNiveau(row) { if (!row) return; const r = row.getBoundingClientRect(), p = $('#panel').getBoundingClientRect(); animPose(`<div class="ef-niv"></div>`, 1200, row); efGerbe(12, 50, '#ffd77a', 16, { haut: true, ou: row }); }
-// 13. trésor trouvé en exploration
-function effetTresor() {
-  animPose(`<div class="ef-tresor"><span>${ic('bag')}</span></div>`, 1300);
-  efGerbe(50, 45, '#ffd77a', 22, { force: 1.3 });
-}
 
 /* ---------- États, bonus et malus ---------- */
 // Deux cases fixes par héros et par monstre : bonus (dorée) et malus (violette). Une seule chose : son icône ;
