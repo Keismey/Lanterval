@@ -720,11 +720,11 @@ img[src^="img/"]{image-rendering:auto!important}
 .a-lame.l2{animation-delay:.07s}
 @keyframes aLame{0%{opacity:1;transform:rotate(var(--r)) scaleX(0) translateX(-40%)}45%{opacity:1;transform:rotate(var(--r)) scaleX(1)}100%{opacity:0;transform:rotate(var(--r)) scaleX(1) scaleY(.15)}}
 /* technique physique : grand coup épais et onde de choc de la couleur de l'élément */
-.a-phys{width:110px;height:110px;margin:-55px 0 0 -55px;clip-path:polygon(100% 50%,73% 56%,93% 75%,71% 71%,75% 93%,56% 73%,50% 100%,42% 79%,25% 93%,33% 67%,7% 75%,21% 58%,0% 50%,27% 44%,7% 25%,29% 29%,25% 7%,44% 27%,50% 0%,58% 21%,75% 7%,67% 33%,93% 25%,79% 42%);background:radial-gradient(circle,#fff 0 22%,var(--c) 46%,color-mix(in srgb,var(--c) 60%,#000) 75%);filter:drop-shadow(0 0 10px var(--c));animation:aPhys .36s cubic-bezier(.2,1.6,.4,1) both}
-.a-phys.coeur{width:60px;height:60px;margin:-30px 0 0 -30px;background:radial-gradient(circle,#fff 0 40%,#fff8 70%);rotate:15deg;animation-duration:.24s}
-@keyframes aPhys{0%{opacity:1;transform:scale(.2)}40%{opacity:1;transform:scale(1.15)}100%{opacity:0;transform:scale(1.3)}}
-.a-choc{width:30px;height:30px;margin:-15px 0 0 -15px;border-radius:50%;border:5px solid var(--c);box-shadow:0 0 16px var(--c),inset 0 0 10px var(--c);animation:aChoc .45s ease-out .03s both}
-@keyframes aChoc{from{transform:scale(.3);opacity:1}to{transform:scale(5);opacity:0}}
+.a-phys{width:68px;height:68px;margin:-34px 0 0 -34px;mix-blend-mode:screen;clip-path:polygon(100% 50%,73% 56%,93% 75%,71% 71%,75% 93%,56% 73%,50% 100%,42% 79%,25% 93%,33% 67%,7% 75%,21% 58%,0% 50%,27% 44%,7% 25%,29% 29%,25% 7%,44% 27%,50% 0%,58% 21%,75% 7%,67% 33%,93% 25%,79% 42%);background:radial-gradient(circle,#fffc 0 18%,color-mix(in srgb,var(--c) 75%,transparent) 42%,color-mix(in srgb,var(--c) 25%,transparent) 72%);filter:drop-shadow(0 0 6px var(--c));animation:aPhys .36s cubic-bezier(.2,1.6,.4,1) both}
+.a-phys.coeur{width:34px;height:34px;margin:-17px 0 0 -17px;background:radial-gradient(circle,#fffa 0 35%,#fff4 70%);rotate:15deg;animation-duration:.24s}
+@keyframes aPhys{0%{opacity:.8;transform:scale(.2)}40%{opacity:.75;transform:scale(1.1)}100%{opacity:0;transform:scale(1.25)}}
+.a-choc{width:26px;height:26px;margin:-13px 0 0 -13px;border-radius:50%;border:3px solid var(--c);opacity:.8;box-shadow:0 0 16px var(--c),inset 0 0 10px var(--c);animation:aChoc .45s ease-out .03s both}
+@keyframes aChoc{from{transform:scale(.3);opacity:.8}to{transform:scale(4);opacity:0}}
 /* sort : cercle magique au sol, colonne de lumière, éclat */
 .a-cercle{width:120px;height:120px;margin:-60px 0 0 -60px;border-radius:50%;border:2px solid var(--c);background:repeating-conic-gradient(from 0deg,color-mix(in srgb,var(--c) 70%,transparent) 0 6deg,transparent 6deg 30deg);-webkit-mask:radial-gradient(circle,transparent 52%,#000 54%,#000 70%,transparent 72%,transparent 82%,#000 84%);mask:radial-gradient(circle,transparent 52%,#000 54%,#000 70%,transparent 72%,transparent 82%,#000 84%);box-shadow:0 0 18px var(--c);animation:aCercle .9s ease-out both}
 @keyframes aCercle{0%{opacity:0;transform:scaleY(.35) rotate(0) scale(.4)}25%{opacity:1;transform:scaleY(.35) rotate(60deg) scale(1)}75%{opacity:1}100%{opacity:0;transform:scaleY(.35) rotate(180deg) scale(1.1)}}
