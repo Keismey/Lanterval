@@ -285,7 +285,7 @@ async function heroCommand(h) {
 }
 
 /* ---------- Coups et effets ---------- */
-function heroFx(h, texte, cls) { if (cls === 'heal') SON.bruitage(/^\+\d+$/.test(texte) ? 'soin' : 'bonus'); const c = document.querySelector(`.pcard[data-h="${h.id}"]`); if (!c) return; const d = document.createElement('div'); d.className = 'fnum ' + (cls || ''); d.innerHTML = texte; c.appendChild(d); setTimeout(() => d.remove(), 1000); }
+function heroFx(h, texte, cls) { if (cls === 'heal') SON.bruitage(/^\+\d+$/.test(texte) ? 'soin' : 'bonus'); if (cls === 'heal' && /^\+\d+/.test(texte)) animSoin(h, /^\+\d+ /.test(texte)); const c = document.querySelector(`.pcard[data-h="${h.id}"]`); if (!c) return; const d = document.createElement('div'); d.className = 'fnum ' + (cls || ''); d.innerHTML = texte; c.appendChild(d); setTimeout(() => d.remove(), 1000); }
 // corrode (Corrosion de l'Alchimiste) : enlève un point de garde même sans faiblesse ; aerien : touche un monstre en l'air (Saut)
 // technique à plusieurs coups sur la même cible (0.10.6) : deux points de garde au plus (garde) et une seule charge
 // d'Union pour la faiblesse (union) par cible et par action
@@ -301,7 +301,10 @@ async function strike(e, els, base, mult, brise = 1.5, corrode = false, aerien =
   if (e.broken) m *= brise;
   const dmg = Math.max(1, Math.round(base * rnd(.9, 1.1) * m));
   e.hp = Math.max(MONSTRES[e.id].intouchable || MONSTRES[e.id].fin ? 1 : 0, e.hp - dmg);
-  const [x, y] = epos(e); fx(x, y, dmg, cls); SON.bruitage(weak ? 'faiblesse' : res ? 'resiste' : 'coup');
+  await animCoup(e);   // animation du coup (anims.js)
+  const [x, y] = epos(e); fx(x, y, dmg, cls);
+  const sonMag = B.anim && B.anim.genre === 'mag' && !B.inUnion, sonLame = B.anim && B.anim.genre === 'lame';
+  SON.bruitage(weak ? (sonMag ? 'faiblesseMag' : 'faiblesse') : res ? 'resiste' : sonMag ? 'coupMag' : sonLame ? 'coupLame' : 'coup');
   for (const x of els) if ('TFEV'.includes(x)) { SON.bruitage('el' + x); break; }
   await hitFlash(e);
   let line = esc(tag + t('combat.perd', { nom: e.name, n: dmg }));
@@ -360,7 +363,7 @@ async function heroAct(h, a) {
     if (it.el) {
       if (c.hp <= 0) { const al = aliveE(); if (!al.length) return .8; a.t = pick(al); }
       const mult = 1 + .15 * Math.min(B.streak, 3); B.streak++;
-      const l = await strike(a.t, [it.el], it.degats * plus, mult);
+      B.anim = { genre: 'mag', el: it.el }; const l = await strike(a.t, [it.el], it.degats * plus, mult); B.anim = null;
       bMsg(esc(t('combat.fiole', { nom: nm, objet: t('objet.' + a.it) })) + ' ' + l); bDraw(); await wait(600); return .8;
     }
     const cs = hs(c);
@@ -456,6 +459,7 @@ async function heroAct(h, a) {
   // affinité : technique d'un élément fixe qui est aussi celui du héros
   const aff = sk.el && sk.el.length === 1 && 'LTFEV'.includes(sk.el) && sk.el === HEROS[qui.id].el && a.sk !== 'attaque' ? AFFINITE : 1;
   const cibles = sk.cible === 'tous' ? aliveE() : sk.cible === 'hasard2' ? [null, null] : Array(sk.coups || 1).fill(a.t);
+  B.anim = { genre: a.sk === 'attaque' ? 'lame' : sk.type === 'phys' && !sk.mixte ? 'phys' : 'mag', el: (els[0] || 'L') };
   const touches = new Map();
   for (let e of cibles) {
     if (!e) { const al = aliveE(); if (!al.length) break; e = pick(al); }
@@ -471,6 +475,7 @@ async function heroAct(h, a) {
   // Corsaire : vole parfois en frappant
   if (pirate && sk.type === 'phys' && a.t && a.t.hp > 0 && !a.t.vole && Math.random() < .3) lines.push(voler(a.t, true));
   bMsg(esc(nomT) + (mult > 1 ? ' ' + esc(t('combat.chaine.court', { m: mult.toFixed(2) })) : '') + ' : ' + lines.join(' '));
+  B.anim = null;
   bDraw(); await wait(sk.cible === 'tous' ? 750 : 600); return sk.poids;
 }
 // fin du Saut : le héros retombe sur sa cible (une autre si elle est tombée), même si elle est en l'air
@@ -478,7 +483,8 @@ async function atterrir(h) {
   const sk = TECHNIQUES.saut, s = hs(h); let e = h.saut; h.saut = null;
   if (!e || e.hp <= 0) { const al = aliveE(); if (!al.length) return 1; e = pick(al); }
   const mult = 1 + .15 * Math.min(B.streak, 3); B.streak++;
-  const line = await strike(e, elsOf(h, sk.el), Math.max(2, (s.atk * sk.pow - e.def * .6) * armure(e, sk)), mult, 1.5, false, true);
+  B.anim = { genre: 'phys', el: elsOf(h, sk.el)[0] || 'L' };
+  const line = await strike(e, elsOf(h, sk.el), Math.max(2, (s.atk * sk.pow - e.def * .6) * armure(e, sk)), mult, 1.5, false, true); B.anim = null;
   bMsg(tx('combat.saut.chute', { nom: nomH(h) }) + ' ' + line); bDraw(); await wait(700); return 1;
 }
 // renvoie les dégâts, ou null si le héros a esquivé
