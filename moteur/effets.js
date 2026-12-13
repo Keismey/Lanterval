@@ -1,4 +1,4 @@
-/* Lanterval · effets de ressenti (image et son seulement, rien sur le gameplay) — essai des 14 pistes du 13/12. */
+/* Lanterval · effets de ressenti en combat (image et son seulement, rien sur le gameplay), 1.0.2. */
 
 const efUnit = e => document.querySelector(`.unit[data-u="${B.enemies.indexOf(e)}"]`);
 const efCarte = h => document.querySelector(`.pcard[data-h="${h.id}"]`);
@@ -12,16 +12,16 @@ function efGerbe(x, y, couleur, n, o) {
   animPose(`<div class="apg" style="left:${x}%;top:${y}%">${h}</div>`, 1000, o.ou);
 }
 
-// 1. garde brisée : le bouclier éclate en morceaux
+// 1. garde brisée : une bulle de garde dorée apparaît autour du monstre, se fissure et vole en éclats de verre
 function effetBrise(e) {
-  const [x, y] = epos(e); let h = '';
-  for (let i = 0; i < 12; i++) {
-    const a = i / 12 * Math.PI * 2 + rnd(-.2, .2), r = rnd(50, 95);
-    h += `<i class="ef-eclat" style="--dx:${(Math.cos(a) * r).toFixed(0)}px;--dy:${(Math.sin(a) * r * .8).toFixed(0)}px;--r:${rnd(-200, 200).toFixed(0)}deg;--s:${rnd(9, 16).toFixed(0)}px"></i>`;
+  const [x, y] = epos(e), u = efUnit(e), taille = Math.round(Math.max(90, Math.min(190, (u ? u.offsetHeight : 120) * .9)));
+  let h = '';
+  for (let i = 0; i < 14; i++) {
+    const a = i / 14 * Math.PI * 2 + rnd(-.15, .15), r0 = taille / 2, r = r0 + rnd(30, 70);
+    h += `<i class="ef-eclat" style="--x0:${(Math.cos(a) * r0 * .8).toFixed(0)}px;--y0:${(Math.sin(a) * r0 * .8).toFixed(0)}px;--dx:${(Math.cos(a) * r).toFixed(0)}px;--dy:${(Math.sin(a) * r).toFixed(0)}px;--r:${rnd(-260, 260).toFixed(0)}deg;--s:${rnd(10, 20).toFixed(0)}px"></i>`;
   }
-  animPose(`<div class="ef-bouclier" style="left:${x}%;top:${y + 10}%"><b></b>${h}</div>`, 900);
-  animPose(`<div class="ef-brise-txt" style="left:${x}%;top:${y - 4}%">${esc(t('combat.fx.brise'))}</div>`, 1100);
-  uFlash(.35);
+  animPose(`<div class="ef-bouclier" style="left:${x}%;top:${y + 12}%;--t:${taille}px"><b></b><svg viewBox="0 0 100 100"><path d="M50 50 L22 14 M50 50 L86 30 M50 50 L70 92 M50 50 L10 62 M50 50 L48 0 M22 14 L8 22 M86 30 L96 46 M70 92 L54 98"/></svg>${h}</div>`, 1100);
+  animPose(`<div class="ef-brise-txt" style="left:${x}%;top:${y - 2}%">${esc(t('combat.fx.brise'))}</div>`, 1150);
 }
 // 2. mort : flash blanc puis dissolution vers le haut
 function effetMort(e) {
@@ -45,12 +45,15 @@ function effetCoupRecu(c, d, max) {
 function effetKO(c) { const k = efCarte(c); if (k) animPose('<div class="ef-fissure"></div>', 900, k); }
 // 10. esquive
 function effetEsquive(c) { efRelance(efCarte(c), 'esquive'); SON.bruitage('rate'); }
-// 11. entrée en combat (et bandeau des boss)
+// 11. entrée en combat : la scène arrive d'un éclat de lumière avec un léger zoom ; pour un boss, son bandeau
 function effetEntree(boss, nom) {
-  const d = document.createElement('div'); d.className = 'ef-entree' + (boss ? ' boss' : '');
-  d.innerHTML = '<i></i><i></i><i></i>' + (boss ? `<div class="ef-boss"><small>${esc(t('ef.boss'))}</small><b>${esc(nom)}</b></div>` : '');
-  $('#scene').appendChild(d); setTimeout(() => d.remove(), boss ? 2200 : 700);
-  SON.bruitage(boss ? 'unionImpact' : 'entree');
+  efRelance($('#scene'), 'ef-arrive');
+  SON.bruitage('entree');
+  if (!boss) return;
+  const d = document.createElement('div'); d.className = 'ef-entree-boss';
+  d.innerHTML = `<div class="ef-boss"><small>${esc(t('ef.boss'))}</small><b>${esc(nom)}</b></div>`;
+  $('#scene').appendChild(d); setTimeout(() => d.remove(), 2600);
+  setTimeout(() => SON.bruitage('unionImpact'), 350);
 }
 // 12. victoire : compteurs qui défilent, gerbe dorée au niveau gagné
 function effetCompteur(el, fin, fmt) {
