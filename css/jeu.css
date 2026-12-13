@@ -889,25 +889,19 @@ img[src^="img/"]{image-rendering:auto!important}
 .fin-region .ef-boss b{text-shadow:0 0 12px rgba(233,185,73,.7)}
 /* 6. quête annexe : début (parchemin bleu) et fin (sceau doré) */
 .fin-quete{position:absolute;left:50%;top:40%;z-index:8;pointer-events:none;transform:translate(-50%,-50%);animation:fqVie 3.4s ease-out both}
-.fq-cadre{position:relative;min-width:230px;max-width:88vw;padding:30px 26px 14px;text-align:center;border-radius:6px;overflow:hidden;
+.fq-cadre{position:relative;min-width:230px;max-width:88vw;padding:16px 30px 15px;text-align:center;border-radius:6px;overflow:hidden;
   background:linear-gradient(180deg,rgba(18,22,48,.94),rgba(10,12,30,.94));border:1px solid var(--fq);box-shadow:0 0 0 3px rgba(10,12,30,.7),0 0 0 4px var(--fq2),0 10px 30px rgba(0,0,0,.55),inset 0 0 22px var(--fq3);
   animation:fqOuvre .55s cubic-bezier(.2,1.2,.4,1) both}
 .fq-cadre small{display:block;font:800 10.5px var(--f-ui);letter-spacing:.42em;text-transform:uppercase;color:var(--fq);margin-top:4px}
 .fq-cadre b{display:block;font:700 clamp(17px,5.2vw,22px) var(--f-title);color:#fff6e0;margin-top:4px;white-space:nowrap;text-shadow:0 0 10px var(--fq3)}
-.fq-orne{position:absolute;top:50%;width:26px;height:1px;background:linear-gradient(90deg,transparent,var(--fq))}
+.fq-orne{position:absolute;top:23px;width:26px;height:1px;background:linear-gradient(90deg,transparent,var(--fq))}
 .fq-orne.g{left:8px}.fq-orne.d{right:8px;transform:scaleX(-1)}
 .fq-orne::after{content:"";position:absolute;right:-3px;top:-3px;width:6px;height:6px;background:var(--fq);transform:rotate(45deg)}
-.fq-embleme{position:absolute;left:50%;top:-1px;width:40px;height:40px;margin-left:-20px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:var(--fqi);background:var(--fqs);box-shadow:0 0 0 2px rgba(10,12,30,.9),0 0 14px var(--fq3);transform:translateY(-38%)}
-.fq-embleme svg{width:21px;height:21px}
 .fq-reflet{position:absolute;inset:0;background:linear-gradient(105deg,transparent 35%,rgba(255,255,255,.16) 50%,transparent 65%);background-size:260% 100%;animation:efNiv 1.3s ease-in-out .5s both}
 .fin-quete.fin{--fq:#f3c95a;--fq2:rgba(243,201,90,.55);--fq3:rgba(243,190,80,.35);--fqs:radial-gradient(circle at 35% 30%,#ffe9a0,#d99a2b 60%,#8a5a12);--fqi:#2a1b00}
 .fin-quete.debut{--fq:#9fd3ff;--fq2:rgba(159,211,255,.5);--fq3:rgba(120,190,255,.3);--fqs:radial-gradient(circle at 35% 30%,#e8f6ff,#6fa8d8 60%,#2c5680);--fqi:#0e2238}
-.fin-quete.fin .fq-embleme{animation:fqSceau .5s cubic-bezier(.3,1.6,.5,1) .45s both}
-.fin-quete.debut .fq-embleme{animation:fqDeroule .6s ease-out .3s both}
-@keyframes fqVie{0%{opacity:0}6%{opacity:1}86%{opacity:1}100%{opacity:0;transform:translate(-50%,-58%)}}
+.fin-quete.fin .fin-quete.debut @keyframes fqVie{0%{opacity:0}6%{opacity:1}86%{opacity:1}100%{opacity:0;transform:translate(-50%,-58%)}}
 @keyframes fqOuvre{0%{transform:scaleY(.05) scaleX(.6);opacity:0}60%{transform:scaleY(1.06) scaleX(1.02);opacity:1}100%{transform:none}}
-@keyframes fqSceau{0%{transform:translateY(-38%) scale(2.6) rotate(-25deg);opacity:0}70%{transform:translateY(-38%) scale(.92);opacity:1}100%{transform:translateY(-38%)}}
-@keyframes fqDeroule{0%{transform:translateY(-38%) scale(.3) rotate(90deg);opacity:0}100%{transform:translateY(-38%);opacity:1}}
 /* 7. or */
 .pillv.gold.fin-gain{animation:finGain 1.1s ease-out}
 .pillv.gold.fin-perte{animation:finPerteB 1.1s ease-out}
@@ -934,4 +928,3 @@ img[src^="img/"]{image-rendering:auto!important}
 .unit.fin-final-u img{animation:finTremble .9s linear both}
 @keyframes finTremble{0%,100%{transform:none}20%{transform:translateX(-3px)}40%{transform:translateX(3px)}60%{transform:translateX(-2px)}80%{transform:translateX(2px)}}
 .unit.fin-final-u.dissout img{animation:efDissout 1.4s ease-in forwards}
-.fin-badge{display:inline-block;margin-left:6px;padding:1px 6px;border-radius:999px;font:800 9.5px/1.5 var(--f-ui);letter-spacing:.06em;text-transform:uppercase;color:#2a1b00;background:linear-gradient(#ffe9a8,#e9b949);vertical-align:middle;animation:finPleine 1.6s ease-in-out infinite}

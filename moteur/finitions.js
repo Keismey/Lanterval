@@ -78,11 +78,9 @@ function finRegion() {
 }
 
 /* ---------- 6. Quête annexe : un cadre au début (parchemin bleu) et à la fin (sceau doré) ---------- */
-const FIN_SCEAU = '<svg viewBox="0 0 24 24"><path d="M6 12.5l4 4 8-9" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 function finCadreQuete(genre, titre) {
   const d = document.createElement('div'); d.className = 'fin-quete ' + genre;
   d.innerHTML = `<div class="fq-cadre"><span class="fq-orne g"></span><span class="fq-orne d"></span>
-    <span class="fq-embleme">${genre === 'fin' ? FIN_SCEAU : ic('scroll')}</span>
     <small>${esc(t(genre === 'fin' ? 'fin.quete' : 'fin.quete.debut'))}</small><b>${esc(titre)}</b><i class="fq-reflet"></i></div>`;
   $('#scene').appendChild(d); setTimeout(() => d.remove(), 3600);
   if (genre === 'fin') { setTimeout(() => efGerbe(50, 40, '#ffd77a', 30, { force: 1.4 }), 650); }
@@ -154,17 +152,6 @@ async function finCoupFinal(e) {
   await wait(1300);
   sc.classList.remove('fin-final');
 }
-
-/* ---------- 13. Badge « Nouveau » : un objet ou un équipement jamais possédé, jusqu'à ce qu'on ouvre son onglet ---------- */
-function finConnus() {
-  if (!S.connus) { S.connus = [...new Set([...Object.keys(S.inv).filter(k => S.inv[k] > 0), ...Object.keys(S.bag).filter(k => S.bag[k] > 0), ...Object.values(S.chars).flatMap(c => Object.values(c.eq || {})).filter(Boolean)])]; S.neufs = []; }
-  return S.connus;
-}
-function finNoter(k) { const c = finConnus(); if (c.includes(k)) return; c.push(k); S.neufs.push(k); }
-const finNeuf = k => !!(S.neufs && S.neufs.includes(k));
-const finNeufs = liste => !!(S.neufs && S.neufs.some(k => liste(k)));
-function finVus(liste) { if (S.neufs) S.neufs = S.neufs.filter(k => !liste(k)); }
-const FIN_BADGE = () => `<span class="fin-badge">${esc(t('fin.nouveau'))}</span>`;
 
 /* ---------- 10. Dialogues : le portrait de celui qui prend la parole ---------- */
 let FIN_ORATEUR = null;

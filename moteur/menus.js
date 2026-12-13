@@ -153,13 +153,13 @@ function openInv(tab) {
           const plein = (!it.hp || h.hp >= s.hp) && (!it.pp || h.pp >= s.pp);
           return `<button class="hdon ${plein ? 'plein' : ''}" data-u="${k}" data-h="${h.id}" ${B ? 'disabled' : ''}><img alt="" src="${vignette(h)}"><span><b>${esc(nomH(h))}</b><small>${v[0]}/${v[1]} ${esc(t(v[2]))}</small></span></button>`;
         }).join('');
-        return `<div class="objc"><div class="objc-h"><b>${esc(`${t('objet.' + k)} ×${S.inv[k]}`)}${finNeuf(k) ? FIN_BADGE() : ''}</b><span class="note">${esc(t('objet.' + k + '.desc'))}</span></div><div class="hdons">${qui}</div></div>`;
+        return `<div class="objc"><div class="objc-h"><b>${esc(`${t('objet.' + k)} ×${S.inv[k]}`)}</b><span class="note">${esc(t('objet.' + k + '.desc'))}</span></div><div class="hdons">${qui}</div></div>`;
       }).join('')}</div>` : `<p class="note">${esc(t('inventaire.vide'))}</p>`);
     } else if (tab === 'eq') {
       const garde = id => filtre === 'tout' || EQUIPEMENT[id].place === filtre;
       const sac = Object.keys(S.bag).filter(k => S.bag[k] > 0 && garde(k)), porte = [];
       for (const h of team()) for (const p of PLACES_EQ) if (h.eq[p] && garde(h.eq[p])) porte.push([h, h.eq[p]]);
-      const ligne = (id, n, droite) => `<div class="eqr"><b>${esc(nomEq(id))}${n ? ' ×' + n : ''}${n && finNeuf(id) ? FIN_BADGE() : ''}</b><span class="note">${esc(stTxt(EQUIPEMENT[id].st, EQUIPEMENT[id].el))}</span>${droite}</div>`;
+      const ligne = (id, n, droite) => `<div class="eqr"><b>${esc(nomEq(id))}${n ? ' ×' + n : ''}</b><span class="note">${esc(stTxt(EQUIPEMENT[id].st, EQUIPEMENT[id].el))}</span>${droite}</div>`;
       const meilleur = id => { const g = team().map(h => [h, gainEq(h, id)]).filter(([, g]) => g !== null && g > 0).sort((a, b) => b[1] - a[1])[0]; return g ? `<span class="up">${esc(nomH(g[0]))} +${g[1]}</span>` : ''; };
       body = `<div class="tabs filtres">${['tout', ...PLACES_EQ].map(f => `<button class="tab txt ${filtre === f ? 'on' : ''}" data-f="${f}">${esc(t(f === 'tout' ? 'inventaire.tout' : 'boutique.onglet.' + f))}</button>`).join('')}</div>
         <h3 class="sec">${esc(t('inventaire.sac'))}</h3><div class="list">${sac.length ? sac.map(k => ligne(k, S.bag[k], meilleur(k))).join('') : `<p class="note">${esc(t('inventaire.sac.vide'))}</p>`}</div>
@@ -170,9 +170,8 @@ function openInv(tab) {
       body = `<div class="list">${k.length ? k.map(([n, d]) => `<div class="irow key"><span class="ic">${ic('star')}</span><div><b>${esc(n)}</b><small>${html(d)}</small></div><span></span></div>`).join('') : `<p class="note">${esc(t('inventaire.imp.vide'))}</p>`}</div>`;
     }
     const sh = modal('grand', `<div class="sheet-h"><div class="ptitle">${esc(t('menu.inventaire'))}</div><span class="pillv gold">${ic('coin')}${S.gold} ${esc(t('po'))}</span><button class="ibtn" id="mclose" aria-label="${esc(t('fermer'))}">${ic('x')}</button></div>
-      <div class="tabs">${[['obj', 'inventaire.objets'], ['eq', 'inventaire.equipement'], ['key', 'inventaire.importants']].map(([k, c]) => `<button class="tab txt ${tab === k ? 'on' : ''}" data-t="${k}">${esc(t(c))}${tab !== k && finNeufs(x => k === 'obj' ? !!OBJETS[x] : k === 'eq' ? !!EQUIPEMENT[x] : false) ? '<span class="pastille"></span>' : ''}</button>`).join('')}</div>` + body);
+      <div class="tabs">${[['obj', 'inventaire.objets'], ['eq', 'inventaire.equipement'], ['key', 'inventaire.importants']].map(([k, c]) => `<button class="tab txt ${tab === k ? 'on' : ''}" data-t="${k}">${esc(t(c))}</button>`).join('')}</div>` + body);
     note = '';
-    finVus(x => tab === 'obj' ? !!OBJETS[x] : tab === 'eq' ? !!EQUIPEMENT[x] : false); hud();
     sh.querySelector('#mclose').onclick = fermerFenetre;
     sh.querySelectorAll('[data-t]').forEach(b => b.onclick = () => { tab = b.dataset.t; draw(); });
     sh.querySelectorAll('[data-f]').forEach(b => b.onclick = () => { filtre = b.dataset.f; draw(); });

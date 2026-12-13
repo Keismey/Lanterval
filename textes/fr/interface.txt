@@ -1858,9 +1858,6 @@ Les Plaines de Cendre
 == fin.region.vents
 Les Hauts-Vents
 
-== fin.nouveau
-Nouveau
-
 == fin.quete.debut
 Nouvelle quête
 
