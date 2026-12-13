@@ -212,6 +212,7 @@ document.addEventListener('visibilitychange', () => { if (document.hidden) sauve
 // fenêtre ouverte → son écran précédent, ou on la ferme ; menu avec un bouton « Retour » (boutique, combat, carte…) → ce bouton ;
 // dialogue ou combat en cours → rien ; écran de jeu → proposer l'écran titre ; écran titre → proposer le hub.
 function retour() {
+  if (majRequise) { KSBack.toHub(); return; }   // mise à jour requise : le retour quitte l'appli (maj.js)
   if (KS.closeDialog()) return;
   if (modalOuverte()) {
     if (TW) TW();
@@ -257,4 +258,5 @@ function confirmer(cle, oui) {
   renderStable();
   logoStudio();
   $('#app').classList.add('pret');
+  verifierMaj();
 })();
