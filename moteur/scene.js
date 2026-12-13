@@ -70,7 +70,7 @@ window.addEventListener('resize', () => { clearTimeout(resizeT); resizeT = setTi
 
 const ovc = () => $('#ovc');
 function lbl(titre, sous) { return `<div class="lbl glass"><b>${esc(titre)}</b>${sous ? `<span>${esc(sous)}</span>` : ''}</div>` + (decorProvisoire() ? `<div class="ph glass">${esc(t('scene.provisoire'))}</div>` : ''); }
-function fx(xp, yp, text, cls) { const d = document.createElement('div'); d.className = 'fnum ' + (cls || ''); d.style.left = xp + '%'; d.style.top = yp + '%'; d.innerHTML = text; $('#fx').appendChild(d); setTimeout(() => d.remove(), 1000); }
+function fx(xp, yp, text, cls) { const d = document.createElement('div'); d.className = 'fnum ' + (cls || ''); d.style.left = xp + '%'; d.style.top = yp + '%'; d.innerHTML = text; $('#fx').appendChild(d); setTimeout(() => d.remove(), 1000); if (cls === 'heal' && typeof B !== 'undefined' && B) effetSoinMonstre(xp, yp); }
 
 /* ---------- Monstres à l'écran pendant un combat ---------- */
 const PLACES = { 1: [[.5, .78]], 2: [[.3, .72], [.7, .78]], 3: [[.18, .7], [.5, .78], [.82, .7]] };
@@ -98,6 +98,7 @@ function majMonstres() {
     el.classList.toggle('brise', !!e.broken);
     el.classList.toggle('charge', !!e.charged);
     el.classList.toggle('actif', B.cur === e);
+    el.classList.toggle('rage', !!e.phase2 && e.hp > 0);
   });
 }
 // position du haut d'un monstre, en % de la scène (pour les chiffres de dégâts)
