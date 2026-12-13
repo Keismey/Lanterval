@@ -726,22 +726,20 @@ img[src^="img/"]{image-rendering:auto!important}
 .a-choc{width:26px;height:26px;margin:-13px 0 0 -13px;border-radius:50%;border:3px solid var(--c);opacity:.8;box-shadow:0 0 16px var(--c),inset 0 0 10px var(--c);animation:aChoc .45s ease-out .03s both}
 @keyframes aChoc{from{transform:scale(.3);opacity:.8}to{transform:scale(4);opacity:0}}
 /* sort : cercle magique au sol, colonne de lumière, éclat */
-.a-cercle{width:120px;height:120px;margin:-60px 0 0 -60px;border-radius:50%;border:2px solid var(--c);background:repeating-conic-gradient(from 0deg,color-mix(in srgb,var(--c) 70%,transparent) 0 6deg,transparent 6deg 30deg);-webkit-mask:radial-gradient(circle,transparent 52%,#000 54%,#000 70%,transparent 72%,transparent 82%,#000 84%);mask:radial-gradient(circle,transparent 52%,#000 54%,#000 70%,transparent 72%,transparent 82%,#000 84%);box-shadow:0 0 18px var(--c);animation:aCercle .9s ease-out both}
-@keyframes aCercle{0%{opacity:0;transform:scaleY(.35) rotate(0) scale(.4)}25%{opacity:1;transform:scaleY(.35) rotate(60deg) scale(1)}75%{opacity:1}100%{opacity:0;transform:scaleY(.35) rotate(180deg) scale(1.1)}}
-.a-colonne{width:56px;height:120%;margin-left:-28px;transform-origin:50% 100%;translate:0 -100%;background:linear-gradient(0deg,#fff 0%,var(--c) 25%,color-mix(in srgb,var(--c) 40%,transparent) 70%,transparent);-webkit-mask:linear-gradient(90deg,transparent,#000 30%,#000 70%,transparent);mask:linear-gradient(90deg,transparent,#000 30%,#000 70%,transparent);filter:blur(1px);animation:aColonne .55s ease-out both;mix-blend-mode:screen}
+.a-colonne{width:34px;height:70%;margin-left:-17px;opacity:.85;transform-origin:50% 100%;translate:0 -100%;background:linear-gradient(0deg,#fff 0%,var(--c) 25%,color-mix(in srgb,var(--c) 40%,transparent) 70%,transparent);-webkit-mask:linear-gradient(90deg,transparent,#000 30%,#000 70%,transparent);mask:linear-gradient(90deg,transparent,#000 30%,#000 70%,transparent);filter:blur(1px);animation:aColonne .55s ease-out both;mix-blend-mode:screen}
 @keyframes aColonne{0%{opacity:0;transform:scaleX(.2) scaleY(.2)}25%{opacity:1;transform:scaleX(1) scaleY(1)}100%{opacity:0;transform:scaleX(.3) scaleY(1)}}
-.a-eclat{width:80px;height:80px;margin:-40px 0 0 -40px;border-radius:50%;background:radial-gradient(circle,#fff 0 14%,var(--c) 34%,transparent 68%);animation:aEclat .5s ease-out both;mix-blend-mode:screen}
-@keyframes aEclat{from{transform:scale(.2);opacity:1}to{transform:scale(2.2);opacity:0}}
+.a-eclat{width:56px;height:56px;margin:-28px 0 0 -28px;border-radius:50%;background:radial-gradient(circle,#fff 0 14%,var(--c) 34%,transparent 68%);animation:aEclat .5s ease-out both;mix-blend-mode:screen}
+@keyframes aEclat{from{transform:scale(.2);opacity:.9}to{transform:scale(1.8);opacity:0}}
 /* particules de l'élément */
 .apg{width:0;height:0}
 .ap{position:absolute;left:0;top:0;width:var(--s);height:var(--s);margin:calc(var(--s) / -2);border-radius:50%;background:var(--c);box-shadow:0 0 6px var(--c);animation:aPart var(--d) cubic-bezier(.15,.7,.4,1) both}
 .ap-L{background:#fff;width:2px;height:calc(var(--s) * 3);border-radius:2px;rotate:var(--r)}
-.ap-T{border-radius:2px;box-shadow:none;background:color-mix(in srgb,var(--c) 75%,#3a2a10);rotate:var(--r);animation-timing-function:cubic-bezier(.3,.1,.7,1)}
+.ap-T{border-radius:2px;background:linear-gradient(135deg,#fff3d8,var(--c));box-shadow:0 0 5px var(--c);rotate:var(--r);animation-timing-function:cubic-bezier(.3,.1,.7,1)}
 .ap-F{background:radial-gradient(circle,#fff3b0 0 25%,var(--c) 60%);box-shadow:0 0 8px var(--c),0 0 3px #ffde8a}
 .ap-E{border-radius:50% 50% 50% 0;rotate:-45deg;background:linear-gradient(135deg,#d8f1ff,var(--c))}
 .ap-V{background:transparent;border:2px solid var(--c);border-color:var(--c) transparent transparent transparent;width:calc(var(--s) * 3);height:calc(var(--s) * 3);animation-name:aPartV}
-@keyframes aPart{0%{opacity:1;transform:translate(0,0) scale(1)}100%{opacity:0;transform:translate(var(--dx),var(--dy)) scale(.4)}}
-@keyframes aPartV{0%{opacity:1;transform:translate(0,0) rotate(0) scale(.6)}100%{opacity:0;transform:translate(var(--dx),var(--dy)) rotate(540deg) scale(1.3)}}
+@keyframes aPart{0%{opacity:0;transform:translate(calc(var(--dx) * .15),calc(var(--dy) * .15)) scale(1)}12%{opacity:1}100%{opacity:0;transform:translate(var(--dx),var(--dy)) scale(.4)}}
+@keyframes aPartV{0%{opacity:0;transform:translate(calc(var(--dx) * .15),calc(var(--dy) * .15)) rotate(0) scale(.6)}12%{opacity:1}100%{opacity:0;transform:translate(var(--dx),var(--dy)) rotate(540deg) scale(1.3)}}
 /* soins : particules qui montent sur la carte du héros */
 .soinfx{position:absolute;inset:0;border-radius:14px;overflow:hidden;pointer-events:none;z-index:4}
 .soinfx b{position:absolute;inset:0;border-radius:14px;animation:sLueur 1.1s ease-out both}

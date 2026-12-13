@@ -1,6 +1,6 @@
 /* Lanterval · animations des coups et des soins (image et son seulement, rien sur les dégâts).
    heroAct (combat.js) note dans B.anim le genre du coup : 'lame' (Attaque, avec l'arme), 'phys' (technique physique),
-   'mag' (sort) et son élément ; strike appelle animCoup juste avant le chiffre de dégâts.
+   'mag' (sort : colonne de lumière et éclat) et son élément ; strike appelle animCoup juste avant le chiffre de dégâts.
    Chaque élément a ses particules : Lame étincelles, Terre éclats de roche, Feu braises, Eau gouttes, Vent tourbillon.
    Soins : particules qui montent sur la carte du héros, vertes pour les PV, bleues pour les PP. */
 
@@ -50,12 +50,11 @@ async function animCoup(e) {
     animSecoue(); animParticules(x, y, el, 16, 1.1);
     await wait(90);
   } else if (a.genre === 'mag') {
-    animPose(`<i class="a-cercle" style="--c:${c};left:${x}%;top:${(e.py * 100 - 2).toFixed(1)}%"></i>`, 900);
     SON.bruitage('sort');
-    await wait(260);
+    await wait(120);
     animPose(`<i class="a-colonne" style="--c:${c};left:${x}%;top:${(e.py * 100).toFixed(1)}%"></i>`, 600);
     animPose(`<i class="a-eclat" style="--c:${c};left:${x}%;top:${y}%"></i>`, 520);
-    animParticules(x, y, el, 14, 1);
+    animParticules(x, y, el, 10, .8);
     await wait(60);
   }
 }
