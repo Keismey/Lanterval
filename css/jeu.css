@@ -813,23 +813,24 @@ img[src^="img/"]{image-rendering:auto!important}
 .apg{position:absolute}
 
 /* ---------- États, bonus et malus (effets.js) ---------- */
-.pc-st{display:flex;flex-wrap:wrap;gap:1px 2px;margin-top:2px;min-width:0}
-.st{position:relative;flex:none;display:inline-flex;align-items:center;gap:2px;height:15px;min-width:15px;padding:0 2px;border-radius:4px;font:800 9px/1 var(--f-ui);font-style:normal;white-space:nowrap;box-shadow:inset 0 0 0 1px rgba(255,255,255,.25)}
-.st svg{width:10px;height:10px;flex:none}
-.st sub{font-size:8px;line-height:1;vertical-align:baseline;margin-left:-1px}
-.st.long{padding:0 4px 0 3px;max-width:100%;overflow:hidden;text-overflow:ellipsis}
-.st.haut{color:#2a1b00;background:linear-gradient(#ffe9a8,#e9b949)}
-.st.haut.rage{color:#fff;background:linear-gradient(#ff8a7a,#c8322a)}
-.st.haut.garde{color:#10203a;background:linear-gradient(#e2ecff,#9fbbe8)}
-.st.haut[class*=el-]{color:#10131f;background:var(--elc2,#ddd)}
-.st.el-T{--elc2:var(--el-T)}.st.el-F{--elc2:var(--el-F)}.st.el-E{--elc2:var(--el-E)}.st.el-V{--elc2:var(--el-V)}.st.el-L{--elc2:var(--el-L)}
-.st.bas{color:#efe3ff;background:#5b3a86}
-.st.etat.poison{color:#e7d4ff;background:#5b2e7a}.st.etat.brulure{color:#ffe0c9;background:#8a3414}.st.etat.torpeur{color:#d9f0ff;background:#2d4f6b}
-.zz.haut{background:#ffcf9a;color:#3a1400;white-space:nowrap}.zz.haut::before{content:"▲ ";font-size:8px;display:inline}
-.zz.bas{background:#c8b6ff;color:#1e1240;white-space:nowrap}.zz.bas::before{content:"▼ ";font-size:8px;display:inline}
-.ef-fleches{width:70px;height:60px;margin:-30px 0 0 -35px;pointer-events:none;z-index:4}
+.stcs{display:flex;gap:2px}
+.pcard>.stcs{position:absolute;top:-8px;right:6px;z-index:3}
+.pcard>.stcs .stc.vide{background:var(--surface2)}
+.stc{width:16px;height:16px;border-radius:5px;display:flex;align-items:center;justify-content:center;font:800 9px/1 var(--f-ui);font-style:normal;touch-action:none;-webkit-touch-callout:none;user-select:none;cursor:help}
+.stc svg{width:11px;height:11px}
+.stc.vide{border:1px dashed rgba(255,255,255,.16);cursor:default}
+.stc.haut:not(.vide){color:#2a1b00;background:linear-gradient(#ffe9a8,#e9b949);box-shadow:0 0 6px rgba(233,185,73,.5)}
+.stc.bas:not(.vide){color:#f3eaff;background:linear-gradient(#8a5fc4,#5b3a86);box-shadow:0 0 6px rgba(140,95,200,.5)}
+.stc.bas.poison{background:linear-gradient(#9a5cc8,#5b2e7a)}.stc.bas.brulure{background:linear-gradient(#e0662e,#8a3414);color:#fff1e4}.stc.bas.torpeur{background:linear-gradient(#5d8db5,#2d4f6b);color:#e6f5ff}
+.einfo .stcs{position:static;margin-left:2px}
+.einfo .stc{width:18px;height:18px}
+.st-bulle{position:fixed;z-index:200;max-width:240px;padding:8px 10px;border-radius:10px;background:rgba(14,16,36,.97);border:1px solid var(--line2);box-shadow:0 8px 24px rgba(0,0,0,.6);font:500 12px/1.35 var(--f-ui);color:var(--text);pointer-events:none}
+.st-bulle p{margin:0}.st-bulle p+p{margin-top:4px}.st-bulle b{color:var(--gold2)}
+.ef-lueur-carte{position:absolute;inset:0;border-radius:14px;pointer-events:none;z-index:3;box-shadow:inset 0 0 0 2px var(--c),inset 0 0 26px var(--c);animation:efLueurC .85s ease-out both}
+@keyframes efLueurC{0%{opacity:0}20%{opacity:1}100%{opacity:0}}
+.ef-fleches{width:70px;height:60px;margin:-30px 0 0 -35px;pointer-events:none;z-index:6}
 .pcard .ef-fleches{position:absolute}
-.ef-fleches i{position:absolute;top:50%;width:14px;height:10px;margin-left:-7px;background:var(--c);clip-path:polygon(50% 0,100% 70%,78% 100%,50% 45%,22% 100%,0 70%);filter:drop-shadow(0 0 4px var(--c));animation:efMonte .8s ease-out both}
+.ef-fleches i{position:absolute;top:50%;width:20px;height:14px;margin-left:-10px;z-index:6;background:var(--c);clip-path:polygon(50% 0,100% 70%,78% 100%,50% 45%,22% 100%,0 70%);filter:drop-shadow(0 0 4px var(--c));animation:efMonte .8s ease-out both}
 .ef-fleches.bas i{rotate:180deg;animation-name:efDescend}
 @keyframes efMonte{0%{opacity:0;transform:translateY(16px)}25%{opacity:1}100%{opacity:0;transform:translateY(-26px)}}
 @keyframes efDescend{0%{opacity:0;transform:translateY(16px)}25%{opacity:1}100%{opacity:0;transform:translateY(-26px)}}

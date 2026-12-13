@@ -68,36 +68,73 @@ function effetTresor() {
 }
 
 /* ---------- États, bonus et malus ---------- */
-// petites icônes d'état sur la carte d'un héros, à la place de la classe (qui revient quand il n'y a plus rien) :
-// fond doré ▲ = bonus, violet ▼ = malus, états à leur couleur ; le chiffre = actions restantes
+// Deux cases fixes par héros et par monstre : bonus (dorée) et malus (violette). Une seule chose : son icône ;
+// plusieurs : ▲ ou ▼ et leur nombre. Doigt maintenu sur une case : le détail, qui disparaît au relâchement.
+// Les cases restent à leur place, vides, quand il n'y a rien : rien ne bouge dans l'interface.
 const ST_ICO = {
   flamme: '<path d="M12 2c1 4 6 6 6 12a6 6 0 0 1-12 0c0-3 2-5 3-7 0 2 1 3 2 3 0-3-1-5 1-8z"/>',
   flocon: '<path d="M12 2v20M3.3 7l17.4 10M3.3 17 20.7 7M9 4l3 2 3-2M9 20l3-2 3 2"/>',
   saut: '<path d="M12 20V4M5 11l7-7 7 7"/>',
   oubli: '<path d="M4 12h16M12 4v16" transform="rotate(45 12 12)"/><circle cx="12" cy="12" r="9"/>',
+  lune: '<path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/>',
+  aile: '<path d="M3 20c4-1 7-4 9-8 2 4 5 7 9 8M12 12V4"/>',
+  eclair: '<path d="M13 2 4 14h7l-1 8 9-12h-7z"/>',
+  voile: '<path d="M4 4h16v10c-3-2-5 2-8 0s-5 2-8 0z"/>',
 };
 const stIc = n => ST_ICO[n] ? `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ST_ICO[n]}</svg>` : ic(n);
-function pastilles(h) {
-  if (h.hp <= 0) return '';
-  const p = [], v = x => x > 0 ? x : '';
-  // [classe, icône, nom (pour le titre), compteur]
-  if (h.courage > 0) p.push(['haut', 'sword', t('combat.courage.court'), v(h.courage)]);
-  if (h.rage > 0) p.push(['haut rage', 'sword', t('combat.rage.court'), v(h.rage)]);
-  if (h.enchant > 0) p.push(['haut el-' + HEROS[h.id].el, 'star', t('combat.enchant.court'), v(h.enchant)]);
-  if (h.guard || h.taunt || B.wall === h) p.push(['haut garde', 'shield', t(h.taunt ? 'st.provoc' : B.wall === h ? 'st.rempart' : 'st.garde'), '']);
-  if (h.esquive) p.push(['haut', 'run', t('combat.esquive.court'), '']);
-  if (h.saut) p.push(['haut', 'saut', t('combat.saut.court'), '']);
-  if (h.poison) p.push(['etat poison', 'drop', t('etat.poison.court'), '']);
-  if (h.brulure) p.push(['etat brulure', 'flamme', t('etat.brulure.court'), '']);
-  if (h.torpeur) p.push(['etat torpeur', 'flocon', t('etat.torpeur.court'), v(h.torpeur)]);
-  if (h.oubli > 0) p.push(['bas', 'oubli', t('combat.oubli.court'), v(h.oubli)]);
-  if (!p.length) return '';
-  // une seule : son nom en entier ; plusieurs : les icônes
-  if (p.length === 1) { const [c, i, n, k] = p[0]; return `<div class="pc-st"><em class="st ${c} long">${stIc(i)}${esc(n)}${k ? ' ' + k : ''}</em></div>`; }
-  // à partir de trois, les icônes seules (sans compteur) pour tenir dans une carte étroite
-  const court = p.length > 2;
-  return `<div class="pc-st">${p.map(([c, i, n, k]) => `<em class="st ${c}" title="${esc(n)}">${stIc(i)}${k && !court ? `<sub>${k}</sub>` : ''}</em>`).join('')}</div>`;
+// listes [icône, nom, détail, classe] des bonus et des malus d'une unité
+function statuts(u) {
+  const H = [], M = [], n = v => v > 0 ? ' (' + t('st.actions', { n: v }) + ')' : '';
+  if (u.isEnemy) {
+    const d = MONSTRES[u.id];
+    if (u.phase2) H.push(['sword', t('combat.fx.rage'), t('st.d.furie')]);
+    if (u.charged) H.push(['eclair', t('st.charge'), t('st.d.charge')]);
+    if (u.air) H.push(['aile', t('combat.air.court'), t('st.d.air')]);
+    if (d.carapace && !u.broken) H.push(['shield', t('combat.carapace.court'), t('combat.carapace.titre')]);
+    if (d.voile && !u.broken) H.push(['voile', t('combat.voile.court'), t('combat.voile.titre')]);
+    if (u.dort) M.push(['lune', t('st.sommeil'), t('st.d.sommeil')]);
+    return [H, M];
+  }
+  if (u.hp <= 0) return [H, M];
+  if (u.courage > 0) H.push(['sword', t('combat.courage.court'), t('st.d.courage') + n(u.courage)]);
+  if (u.rage > 0) H.push(['sword', t('combat.rage.court'), t('st.d.rage') + n(u.rage)]);
+  if (u.enchant > 0) H.push(['star', t('combat.enchant.court'), t('st.d.enchant', { el: t('element.' + HEROS[u.id].el) }) + n(u.enchant)]);
+  if (u.guard) H.push(['shield', t('st.garde'), t('st.d.garde')]);
+  if (u.taunt) H.push(['shield', t('st.provoc'), t('st.d.provoc')]);
+  if (B.wall === u) H.push(['shield', t('st.rempart'), t('st.d.rempart')]);
+  if (u.esquive) H.push(['run', t('combat.esquive.court'), t('st.d.esquive')]);
+  if (u.saut) H.push(['saut', t('combat.saut.court'), t('st.d.saut')]);
+  if (u.poison) M.push(['drop', t('etat.poison.court'), t('st.d.poison'), 'poison']);
+  if (u.brulure) M.push(['flamme', t('etat.brulure.court'), t('st.d.brulure'), 'brulure']);
+  if (u.torpeur) M.push(['flocon', t('etat.torpeur.court'), t('st.d.torpeur') + n(u.torpeur), 'torpeur']);
+  if (u.oubli > 0) M.push(['oubli', t('combat.oubli.court'), t('st.d.oubli') + n(u.oubli)]);
+  return [H, M];
 }
+function stCase(l, sens) {
+  if (!l.length) return `<em class="stc ${sens} vide"></em>`;
+  const det = esc(l.map(x => x[1] + ' : ' + x[2]).join('\n'));
+  if (l.length === 1) return `<em class="stc ${sens} ${l[0][3] || ''}" data-det="${det}">${stIc(l[0][0])}</em>`;
+  return `<em class="stc ${sens} n" data-det="${det}">${sens === 'haut' ? '▲' : '▼'}${l.length}</em>`;
+}
+function casesStatut(u) { const [H, M] = statuts(u); return `<span class="stcs">${stCase(H, 'haut')}${stCase(M, 'bas')}</span>`; }
+// détail au doigt maintenu, qui disparaît au relâchement
+let stBulle = null;
+function stFerme() { if (stBulle) { stBulle.remove(); stBulle = null; } }
+document.addEventListener('pointerdown', ev => {
+  const c = ev.target.closest && ev.target.closest('.stc[data-det]'); if (!c) return;
+  stFerme(); ev.preventDefault(); ev.stopPropagation();
+  const r = c.getBoundingClientRect(); stBulle = document.createElement('div'); stBulle.className = 'st-bulle';
+  stBulle.innerHTML = c.dataset.det.split('\n').map(l => { const k = l.indexOf(' : '); return `<p><b>${esc(l.slice(0, k))}</b> ${esc(l.slice(k + 3))}</p>`; }).join('');
+  document.body.appendChild(stBulle);
+  const w = stBulle.offsetWidth, h = stBulle.offsetHeight;
+  stBulle.style.left = Math.max(6, Math.min(innerWidth - w - 6, r.left + r.width / 2 - w / 2)) + 'px';
+  stBulle.style.top = (r.top - h - 8 > 6 ? r.top - h - 8 : r.bottom + 8) + 'px';
+}, true);
+document.addEventListener('pointerup', stFerme);
+document.addEventListener('pointercancel', stFerme);
+window.addEventListener('blur', stFerme);
+document.addEventListener('contextmenu', ev => { if (ev.target.closest && ev.target.closest('.stc')) ev.preventDefault(); });
+
 // animation, une seule fois, quand un bonus, un malus ou un état arrive (héros : sur sa carte ; monstre : sur lui)
 const EF_ETAT = { poison: '#b583e6', brulure: '#ff7d4a', torpeur: '#a8d8ff' };
 function effetStatut(u, genre, el, couleur) {
@@ -110,6 +147,7 @@ function effetStatut(u, genre, el, couleur) {
     if (genre === 'haut' || genre === 'bas') {
       for (let i = 0; i < 3; i++) h += `<i style="left:${30 + i * 20}%;animation-delay:${i * 90}ms"></i>`;
       animPose(`<div class="ef-fleches ${genre}" style="--c:${c};left:${x}%;top:${y}%">${h}</div>`, 1100, ou);
+      if (ou) animPose(`<div class="ef-lueur-carte" style="--c:${c}"></div>`, 900, ou);
       if (genre === 'bas') SON.bruitage('malus');
     } else if (genre === 'dort') {
       for (let i = 0; i < 3; i++) h += `<i style="animation-delay:${i * 260}ms;--dx:${8 + i * 9}px">z</i>`;
@@ -119,7 +157,8 @@ function effetStatut(u, genre, el, couleur) {
       animPose(`<div class="apg ef-aspire" style="left:${x}%;top:${y}%">${h}</div>`, 900, ou);
     } else {
       // état reçu : une gerbe à sa couleur, une fois ; la pastille reste ensuite
-      efGerbe(x, y, c, 16, { haut: genre !== 'torpeur', force: .8, ou });
+      efGerbe(x, y, c, 26, { haut: genre !== 'torpeur', force: 1.3, ou });
+      if (ou) animPose(`<div class="ef-lueur-carte" style="--c:${c}"></div>`, 900, ou);
       SON.bruitage('malus');
     }
   }, 40);
