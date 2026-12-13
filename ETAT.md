@@ -1,5 +1,9 @@
 # État du projet
 
+## Version 1.0.2 (en cours, 2026-12-13) : Union plus percutante
+- Mise en scène de l'Union dans moteur/union.js (style « Choc » choisi par Keismey parmi trois essais) : voile sombre, flash, titre UNION, secousse, une entaille de la couleur de l'élément du héros à chaque coup (`unionCoup`), total des dégâts en gros chiffres dorés (`unionFin`), chiffres plus gros pendant l'Union (`.scene.u-on`). Bruitage `unionImpact` (son.js). Dégâts et équilibrage inchangés. Styles `.u-*` en fin de css/jeu.css.
+- AAB : pas encore fabriqué, Keismey donne son accord quand la 1.0.2 est complète.
+
 ## Version 1.0.1 (2026-12-12) : galerie, relire les dialogues, taille du texte
 - Galerie dans le Codex (onglet `galerie`, `galerieHtml`, `voirPanorama` dans moteur/menus.js) : panoramas vus (`S.panos`, noté par l'événement `panorama`), dans l'ordre de l'histoire (`panoramasListe` dans etat.js). Une sauvegarde d'avant retrouve ses panoramas par les dialogues déjà lus (`panoramasVusAvant(S.vus)` dans `migrer`) ; gardés en partie+.
 - Relire les dialogues : les 40 dernières bulles (`RELU` dans recit.js, en mémoire seulement), bouton `#p-relire` en haut du panneau (dès la 2e bulle), fenêtre `openRelire`.

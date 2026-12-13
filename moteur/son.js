@@ -133,6 +133,7 @@ const SON = (() => {
     elF: () => { souffle([400, 2600], .32, 'bandpass', .45, 0, 1.5, .03); for (let i = 0; i < 5; i++) souffle(3000 + Math.random() * 2000, .03, 'bandpass', .2, .05 + Math.random() * .3, 3); },
     elE: () => { for (let i = 0; i < 4; i++) note([300 + i * 90, 900 + i * 150], .09, 'sine', .2, i * .07); souffle(1500, .35, 'lowpass', .12); },
     elV: () => souffle([500, 3200], .45, 'bandpass', .4, 0, 3, .12),
+    unionImpact: () => { note([120, 32], .9, 'sine', .7); souffle([1800, 90], .8, 'lowpass', .6, 0, 1, .005); note([2400, 300], .25, 'triangle', .08); },
     union: () => { arpege([392, 523, 659, 784], .04, .5, 'sawtooth', .05); souffle([800, 4000], .5, 'bandpass', .2, 0, 1, .1); },
     or: () => { note(1568, .07, 'square', .06); note(2093, .2, 'square', .06, .06); },
     trouve: () => arpege([784, 988, 1175, 1568], .07, .3, 'triangle', .13),

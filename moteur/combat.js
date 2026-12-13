@@ -371,16 +371,18 @@ async function heroAct(h, a) {
     bMsg(line); await wait(650); return .8;
   }
   if (a.type === 'union') {
-    B.union = 0; B.streak++; B.inUnion = true; SON.bruitage('union');
-    bMsg(tx('combat.union.texte')); await wait(450);
-    const lines = [];
+    B.union = 0; B.streak++; B.inUnion = true;
+    bMsg(tx('combat.union.texte'));
+    await unionDebut();   // mise en scène seule (moteur/union.js)
+    const lines = []; let total = 0;
     for (const e of aliveE()) for (const m of aliveH()) {
       if (e.hp <= 0) break;
-      const ms = hs(m), base = Math.max(ms.atk * 1.05 - e.def * .6, ms.mag - e.def * .3);
-      lines.push(await strike(e, [HEROS[m.id].el], Math.max(3, base), 1)); await wait(110);
+      const ms = hs(m), base = Math.max(ms.atk * 1.05 - e.def * .6, ms.mag - e.def * .3), avant = e.hp;
+      lines.push(await strike(e, [HEROS[m.id].el], Math.max(3, base), 1)); total += avant - e.hp; await unionCoup(m, e);
     }
     B.inUnion = false;
-    bMsg(lines.filter(l => l.includes('<b>') || /vaincu/.test(l)).join(' ') || esc(t('combat.union.fin'))); bDraw(); await wait(500); return 1.2;
+    await unionFin(total);
+    bMsg(lines.filter(l => l.includes('<b>') || /vaincu/.test(l)).join(' ') || esc(t('combat.union.fin'))); bDraw(); await wait(300); return 1.2;
   }
   const sk = a.sk === 'attaque' ? { el: elArme(h), type: 'phys', pow: 1, pp: 0, cible: 'ennemi', poids: 1 } : TECHNIQUES[a.sk], nomT = t('tech.' + a.sk);
   // Rappel (Gardien des souvenirs) : refait la dernière technique d'un allié (B.dernier)
