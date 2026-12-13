@@ -884,11 +884,11 @@ img[src^="img/"]{image-rendering:auto!important}
 .fin-region .ef-boss b{text-shadow:0 0 12px rgba(233,185,73,.7)}
 /* 6. quête annexe : début (parchemin bleu) et fin (sceau doré) */
 .fin-quete{position:absolute;left:50%;top:40%;z-index:8;pointer-events:none;transform:translate(-50%,-50%);animation:fqVie 3.4s ease-out both}
-.fq-cadre{position:relative;min-width:230px;max-width:88vw;padding:16px 30px 15px;text-align:center;border-radius:6px;overflow:hidden;
+.fq-cadre{position:relative;width:max-content;min-width:230px;max-width:min(90vw,360px);box-sizing:border-box;padding:16px 44px 15px;text-align:center;border-radius:6px;overflow:hidden;
   background:linear-gradient(180deg,rgba(18,22,48,.94),rgba(10,12,30,.94));border:1px solid var(--fq);box-shadow:0 0 0 3px rgba(10,12,30,.7),0 0 0 4px var(--fq2),0 10px 30px rgba(0,0,0,.55),inset 0 0 22px var(--fq3);
   animation:fqOuvre .55s cubic-bezier(.2,1.2,.4,1) both}
 .fq-cadre small{display:block;font:800 10.5px var(--f-ui);letter-spacing:.42em;text-transform:uppercase;color:var(--fq);margin-top:4px}
-.fq-cadre b{display:block;font:700 clamp(17px,5.2vw,22px) var(--f-title);color:#fff6e0;margin-top:4px;white-space:nowrap;text-shadow:0 0 10px var(--fq3)}
+.fq-cadre b{display:block;font:700 clamp(17px,5.2vw,22px) var(--f-title);color:#fff6e0;margin-top:4px;text-wrap:balance;line-height:1.2;text-shadow:0 0 10px var(--fq3)}
 .fq-orne{position:absolute;top:23px;width:26px;height:1px;background:linear-gradient(90deg,transparent,var(--fq))}
 .fq-orne.g{left:8px}.fq-orne.d{right:8px;transform:scaleX(-1)}
 .fq-orne::after{content:"";position:absolute;right:-3px;top:-3px;width:6px;height:6px;background:var(--fq);transform:rotate(45deg)}
@@ -924,3 +924,4 @@ img[src^="img/"]{image-rendering:auto!important}
 @keyframes finTremble{0%,100%{transform:none}20%{transform:translateX(-3px)}40%{transform:translateX(3px)}60%{transform:translateX(-2px)}80%{transform:translateX(2px)}}
 .unit.fin-final-u.dissout img{animation:efDissout 1.4s ease-in forwards!important}
 .stcs .stc:not(.vide){pointer-events:auto}
+.unit.dissout::after{opacity:0}

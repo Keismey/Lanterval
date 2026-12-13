@@ -173,16 +173,20 @@ async function jouerAnnexe(id, silencieux, morceau) {
   if (e.parmi && morceau === undefined) morceau = annexeDispo(id).morceau;
   const evts = e.parmi ? e.parmi[morceau].evenements : e.evenements, k = `a:${id}:${n}` + (e.parmi ? ':' + morceau : '');
   const ctx = { titre: t(id + '.titre'), style: 'side', silencieux, reprise: silencieux ? null : pointDeReprise(k) };
-  await jouer(evts, ctx);
-  if (!silencieux) S.reprise = null;
-  if (ctx.stop) return;
-  if (e.parmi) {
-    S.morceaux[id] = [...morceauxFaits(id).filter(x => x !== morceau), morceau];
-    if (S.morceaux[id].length < e.parmi.length) return;
-    delete S.morceaux[id];
-  }
-  S.annexes[id] = n + 1;
-  if (annexeFinie(id) && !silencieux) { SON.jingle('quete'); finQuete(t(id + '.titre')); logR('journal.log.annexeFinie', { titre: id + '.titre' }); }
+  // une quête lancée pendant l'étape montre son cadre après « Quête accomplie » (finitions.js)
+  if (!silencieux) finDiffererQuetes();
+  try {
+    await jouer(evts, ctx);
+    if (!silencieux) S.reprise = null;
+    if (ctx.stop) return;
+    if (e.parmi) {
+      S.morceaux[id] = [...morceauxFaits(id).filter(x => x !== morceau), morceau];
+      if (S.morceaux[id].length < e.parmi.length) return;
+      delete S.morceaux[id];
+    }
+    S.annexes[id] = n + 1;
+    if (annexeFinie(id) && !silencieux) { SON.jingle('quete'); finQuete(t(id + '.titre')); logR('journal.log.annexeFinie', { titre: id + '.titre' }); }
+  } finally { if (!silencieux) finLibererQuetes(); }
 }
 
 /* Générique de fin, en plein écran sur le village en paix : les lignes de « generique » apparaissent une à une
