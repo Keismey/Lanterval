@@ -39,7 +39,7 @@ function bOverlay() {
     <div class="erow">${e.broken ? `<span class="brk">${esc(t('combat.brise.court'))}</span>` : `<span class="shield" title="${esc(t('combat.garde.titre'))}">${MONSTRES[e.id].intouchable ? '∞' : e.shield}</span>`}${elChips(e)}${e.cristal !== undefined ? `<span class="zz">${esc(t('combat.cristal.' + cristalDe(e).c))}</span>` : ''}</div>${casesStatut(e)}</div>`).join('');
   ovc().innerHTML = `<div class="tl glass"><span class="tll">${esc(t('combat.tours'))}</span>${chips}</div>
    <div class="bmeta">${B.team.length > 1 ? `<span class="glass pips">${esc(t('combat.union'))} ${[0, 1, 2].map(i => `<b class="${B.union > i ? 'on' : ''}"></b>`).join('')}</span>` : ''}${m ? `<span class="glass chain">${esc(t('combat.chaine', { m }))}</span>` : ''}${B.sceau > 0 ? `<span class="glass chain">${esc(t('combat.sceau.reste', { n: B.sceau }))}</span>` : ''}${B.auto ? `<span class="glass autoflag">${esc(t('combat.auto'))}</span>` : ''}</div>${ei}`;
-  majMonstres();
+  majMonstres(); finBarres(); finMeta();
 }
 function bCards() {
   const el = $('#pcards'); if (!el) return;
@@ -50,7 +50,7 @@ function bCards() {
    <div class="bar pp"><i style="width:${h.pp / s.pp * 100}%"></i></div><div class="pc-v"><span>${esc(t('stat.pp'))}</span><b>${h.pp}/${s.pp}</b></div></div>`;
   }).join('') + (B.team.length < 3 ? Array(3 - B.team.length).fill(`<div class="pcard empty">${esc(t('combat.vide'))}</div>`).join('') : '');
   el.classList.toggle('n4', B.team.length === 4); el.classList.toggle('n5', B.team.length > 4);
-  hud();
+  hud(); finBarres();
 }
 function bMsg(texte) { const m = $('#bmsg'); if (m) m.innerHTML = texte; }
 function bDraw() { bOverlay(); bCards(); }
@@ -95,6 +95,7 @@ async function battle(ids, o) {
   const T = o.equipe ? team().filter(h => o.equipe.includes(h.id)) : team();
   if (o.invitee) T.push(mkInvite(o.invitee));
   else if (S.f.varen && !S.f.varenreste && !o.equipe && lieuActuel() === 'escalier') T.push(mkInvite('varen'));
+  finCombatDebut();
   B = { zone: o.zone, canFlee: o.canFlee !== false, boss: !!o.boss, quest: !!o.quest, perdu: !!o.perdu, union: 0, streak: 0, turns: 0, cur: null, targeting: false, team: T, st: {}, auto: false, wall: null, sceau: 0, dernier: {},
     enemies: ids.map(id => {
       vus[id] = (vus[id] || 0) + 1;
@@ -260,7 +261,7 @@ async function heroCommand(h) {
       { k: 'skills', ic: 'spark', label: esc(t('combat.cmd.tech')), sub: esc(h.oubli > 0 ? t('combat.cmd.tech.oubli', { n: h.oubli }) : t('classe.' + h.job)), dis: h.oubli > 0 },
       { k: 'objet', ic: 'bag', label: esc(t('combat.cmd.objet')), sub: esc(t('combat.cmd.objet.sous', { n: itemCount() })), dis: !itemCount() },
       { k: 'garde', ic: 'shield', label: esc(t('combat.cmd.garde')), sub: esc(t('combat.cmd.garde.sous')) },
-      { k: 'union', ic: 'link', label: esc(t('combat.union')), sub: esc(B.team.length < 2 ? t('combat.cmd.union.seul') : B.union >= 3 ? t('combat.cmd.union.prete') : `${B.union}/3`), dis: B.union < 3 || solo, cls: B.union >= 3 && !solo ? 'main' : '' },
+      { k: 'union', ic: 'link', label: esc(t('combat.union')), sub: esc(B.team.length < 2 ? t('combat.cmd.union.seul') : B.union >= 3 ? t('combat.cmd.union.prete') : `${B.union}/3`), dis: B.union < 3 || solo, cls: B.union >= 3 && !solo ? 'main fin-prete' : '' },
       { k: 'auto', ic: 'play', label: esc(t('combat.auto')), sub: esc(t(B.autoOk ? 'combat.cmd.auto.sous' : 'combat.cmd.auto.non')), dis: !B.autoOk },
       { k: 'fuir', ic: 'run', label: esc(t('combat.cmd.fuir')), sub: esc(t(B.canFlee ? 'combat.cmd.fuir.sous' : 'combat.cmd.fuir.non')), dis: !B.canFlee }
     ];

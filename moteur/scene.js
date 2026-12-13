@@ -45,6 +45,7 @@ function setDecor(id, o) {
   } else {
     box.innerHTML = `<div class="cadre"><span>${esc(t('scene.image'))}</span><b>${esc(f.sujet || id)}</b></div>`;
   }
+  finAmbiance(id, SCENE.pano);
 }
 function dessinerCanvas() {
   const cv = $('#cv'), sc = $('#scene'); if (!cv) return;

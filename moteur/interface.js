@@ -14,6 +14,7 @@ function hud() {
   h.innerHTML = `${OPT.chrono ? `<span class="bourse-chrono">${bourse}<span class="chrono" id="hb-chrono" title="${esc(t('stats.temps'))}">${ic('clock')}${fmtH(S.st.time)}</span></span>` : bourse}<span class="sp"></span>
   <button class="ibtn" id="hb-inv" aria-label="${esc(t('menu.inventaire'))}" title="${esc(t('menu.inventaire'))}">${ic('bag')}</button><button class="ibtn" id="hb-eq" aria-label="${esc(t('menu.equipe'))}" title="${esc(t('menu.equipe'))}" ${B ? 'disabled' : ''}>${ic('users')}</button><button class="ibtn" id="hb-cx" aria-label="${esc(t('menu.codex'))}" title="${esc(t('menu.codex'))}">${ic('book')}${persoNouveautes() ? '<span class="pastille"></span>' : ''}</button><button class="ibtn" id="hb-j" aria-label="${esc(t('menu.journal'))}" title="${esc(t('menu.journal'))}">${ic('scroll')}</button><button class="ibtn" id="hb-opt" aria-label="${esc(t('menu.options'))}" title="${esc(t('menu.options'))}">${ic('gear')}</button>`;
   $('#hb-inv').onclick = () => openInv('obj'); $('#hb-eq').onclick = () => { if (!B) openParty(); }; $('#hb-cx').onclick = () => openCodex(persoNouveautes() ? 'perso' : 'best'); $('#hb-j').onclick = openJournal; $('#hb-opt').onclick = () => openOptions();
+  finOr();
 }
 
 // taille du texte des dialogues (Options, 1.0.1) : normal ou grand
@@ -30,6 +31,7 @@ function show(text, o = {}) {
     const relire = o.relire && RELU.length > 1 ? `<button class="ibtn relire" id="p-relire" aria-label="${esc(t('relire.titre'))}" title="${esc(t('relire.titre'))}">${ic('histo')}</button>` : '';
     p.innerHTML = `${relire}${o.title ? `<div class="ptitle">${esc(o.title)}</div>` : ''}${o.who ? `<div class="who ${o.court ? 'court' : ''}">${av(o.portrait)}<div class="who-t"><b>${esc(o.who)}</b>${o.court ? `<div class="ptext ligne">${text}</div>` : ''}</div>${bourse}</div>` : ''}
       ${o.court && o.who ? '' : `<div class="ptext">${text}</div>`}${o.note ? `<p class="note">${o.note}</p>` : ''}${o.tabs ? `<div class="tabs ptabs">${o.tabs.map(x => `<button class="tab txt ${x.cls || ''} ${x.k === o.tab ? 'on' : ''}" data-t="${x.k}">${esc(x.label)}</button>`).join('')}</div>` : ''}<div class="acts ${o.acts || ''}">${btns(ch)}</div>`;
+    finOrateur(o.who ? o.portrait : null);
     const ligne = p.querySelector('.ptext.ligne'); if (ligne) ligne.onclick = () => ligne.classList.toggle('ouverte');
     let fini = false;
     const choisir = k => { if (fini) return; fini = true; document.removeEventListener('click', partout); res(k); };

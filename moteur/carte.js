@@ -93,8 +93,12 @@ function renderMap() {
   const ici = lieuActuel(), tous = Object.keys(LIEUX).filter(lieuVisible), ids = tous.filter(id => regionsDu(id).includes(reg)), R = {};
   for (const id of tous) if (id !== ici && lieuOuvert(id) && !LIEUX[id].bientot) { const r = route(id); if (r) R[id] = r; }
   const pos = id => surCarte(id, reg), verrou = id => !!R[id] && trajetVerrouille(id, R[id]);
-  const traits = LIENS.filter(([a, b]) => regionDe(a) === reg && regionDe(b) === reg).map(([a, b]) => [lieuDe(a), lieuDe(b)]).filter(([a, b]) => ids.includes(a) && ids.includes(b)).map(([a, b]) => {
-    const ferme = !lieuOuvert(a) || !lieuOuvert(b) || LIEUX[a].bientot || LIEUX[b].bientot;
+  const paires = LIENS.filter(([a, b]) => regionDe(a) === reg && regionDe(b) === reg).map(([a, b]) => [lieuDe(a), lieuDe(b)]).filter(([a, b]) => ids.includes(a) && ids.includes(b));
+  const ouvert = ([a, b]) => !(!lieuOuvert(a) || !lieuOuvert(b) || LIEUX[a].bientot || LIEUX[b].bientot);
+  finTraceInit(paires.filter(ouvert).map(p => p.join('|')));
+  const traits = paires.map(([a, b]) => {
+    const ferme = !ouvert([a, b]), neuf = !ferme && finTraceNeuf(a + '|' + b);
+    if (neuf) return `<line class="fin-neuf" data-b="${b}" data-x2="${pos(b).x * 100}" data-y2="${pos(b).y * 100}" x1="${pos(a).x * 100}" y1="${pos(a).y * 100}" x2="${pos(a).x * 100}" y2="${pos(a).y * 100}" stroke="#fff1c0" stroke-width="3" stroke-dasharray="7 5" vector-effect="non-scaling-stroke"/>`;
     return `<line x1="${pos(a).x * 100}" y1="${pos(a).y * 100}" x2="${pos(b).x * 100}" y2="${pos(b).y * 100}" stroke="${ferme ? '#aab0c8' : '#fff1c0'}" stroke-width="${ferme ? 2 : 3}" stroke-dasharray="${ferme ? '3 5' : '7 5'}" vector-effect="non-scaling-stroke" opacity="${ferme ? .6 : .95}"/>`;
   }).join('');
   const noeuds = ids.map(id => {
@@ -112,6 +116,7 @@ function renderMap() {
     renderMap();
   };
   ovc().querySelectorAll('.node').forEach(b => b.onclick = () => clic(b.dataset.n));
+  finTracer();
   // boutons : les lieux de cette carte, et les villages des autres régions
   const opts = Object.entries(R).filter(([id]) => ids.includes(id) || LIEUX[id].type === 'village').map(([id, r]) => ({ k: id, ic: verrou(id) ? 'lock' : LIEUX[id].type === 'village' ? 'home' : 'run', cls: verrou(id) ? 'verrou' : '', label: esc(nomLieu(id)) + (ids.includes(id) ? '' : ` <small>${esc(nomCarte(regionsDu(id)[0]))}</small>`), sub: esc(verrou(id) ? t('verrou.court') : charrette(id) ? t('carte.charrette') : plume(id) && r.via.length ? t('carte.plume') : viaTxt(r.via)), bang: verrou(id) ? '' : queteSur(id) || (ids.includes(id) ? '' : queteRegion(regionsDu(id)[0], ids)) }));
   opts.push({ k: 'back', ic: 'back', label: esc(t('carte.rester')), sub: esc(ouSuisJe()), cls: 'ghost' });
