@@ -147,7 +147,7 @@ async function finCoupFinal(e) {
   sc.classList.add('fin-final');
   if (u) u.classList.add('fin-final-u');
   await wait(900);
-  if (u) u.classList.add('dissout');
+  if (u) { u.classList.remove('bondit', 'touche', 'rage'); u.classList.add('dissout'); setTimeout(() => u.classList.remove('dissout'), 1600); }
   const [x, y] = epos(e); efGerbe(x, y + 10, '#fff4d0', 40, { haut: true, force: 1.6 });
   await wait(1300);
   sc.classList.remove('fin-final');

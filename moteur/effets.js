@@ -24,7 +24,8 @@ function effetBrise(e) {
 }
 // 2. mort : flash blanc puis dissolution vers le haut
 function effetMort(e) {
-  const u = efUnit(e); if (u) u.classList.add('dissout');
+  // le monstre mort ne garde aucune autre animation (bond, coup reçu…), puis .mort le cache pour de bon
+  const u = efUnit(e); if (u) { u.classList.remove('bondit', 'touche', 'rage'); u.classList.add('dissout'); setTimeout(() => u.classList.remove('dissout'), 900); }
   const [x, y] = epos(e);
   efGerbe(x, y + 14, '#fff4d0', 18, { haut: true, force: 1.2 });
 }
