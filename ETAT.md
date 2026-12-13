@@ -2,6 +2,7 @@
 
 ## Version 1.0.2 (en cours, 2026-12-13) : Union plus percutante
 - Mise en scène de l'Union dans moteur/union.js (style « Choc » choisi par Keismey parmi trois essais) : voile sombre, flash, titre UNION, secousse, une entaille de la couleur de l'élément du héros à chaque coup (`unionCoup`), total des dégâts en gros chiffres dorés (`unionFin`), chiffres plus gros pendant l'Union (`.scene.u-on`). Bruitage `unionImpact` (son.js). Dégâts et équilibrage inchangés. Styles `.u-*` en fin de css/jeu.css.
+- Mise à jour obligatoire (moteur/maj.js, comme Pico-Clinic et Oxyblox) : dans l'appli Android, au démarrage, `@capawesome/capacitor-app-update` (ajouté au workflow android.yml) demande à Play si une version plus récente existe ; si oui, fenêtre bloquante `#maj` (textes `maj.*`), bouton vers la fiche Play, le retour quitte l'appli. Hors connexion, rien ne bloque. Aperçu : `?debug=1&maj=1`. Ne joue qu'à partir de la 1.0.2 installée (les 1.0.0/1.0.1 n'ont pas le code).
 - AAB : pas encore fabriqué, Keismey donne son accord quand la 1.0.2 est complète.
 
 ## Version 1.0.1 (2026-12-12) : galerie, relire les dialogues, taille du texte

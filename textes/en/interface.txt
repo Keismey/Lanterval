@@ -1798,3 +1798,12 @@ Current class
 
 == equipe.codex
 Codex
+
+== maj.titre
+Update required
+
+== maj.texte
+A new version of Lanterval is available on the Play Store. Update the game to keep playing: your save is kept.
+
+== maj.bouton
+Update

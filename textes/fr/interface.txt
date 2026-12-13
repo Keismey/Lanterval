@@ -1830,3 +1830,12 @@ Classe actuelle
 
 == equipe.codex
 Codex
+
+== maj.titre
+Mise à jour requise
+
+== maj.texte
+Une nouvelle version de Lanterval est disponible sur le Play Store. Mets le jeu à jour pour continuer : ta partie est gardée.
+
+== maj.bouton
+Mettre à jour
