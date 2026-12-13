@@ -1826,6 +1826,12 @@ The Cendre Plains
 == fin.region.vents
 The High Winds
 
+== fin.nouveau
+New
+
+== fin.quete.debut
+New quest
+
 == fin.quete
 Quest complete
 

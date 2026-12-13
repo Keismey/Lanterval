@@ -103,8 +103,8 @@ function need(l) { return Math.round(20 + 15 * l + .5 * l * l); }
 
 /* ---------- Sac, codex, journal ---------- */
 function logR(cle, v) { S.st.log.push([S.st.time, cle, v || null]); }
-function addItem(k, n) { S.inv[k] = (S.inv[k] || 0) + n; }
-function addEq(k) { S.bag[k] = (S.bag[k] || 0) + 1; }
+function addItem(k, n) { if (n > 0) finNoter(k); S.inv[k] = (S.inv[k] || 0) + n; }
+function addEq(k) { finNoter(k); S.bag[k] = (S.bag[k] || 0) + 1; }
 function eqVal(k) { const e = EQUIPEMENT[k]; return e.cadeau ? 0 : e.v || Math.floor((e.prix || 0) * .4); }
 function itemCount() { return Object.keys(OBJETS).reduce((a, k) => a + (S.inv[k] || 0), 0); }
 function best(id) { return S.best[id] || (S.best[id] = { weak: [], res: [] }); }

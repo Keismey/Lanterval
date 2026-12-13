@@ -139,6 +139,8 @@ const SON = (() => {
     faiblesseMag: () => { souffle([700, 5000], .3, 'bandpass', .36, 0, 3, .01); note([220, 110], .2, 'sine', .25); note(1568, .3, 'sine', .14, .03); note(2349, .35, 'sine', .1, .09); note(3136, .3, 'sine', .06, .14); },
     // coup d'arme simple : plus sec et plus métallique que le choc lourd des techniques physiques
     coupLame: () => { souffle([4200, 900], .09, 'bandpass', .45, 0, 1.4); note([260, 90], .08, 'sine', .3); note(2900, .07, 'square', .025, .01); },
+    queteDebut: () => { harpe([392, 523, 659, 784], 0, .07); note(1047, .9, 'sine', .07, .3, .05); souffle([600, 2400], .7, 'bandpass', .06, .05, 2, .2); },
+    coupFinal: () => { note([90, 28], 1.6, 'sine', .8); souffle([2500, 60], 1.4, 'lowpass', .55, 0, 1, .005); note([3200, 800], .5, 'triangle', .06); },
     unionPip: () => { note(1760, .12, 'sine', .1); note(2637, .2, 'sine', .07, .05); souffle(7000, .2, 'highpass', .06, .02); },
     chaine: () => { note([660, 990], .12, 'triangle', .1); note(1320, .15, 'sine', .06, .06); },
     region: () => { [262, 392, 523].forEach(f => note(f, 1.6, 'triangle', .07, 0, .25)); note(784, 1.2, 'sine', .06, .35, .2); souffle([300, 1200], 1.2, 'bandpass', .08, 0, 1, .4); },

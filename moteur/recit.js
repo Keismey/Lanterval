@@ -55,7 +55,7 @@ const EVENEMENTS = {
   // « !escalier » retire le drapeau
   async drapeau([id]) { if (id.startsWith('!')) delete S.f[id.slice(1)]; else S.f[id] = true; },
   // « fer » : la quête annexe démarre sans passer par l'offre de son donneur (quêtes qui s'enchaînent)
-  async lance([id], ctx) { if (annexeEtat(id)) return; S.annexes[id] = 1; if (!ctx.silencieux) logR('journal.log.annexe', { titre: id + '.titre' }); },
+  async lance([id], ctx) { if (annexeEtat(id)) return; S.annexes[id] = 1; if (!ctx.silencieux) finQueteDebut(t(id + '.titre')); if (!ctx.silencieux) logR('journal.log.annexe', { titre: id + '.titre' }); },
   async degats([spec]) { appliquerEffet('degats ' + spec); },
   async revele([spec]) { const [id, el] = spec.split(/\s+/); if (el) { reveal(id, el); seen(id); } else revealAll(id); },
   async position([pos]) { S.loc = pos; },
@@ -164,6 +164,7 @@ async function jouerOffre(id) {
   S.reprise = null;
   if (ctx.stop) return;
   S.annexes[id] = 1;
+  finQueteDebut(t(id + '.titre'));
   logR('journal.log.annexe', { titre: id + '.titre' });
 }
 // morceau : pour une étape en désordre (parmi), le morceau joué ; l'étape est finie quand tous ses morceaux le sont
