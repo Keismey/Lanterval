@@ -1810,3 +1810,15 @@ Update
 
 == ef.boss
 Boss
+
+== st.garde
+Guard
+
+== st.provoc
+Taunt
+
+== st.rempart
+Bulwark
+
+== st.charge
+Charging

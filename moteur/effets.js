@@ -66,3 +66,61 @@ function effetTresor() {
   animPose(`<div class="ef-tresor"><span>${ic('bag')}</span></div>`, 1300);
   efGerbe(50, 45, '#ffd77a', 22, { force: 1.3 });
 }
+
+/* ---------- États, bonus et malus ---------- */
+// petites icônes d'état sur la carte d'un héros, à la place de la classe (qui revient quand il n'y a plus rien) :
+// fond doré ▲ = bonus, violet ▼ = malus, états à leur couleur ; le chiffre = actions restantes
+const ST_ICO = {
+  flamme: '<path d="M12 2c1 4 6 6 6 12a6 6 0 0 1-12 0c0-3 2-5 3-7 0 2 1 3 2 3 0-3-1-5 1-8z"/>',
+  flocon: '<path d="M12 2v20M3.3 7l17.4 10M3.3 17 20.7 7M9 4l3 2 3-2M9 20l3-2 3 2"/>',
+  saut: '<path d="M12 20V4M5 11l7-7 7 7"/>',
+  oubli: '<path d="M4 12h16M12 4v16" transform="rotate(45 12 12)"/><circle cx="12" cy="12" r="9"/>',
+};
+const stIc = n => ST_ICO[n] ? `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ST_ICO[n]}</svg>` : ic(n);
+function pastilles(h) {
+  if (h.hp <= 0) return '';
+  const p = [], v = x => x > 0 ? x : '';
+  // [classe, icône, nom (pour le titre), compteur]
+  if (h.courage > 0) p.push(['haut', 'sword', t('combat.courage.court'), v(h.courage)]);
+  if (h.rage > 0) p.push(['haut rage', 'sword', t('combat.rage.court'), v(h.rage)]);
+  if (h.enchant > 0) p.push(['haut el-' + HEROS[h.id].el, 'star', t('combat.enchant.court'), v(h.enchant)]);
+  if (h.guard || h.taunt || B.wall === h) p.push(['haut garde', 'shield', t(h.taunt ? 'st.provoc' : B.wall === h ? 'st.rempart' : 'st.garde'), '']);
+  if (h.esquive) p.push(['haut', 'run', t('combat.esquive.court'), '']);
+  if (h.saut) p.push(['haut', 'saut', t('combat.saut.court'), '']);
+  if (h.poison) p.push(['etat poison', 'drop', t('etat.poison.court'), '']);
+  if (h.brulure) p.push(['etat brulure', 'flamme', t('etat.brulure.court'), '']);
+  if (h.torpeur) p.push(['etat torpeur', 'flocon', t('etat.torpeur.court'), v(h.torpeur)]);
+  if (h.oubli > 0) p.push(['bas', 'oubli', t('combat.oubli.court'), v(h.oubli)]);
+  if (!p.length) return '';
+  // une seule : son nom en entier ; plusieurs : les icônes
+  if (p.length === 1) { const [c, i, n, k] = p[0]; return `<div class="pc-st"><em class="st ${c} long">${stIc(i)}${esc(n)}${k ? ' ' + k : ''}</em></div>`; }
+  // à partir de trois, les icônes seules (sans compteur) pour tenir dans une carte étroite
+  const court = p.length > 2;
+  return `<div class="pc-st">${p.map(([c, i, n, k]) => `<em class="st ${c}" title="${esc(n)}">${stIc(i)}${k && !court ? `<sub>${k}</sub>` : ''}</em>`).join('')}</div>`;
+}
+// animation, une seule fois, quand un bonus, un malus ou un état arrive (héros : sur sa carte ; monstre : sur lui)
+const EF_ETAT = { poison: '#b583e6', brulure: '#ff7d4a', torpeur: '#a8d8ff' };
+function effetStatut(u, genre, el, couleur) {
+  const c = couleur || (el ? ANIM_EL[el] : genre === 'haut' ? '#ffd77a' : genre === 'bas' ? '#b583e6' : genre === 'charge' ? '#8ff3ff' : genre === 'dort' ? '#a8c8ff' : EF_ETAT[genre]);
+  let ou, x, y;
+  if (u.isEnemy) { [x, y] = epos(u); y += 8; } else { ou = efCarte(u); if (!ou) return; x = 50; y = 55; }
+  setTimeout(() => {
+    if (!u.isEnemy) ou = efCarte(u) || ou;   // la carte a pu être redessinée
+    let h = '';
+    if (genre === 'haut' || genre === 'bas') {
+      for (let i = 0; i < 3; i++) h += `<i style="left:${30 + i * 20}%;animation-delay:${i * 90}ms"></i>`;
+      animPose(`<div class="ef-fleches ${genre}" style="--c:${c};left:${x}%;top:${y}%">${h}</div>`, 1100, ou);
+      if (genre === 'bas') SON.bruitage('malus');
+    } else if (genre === 'dort') {
+      for (let i = 0; i < 3; i++) h += `<i style="animation-delay:${i * 260}ms;--dx:${8 + i * 9}px">z</i>`;
+      animPose(`<div class="ef-zzz" style="left:${x}%;top:${y - 6}%">${h}</div>`, 1500, ou);
+    } else if (genre === 'charge') {
+      for (let i = 0; i < 12; i++) { const a = i / 12 * Math.PI * 2; h += `<i class="ap" style="--c:${c};--dx:${(Math.cos(a) * 60).toFixed(0)}px;--dy:${(Math.sin(a) * 50).toFixed(0)}px;--s:5px;--d:700ms"></i>`; }
+      animPose(`<div class="apg ef-aspire" style="left:${x}%;top:${y}%">${h}</div>`, 900, ou);
+    } else {
+      // état reçu : une gerbe à sa couleur, une fois ; la pastille reste ensuite
+      efGerbe(x, y, c, 16, { haut: genre !== 'torpeur', force: .8, ou });
+      SON.bruitage('malus');
+    }
+  }, 40);
+}

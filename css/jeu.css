@@ -811,3 +811,30 @@ img[src^="img/"]{image-rendering:auto!important}
 .ef-tresor span svg{width:30px;height:30px}
 @keyframes efTresor{0%{opacity:0;transform:translateY(30px) scale(.3)}25%{opacity:1;transform:translateY(-14px) scale(1.1)}40%{transform:none}80%{opacity:1}100%{opacity:0;transform:translateY(-10px) scale(.9)}}
 .apg{position:absolute}
+
+/* ---------- États, bonus et malus (effets.js) ---------- */
+.pc-st{display:flex;flex-wrap:wrap;gap:1px 2px;margin-top:2px;min-width:0}
+.st{position:relative;flex:none;display:inline-flex;align-items:center;gap:2px;height:15px;min-width:15px;padding:0 2px;border-radius:4px;font:800 9px/1 var(--f-ui);font-style:normal;white-space:nowrap;box-shadow:inset 0 0 0 1px rgba(255,255,255,.25)}
+.st svg{width:10px;height:10px;flex:none}
+.st sub{font-size:8px;line-height:1;vertical-align:baseline;margin-left:-1px}
+.st.long{padding:0 4px 0 3px;max-width:100%;overflow:hidden;text-overflow:ellipsis}
+.st.haut{color:#2a1b00;background:linear-gradient(#ffe9a8,#e9b949)}
+.st.haut.rage{color:#fff;background:linear-gradient(#ff8a7a,#c8322a)}
+.st.haut.garde{color:#10203a;background:linear-gradient(#e2ecff,#9fbbe8)}
+.st.haut[class*=el-]{color:#10131f;background:var(--elc2,#ddd)}
+.st.el-T{--elc2:var(--el-T)}.st.el-F{--elc2:var(--el-F)}.st.el-E{--elc2:var(--el-E)}.st.el-V{--elc2:var(--el-V)}.st.el-L{--elc2:var(--el-L)}
+.st.bas{color:#efe3ff;background:#5b3a86}
+.st.etat.poison{color:#e7d4ff;background:#5b2e7a}.st.etat.brulure{color:#ffe0c9;background:#8a3414}.st.etat.torpeur{color:#d9f0ff;background:#2d4f6b}
+.zz.haut{background:#ffcf9a;color:#3a1400;white-space:nowrap}.zz.haut::before{content:"▲ ";font-size:8px;display:inline}
+.zz.bas{background:#c8b6ff;color:#1e1240;white-space:nowrap}.zz.bas::before{content:"▼ ";font-size:8px;display:inline}
+.ef-fleches{width:70px;height:60px;margin:-30px 0 0 -35px;pointer-events:none;z-index:4}
+.pcard .ef-fleches{position:absolute}
+.ef-fleches i{position:absolute;top:50%;width:14px;height:10px;margin-left:-7px;background:var(--c);clip-path:polygon(50% 0,100% 70%,78% 100%,50% 45%,22% 100%,0 70%);filter:drop-shadow(0 0 4px var(--c));animation:efMonte .8s ease-out both}
+.ef-fleches.bas i{rotate:180deg;animation-name:efDescend}
+@keyframes efMonte{0%{opacity:0;transform:translateY(16px)}25%{opacity:1}100%{opacity:0;transform:translateY(-26px)}}
+@keyframes efDescend{0%{opacity:0;transform:translateY(16px)}25%{opacity:1}100%{opacity:0;transform:translateY(-26px)}}
+.ef-zzz{width:0;height:0}
+.ef-zzz i{position:absolute;font:italic 800 18px var(--f-title);color:#cfe0ff;text-shadow:0 0 6px #7fa8ff;animation:efZ 1.1s ease-out both}
+@keyframes efZ{0%{opacity:0;transform:translate(0,0) scale(.6)}25%{opacity:1}100%{opacity:0;transform:translate(var(--dx),-36px) scale(1.2)}}
+.ef-aspire .ap{animation-name:efAspire}
+@keyframes efAspire{0%{opacity:0;transform:translate(var(--dx),var(--dy))}30%{opacity:1}100%{opacity:0;transform:translate(0,0) scale(.3)}}

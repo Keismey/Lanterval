@@ -1842,3 +1842,15 @@ Mettre à jour
 
 == ef.boss
 Boss
+
+== st.garde
+Garde
+
+== st.provoc
+Provoc.
+
+== st.rempart
+Rempart
+
+== st.charge
+Charge
