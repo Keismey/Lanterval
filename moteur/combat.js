@@ -36,7 +36,7 @@ function bOverlay() {
   const m = chaine();
   const ei = B.enemies.map((e, i) => e.hp <= 0 ? '' : `<div class="einfo glass ${B.targeting ? 'tg' : ''} ${B.enemies.length === 1 ? 'seul' : ''}" data-ei="${i}" style="left:${e.px * 100}%;top:${(e.py * 100 + 1.5).toFixed(1)}%">
     <div class="nm">${esc(e.name)}</div><div class="bar ${e.hp / e.mhp < .3 ? 'low' : ''}"><i style="width:${e.hp / e.mhp * 100}%"></i></div>
-    <div class="erow">${e.broken ? `<span class="brk">${esc(t('combat.brise.court'))}</span>` : `<span class="shield" title="${esc(t('combat.garde.titre'))}">${MONSTRES[e.id].intouchable ? '∞' : e.shield}</span>`}${elChips(e)}${e.dort ? `<span class="zz">${esc(t('combat.dort.court'))}</span>` : ''}${e.air ? `<span class="zz">${esc(t('combat.air.court'))}</span>` : ''}${MONSTRES[e.id].carapace && !e.broken ? `<span class="zz" title="${esc(t('combat.carapace.titre'))}">${esc(t('combat.carapace.court'))}</span>` : ''}${MONSTRES[e.id].voile && !e.broken ? `<span class="zz" title="${esc(t('combat.voile.titre'))}">${esc(t('combat.voile.court'))}</span>` : ''}${e.phase2 ? `<span class="zz">${esc(t('combat.fx.rage'))}</span>` : ''}${e.cristal !== undefined ? `<span class="zz">${esc(t('combat.cristal.' + cristalDe(e).c))}</span>` : ''}</div></div>`).join('');
+    <div class="erow">${e.broken ? `<span class="brk">${esc(t('combat.brise.court'))}</span>` : `<span class="shield" title="${esc(t('combat.garde.titre'))}">${MONSTRES[e.id].intouchable ? '∞' : e.shield}</span>`}${elChips(e)}${e.cristal !== undefined ? `<span class="zz">${esc(t('combat.cristal.' + cristalDe(e).c))}</span>` : ''}${casesStatut(e)}</div></div>`).join('');
   ovc().innerHTML = `<div class="tl glass"><span class="tll">${esc(t('combat.tours'))}</span>${chips}</div>
    <div class="bmeta">${B.team.length > 1 ? `<span class="glass pips">${esc(t('combat.union'))} ${[0, 1, 2].map(i => `<b class="${B.union > i ? 'on' : ''}"></b>`).join('')}</span>` : ''}${m ? `<span class="glass chain">${esc(t('combat.chaine', { m }))}</span>` : ''}${B.sceau > 0 ? `<span class="glass chain">${esc(t('combat.sceau.reste', { n: B.sceau }))}</span>` : ''}${B.auto ? `<span class="glass autoflag">${esc(t('combat.auto'))}</span>` : ''}</div>${ei}`;
   majMonstres();
@@ -45,7 +45,7 @@ function bCards() {
   const el = $('#pcards'); if (!el) return;
   el.innerHTML = B.team.map(h => {
     const s = hs(h);
-    return `<div class="pcard ${B.cur === h ? 'act' : ''} ${h.hp <= 0 ? 'ko' : ''}" data-h="${h.id}"><div class="pc-top">${av(h.id, 'sm')}<div class="pc-n"><b>${esc(nomH(h))}</b><span>${esc(t('classe.' + h.job))}${h.courage > 0 ? ' · ' + esc(t('combat.courage.court')) : ''}${h.rage > 0 ? ' · ' + esc(t('combat.rage.court')) : ''}${h.esquive ? ' · ' + esc(t('combat.esquive.court')) : ''}${h.enchant > 0 ? ' · ' + esc(t('combat.enchant.court')) : ''}${h.saut ? ' · ' + esc(t('combat.saut.court')) : ''}${h.oubli > 0 ? ' · ' + esc(t('combat.oubli.court')) : ''}${ETATS.filter(x => h[x]).map(x => ` · <b class="etat ${x}">${esc(t('etat.' + x + '.court'))}</b>`).join('')}</span></div></div>
+    return `<div class="pcard ${B.cur === h ? 'act' : ''} ${h.hp <= 0 ? 'ko' : ''}" data-h="${h.id}">${casesStatut(h)}<div class="pc-top">${av(h.id, 'sm')}<div class="pc-n"><b>${esc(nomH(h))}</b><span>${esc(t('classe.' + h.job))}</span></div></div>
    <div class="bar ${h.hp / s.hp < .3 ? 'low' : ''}"><i style="width:${h.hp / s.hp * 100}%"></i></div><div class="pc-v"><span>${esc(t('stat.hp'))}</span><b>${h.hp}/${s.hp}</b></div>
    <div class="bar pp"><i style="width:${h.pp / s.pp * 100}%"></i></div><div class="pc-v"><span>${esc(t('stat.pp'))}</span><b>${h.pp}/${s.pp}</b></div></div>`;
   }).join('') + (B.team.length < 3 ? Array(3 - B.team.length).fill(`<div class="pcard empty">${esc(t('combat.vide'))}</div>`).join('') : '');
@@ -354,7 +354,7 @@ async function heroAct(h, a) {
   if (acc && acc.regen && h.hp < s.hp) { const v = Math.min(Math.round(s.hp * acc.regen), s.hp - h.hp); h.hp += v; bCards(); heroFx(h, '+' + v, 'heal'); }
   // la cible est tombée entre-temps : on vise un autre ennemi
   if (a.t && a.t.isEnemy && a.t.hp <= 0) { const al = aliveE(); if (al.length) a.t = pick(al); }
-  if (a.type === 'garde') { h.guard = true; bMsg(esc(t('combat.garde.texte', { nom: nm }))); bCards(); await wait(500); return .6; }
+  if (a.type === 'garde') { h.guard = true; effetStatut(h, 'haut'); bMsg(esc(t('combat.garde.texte', { nom: nm }))); bCards(); await wait(500); return .6; }
   if (a.type === 'fuir') {
     if (Math.random() < .7) { bMsg(esc(t('combat.fuite'))); await wait(650); return 'fled'; }
     B.streak = 0; bMsg(esc(t('combat.fuite.rate'))); await wait(650); return 1;
@@ -403,19 +403,19 @@ async function heroAct(h, a) {
   }
   if (sk.type === 'soin') { const c = a.t, v = Math.min(Math.round(s.mag * sk.pow + 12), hs(c).hp - c.hp); c.hp += v; bCards(); heroFx(c, '+' + v, 'heal'); bMsg(esc(t('combat.soin', { nom: nm, cible: nomH(c), n: v }))); await wait(650); return sk.poids; }
   if (sk.type === 'soins') { const vs = []; for (const c of aliveH()) { const v = Math.min(Math.round(s.mag * sk.pow + 8), hs(c).hp - c.hp); c.hp += v; vs.push([c, v]); } bCards(); vs.forEach(([c, v]) => heroFx(c, '+' + v, 'heal')); bMsg(esc(t('combat.soins', { nom: nm }))); await wait(700); return sk.poids; }
-  if (sk.type === 'provoc') { h.taunt = true; bMsg(esc(t('combat.provoc', { nom: nm }))); bCards(); await wait(550); return sk.poids; }
-  if (sk.type === 'rempart') { B.wall = h; bMsg(esc(t('combat.rempart', { nom: nm }))); await wait(600); return sk.poids; }
+  if (sk.type === 'provoc') { h.taunt = true; effetStatut(h, 'haut'); bMsg(esc(t('combat.provoc', { nom: nm }))); bCards(); await wait(550); return sk.poids; }
+  if (sk.type === 'rempart') { B.wall = h; effetStatut(h, 'haut'); bMsg(esc(t('combat.rempart', { nom: nm }))); await wait(600); return sk.poids; }
   if (sk.type === 'meditation') {
     const v = Math.min(Math.round(s.hp * .3), s.hp - h.hp), p = Math.min(8, s.pp - h.pp); h.hp += v; h.pp += p; bCards(); heroFx(h, '+' + v, 'heal');
     bMsg(esc(t('combat.meditation', { nom: nm, n: v, p }))); await wait(650); return sk.poids;
   }
-  if (sk.type === 'esquive') { h.esquive = true; bMsg(esc(t('combat.esquive', { nom: nm }))); bCards(); await wait(550); return sk.poids; }
+  if (sk.type === 'esquive') { h.esquive = true; effetStatut(h, 'haut'); bMsg(esc(t('combat.esquive', { nom: nm }))); bCards(); await wait(550); return sk.poids; }
   if (sk.type === 'courage') {
-    for (const c of aliveH()) { c.courage = 3; heroFx(c, esc(t('combat.courage.court')), 'heal'); }
+    for (const c of aliveH()) { c.courage = 3; heroFx(c, esc(t('combat.courage.court')), 'heal'); effetStatut(c, 'haut'); }
     bMsg(tx('combat.courage', { nom: nm })); bCards(); await wait(700); return sk.poids;
   }
   if (sk.type === 'vol') { bMsg(voler(a.t)); await wait(750); return sk.poids; }
-  if (sk.type === 'enchant') { h.enchant = 3; heroFx(h, esc(t('combat.enchant.court')), ''); bMsg(tx('combat.enchant', { nom: nm, el: t('element.' + HEROS[h.id].el) })); bCards(); await wait(600); return sk.poids; }
+  if (sk.type === 'enchant') { h.enchant = 3; effetStatut(h, 'haut', HEROS[h.id].el); heroFx(h, esc(t('combat.enchant.court')), ''); bMsg(tx('combat.enchant', { nom: nm, el: t('element.' + HEROS[h.id].el) })); bCards(); await wait(600); return sk.poids; }
   if (sk.type === 'rappel') {
     const c = a.t, d = B.dernier[c.id], x = d && (d.sk === 'attaque' ? { pp: 0 } : TECHNIQUES[d.sk]);
     if (!d || !x) { bMsg(esc(t('combat.rappel.rien', { nom: nm, cible: nomH(c) }))); await wait(650); return sk.poids; }
@@ -430,10 +430,10 @@ async function heroAct(h, a) {
     return await heroAct(h, r);
   }
   // Sceau de mémoire : l'équipe subit un tiers de dégâts en moins pendant les prochaines actions des monstres
-  if (sk.type === 'sceau') { B.sceau = sk.tours; for (const c of aliveH()) heroFx(c, esc(t('combat.sceau.court')), 'heal'); bMsg(tx('combat.sceau', { nom: nm, n: sk.tours })); bOverlay(); await wait(650); return sk.poids; }
+  if (sk.type === 'sceau') { B.sceau = sk.tours; for (const c of aliveH()) { heroFx(c, esc(t('combat.sceau.court')), 'heal'); effetStatut(c, 'haut'); } bMsg(tx('combat.sceau', { nom: nm, n: sk.tours })); bOverlay(); await wait(650); return sk.poids; }
   // Saut (Dragonnier) : le héros quitte le combat jusqu'à son prochain tour, où il retombe sur sa cible (atterrir)
   if (sk.type === 'saut') { h.saut = a.t; heroFx(h, esc(t('combat.saut.court')), ''); bMsg(tx('combat.saut', { nom: nm, cible: a.t.name })); bCards(); await wait(600); return sk.poids; }
-  if (sk.type === 'rage') { h.rage = 3; heroFx(h, esc(t('combat.rage.court')), ''); bMsg(tx('combat.rage', { nom: nm })); bCards(); await wait(600); return sk.poids; }
+  if (sk.type === 'rage') { h.rage = 3; effetStatut(h, 'haut'); heroFx(h, esc(t('combat.rage.court')), ''); bMsg(tx('combat.rage', { nom: nm })); bCards(); await wait(600); return sk.poids; }
   // Apaisement (Barde), Purification (Sage, Gardien) : soigne l'équipe et retire ses états
   if (sk.type === 'purge') {
     const vs = []; for (const c of aliveH()) { for (const x of ETATS) delete c[x]; const v = Math.min(Math.round(s.mag * sk.pow + 8), hs(c).hp - c.hp); c.hp += v; vs.push([c, v]); }
@@ -451,7 +451,7 @@ async function heroAct(h, a) {
   if (sk.type === 'sommeil') {
     const e = a.t, d = MONSTRES[e.id];
     if (d.boss || d.endormi === false) bMsg(esc(t('combat.dort.resiste', { nom: e.name })));
-    else if (Math.random() < .75) { e.dort = true; e.charged = false; bMsg(tx('combat.dort', { nom: e.name })); }
+    else if (Math.random() < .75) { e.dort = true; e.charged = false; effetStatut(e, 'dort'); bMsg(tx('combat.dort', { nom: e.name })); }
     else bMsg(esc(t('combat.dort.rate', { nom: e.name })));
     bOverlay(); await wait(700); return sk.poids;
   }
@@ -512,7 +512,7 @@ function infliger(e, c) {
   const x = capacite(e, 'etat'); if (!x || c.hp <= 0 || Math.random() >= x.chance) return '';
   if (x.etat === 'torpeur') { if (c.torpeur) return ''; c.torpeur = TORPEUR; }
   else { if (c[x.etat]) return ''; c[x.etat] = true; }
-  heroFx(c, esc(t('etat.' + x.etat + '.court')), ''); bCards();
+  heroFx(c, esc(t('etat.' + x.etat + '.court')), ''); bCards(); effetStatut(c, x.etat);
   return ' ' + tx('combat.etat.' + x.etat, { nom: nomH(c) });
 }
 // carapace : coups physiques réduits de moitié ; voile : magie réduite de moitié ; plus rien une fois la garde brisée
@@ -529,7 +529,7 @@ async function phaseDeux() {
     if (!d.boss || d.intouchable || d.rage === false || e.phase2 || e.hp > e.mhp * .5) continue;
     e.phase2 = true; e.atk = Math.round(e.atk * 1.2); e.spd *= 1.1;
     if (d.phase2) e.caps.push(...d.phase2);
-    const [x, y] = epos(e); fx(x, y - 10, esc(t('combat.fx.rage')), 'brk'); SON.bruitage('brise');
+    const [x, y] = epos(e); fx(x, y - 10, esc(t('combat.fx.rage')), 'brk'); SON.bruitage('brise'); effetStatut(e, 'haut', null, '#ff5a4a');
     bMsg(tx(existe(`monstre.${e.id}.rage`) ? `monstre.${e.id}.rage` : 'combat.rage.boss', { nom: e.name })); bOverlay(); await wait(1100);
   }
 }
@@ -553,12 +553,12 @@ async function enemyAct(e) {
     e.air = false; bMsg(tx(`monstre.${e.id}.pique`, { nom: e.name })); await wait(400);
     for (const h of al) await dmgHero(h, e.atk * envol.mult * .6); bDraw(); await wait(600); return 1;
   }
-  if (envol && !e.broken) { e.cnt++; if (e.cnt % 2 === 0) { e.air = true; bMsg(tx(`monstre.${e.id}.envol`, { nom: e.name })); bDraw(); await wait(800); return .8; } }
+  if (envol && !e.broken) { e.cnt++; if (e.cnt % 2 === 0) { e.air = true; effetStatut(e, 'haut', null, '#bfe9ff'); bMsg(tx(`monstre.${e.id}.envol`, { nom: e.name })); bDraw(); await wait(800); return .8; } }
   const charge = capacite(e, 'charge');
   if (charge) {
     if (e.charged) { e.charged = false; bMsg(tx(`monstre.${e.id}.special`, { nom: e.name })); await wait(400); for (const h of al) await dmgHero(h, e.atk * charge.mult); bDraw(); await wait(600); return 1; }
     e.cnt++;
-    if (e.cnt % 3 === 2) { e.charged = true; bMsg(tx(`monstre.${e.id}.charge`, { nom: e.name })); bDraw(); await wait(950); return 1; }
+    if (e.cnt % 3 === 2) { e.charged = true; effetStatut(e, 'charge'); bMsg(tx(`monstre.${e.id}.charge`, { nom: e.name })); bDraw(); await wait(950); return 1; }
   }
   const spores = capacite(e, 'spores');
   if (spores && Math.random() < spores.chance) { bMsg(tx(`monstre.${e.id}.special`, { nom: e.name })); await wait(300); let l = ''; for (const h of al) { const d = await dmgHero(h, e.atk * spores.mult); if (d !== null) l += infliger(e, h); } bDraw(); if (l) { bMsg(tx(`monstre.${e.id}.special`, { nom: e.name }) + l); await wait(500); } await wait(500); return 1; }
@@ -579,7 +579,7 @@ async function enemyAct(e) {
     const c = proies.reduce((a, b) => a.pp > b.pp ? a : b); bMsg(tx(`monstre.${e.id}.oubli`, { nom: e.name, cible: nomH(c) })); await wait(500);
     const d = await dmgHero(c, e.atk * .8), l = d === null ? esc(t('combat.esquive.coup', { nom: nomH(c) })) : esc(t('combat.perd', { nom: nomH(c), n: d }));
     if (d !== null && B.sceau > 0) { heroFx(c, esc(t('combat.sceau.court')), 'heal'); bMsg(l + ' ' + tx('combat.oubli.sceau', { nom: nomH(c) })); }
-    else if (d !== null && c.hp > 0) { c.oubli = 2; heroFx(c, esc(t('combat.oubli.court')), ''); bMsg(l + ' ' + tx('combat.oubli', { nom: nomH(c) })); }
+    else if (d !== null && c.hp > 0) { c.oubli = 2; heroFx(c, esc(t('combat.oubli.court')), ''); effetStatut(c, 'bas'); bMsg(l + ' ' + tx('combat.oubli', { nom: nomH(c) })); }
     else bMsg(l + (c.hp <= 0 ? ' ' + tx('combat.a.terre', { nom: nomH(c) }) : ''));
     bDraw(); await wait(900); return 1;
   }

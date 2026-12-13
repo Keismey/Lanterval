@@ -1810,3 +1810,69 @@ Update
 
 == ef.boss
 Boss
+
+== st.garde
+Guard
+
+== st.provoc
+Taunt
+
+== st.rempart
+Bulwark
+
+== st.charge
+Charging
+
+== st.actions
+{n} actions
+
+== st.sommeil
+Asleep
+
+== st.d.courage
+Attack and Magic +25%
+
+== st.d.rage
+Attack +40%, lower Defense
+
+== st.d.enchant
+Attack takes the {el} element
+
+== st.d.garde
+Damage taken halved until next turn
+
+== st.d.provoc
+Draws the monsters’ blows
+
+== st.d.rempart
+Damage taken by the team halved
+
+== st.d.esquive
+Dodges the next blow
+
+== st.d.saut
+Out of reach, lands on the target next turn
+
+== st.d.poison
+Loses HP every turn
+
+== st.d.brulure
+Attack and Magic −30%
+
+== st.d.torpeur
+May lose a turn
+
+== st.d.oubli
+Cannot use techniques
+
+== st.d.furie
+Attack +20%, Speed +10%
+
+== st.d.charge
+Preparing an attack on the whole team
+
+== st.d.air
+Flying: only Wind or a Jump can reach it
+
+== st.d.sommeil
+Asleep, wakes up when hit

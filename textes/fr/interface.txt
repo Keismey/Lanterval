@@ -1842,3 +1842,69 @@ Mettre à jour
 
 == ef.boss
 Boss
+
+== st.garde
+Garde
+
+== st.provoc
+Provoc.
+
+== st.rempart
+Rempart
+
+== st.charge
+Charge
+
+== st.actions
+{n} actions
+
+== st.sommeil
+Sommeil
+
+== st.d.courage
+Attaque et Magie +25 %
+
+== st.d.rage
+Attaque +40 %, Défense en baisse
+
+== st.d.enchant
+L'Attaque prend l'élément {el}
+
+== st.d.garde
+Dégâts reçus divisés par 2 jusqu'à son prochain tour
+
+== st.d.provoc
+Attire les coups des monstres
+
+== st.d.rempart
+Dégâts reçus par l'équipe divisés par 2
+
+== st.d.esquive
+Évite le prochain coup
+
+== st.d.saut
+Hors de portée, retombe sur sa cible au prochain tour
+
+== st.d.poison
+Perd des PV à chaque tour
+
+== st.d.brulure
+Attaque et Magie −30 %
+
+== st.d.torpeur
+Peut passer son tour
+
+== st.d.oubli
+Ne peut plus utiliser ses techniques
+
+== st.d.furie
+Attaque +20 %, Vitesse +10 %
+
+== st.d.charge
+Prépare une attaque sur toute l'équipe
+
+== st.d.air
+En vol : seul le Vent ou un Saut l'atteint
+
+== st.d.sommeil
+Endormi, se réveille en recevant un coup
