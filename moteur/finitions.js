@@ -78,7 +78,20 @@ function finRegion() {
 }
 
 /* ---------- 6. Quête annexe : un cadre au début (parchemin bleu) et à la fin (sceau doré) ---------- */
+// Les cadres ne se superposent jamais : chacun attend la fin du précédent. Une quête lancée pendant une étape
+// de quête annexe (« lance ») attend la fin de cette étape, pour que « Quête accomplie » passe avant « Nouvelle quête ».
+let FIN_Q_LIBRE = 0, FIN_Q_DIFF = null;
 function finCadreQuete(genre, titre) {
+  if (genre === 'debut' && FIN_Q_DIFF) { FIN_Q_DIFF.push(titre); return; }
+  const now = performance.now(), dans = Math.max(0, FIN_Q_LIBRE - now);
+  FIN_Q_LIBRE = now + dans + 3300;
+  if (dans) { setTimeout(() => finMontrerQuete(genre, titre), dans); return; }
+  finMontrerQuete(genre, titre);
+}
+function finDiffererQuetes() { FIN_Q_DIFF = FIN_Q_DIFF || []; }
+function finLibererQuetes() { const l = FIN_Q_DIFF || []; FIN_Q_DIFF = null; l.forEach(x => finCadreQuete('debut', x)); }
+function finMontrerQuete(genre, titre) {
+  if (!$('#scene')) return;
   const d = document.createElement('div'); d.className = 'fin-quete ' + genre;
   d.innerHTML = `<div class="fq-cadre"><span class="fq-orne g"></span><span class="fq-orne d"></span>
     <small>${esc(t(genre === 'fin' ? 'fin.quete' : 'fin.quete.debut'))}</small><b>${esc(titre)}</b><i class="fq-reflet"></i></div>`;
