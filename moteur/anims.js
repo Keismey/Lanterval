@@ -43,10 +43,12 @@ async function animCoup(e) {
     await wait(90);
     animParticules(x, y, el, 8, .7);
   } else if (a.genre === 'phys') {
-    animPose(`<i class="a-phys" style="--c:${c};left:${x}%;top:${y}%"></i>`, 480);
-    animPose(`<i class="a-choc" style="--c:${c};left:${x}%;top:${y}%"></i>`, 520);
-    await wait(110);
-    animParticules(x, y, el, 16, 1.1); animSecoue();
+    // un impact, pas une entaille : éclat en étoile de la couleur de l'élément, cœur blanc, onde de choc
+    animPose(`<i class="a-phys" style="--c:${c};left:${x}%;top:${y}%"></i>`, 420);
+    animPose(`<i class="a-phys coeur" style="left:${x}%;top:${y}%"></i>`, 300);
+    animPose(`<i class="a-choc" style="--c:${c};left:${x}%;top:${y}%"></i>`, 500);
+    animSecoue(); animParticules(x, y, el, 16, 1.1);
+    await wait(90);
   } else if (a.genre === 'mag') {
     animPose(`<i class="a-cercle" style="--c:${c};left:${x}%;top:${(e.py * 100 - 2).toFixed(1)}%"></i>`, 900);
     SON.bruitage('sort');
