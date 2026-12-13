@@ -306,6 +306,7 @@ async function strike(e, els, base, mult, brise = 1.5, corrode = false, aerien =
   const dmg = Math.max(1, Math.round(base * rnd(.9, 1.1) * m));
   e.hp = Math.max(MONSTRES[e.id].intouchable || MONSTRES[e.id].fin ? 1 : 0, e.hp - dmg);
   await animCoup(e);   // animation du coup (anims.js)
+  if (weak && !B.inUnion) await finArret(e, garde && !e.broken && e.shield <= 0 && e.hp > 0);   // micro-pause à l'impact
   const [x, y] = epos(e); fx(x, y, dmg, cls);
   const sonMag = B.anim && B.anim.genre === 'mag' && !B.inUnion, sonLame = B.anim && B.anim.genre === 'lame';
   SON.bruitage(weak ? (sonMag ? 'faiblesseMag' : 'faiblesse') : res ? 'resiste' : sonMag ? 'coupMag' : sonLame ? 'coupLame' : 'coup');
@@ -318,7 +319,8 @@ async function strike(e, els, base, mult, brise = 1.5, corrode = false, aerien =
     if (e.air) { e.air = false; line += ' ' + tx('combat.air.chute', { nom: e.name }); }
     if (e.charged) { e.charged = false; line += ' ' + tx('combat.charge.annulee'); }
   }
-  if (e.hp <= 0) { e.dying = true; SON.bruitage('vaincu'); effetMort(e); line += ' ' + esc(t(MONSTRES[e.id].f ? 'combat.vaincue' : 'combat.vaincu', { nom: e.name })); bOverlay(); await wait(450); e.dying = false; }
+  if (e.hp <= 0 && B.boss && !aliveE().length && !MONSTRES[e.id].fin) { e.dying = true; await finCoupFinal(e); line += ' ' + esc(t(MONSTRES[e.id].f ? 'combat.vaincue' : 'combat.vaincu', { nom: e.name })); e.dying = false; }
+  else if (e.hp <= 0) { e.dying = true; SON.bruitage('vaincu'); effetMort(e); line += ' ' + esc(t(MONSTRES[e.id].f ? 'combat.vaincue' : 'combat.vaincu', { nom: e.name })); bOverlay(); await wait(450); e.dying = false; }
   bOverlay();
   return line;
 }

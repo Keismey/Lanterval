@@ -77,13 +77,17 @@ function finRegion() {
   SON.bruitage('region');
 }
 
-/* ---------- 6. Quête annexe terminée : ruban doré ---------- */
-function finQuete(titre) {
-  const d = document.createElement('div'); d.className = 'fin-ruban';
-  d.innerHTML = `<div><small>${esc(t('fin.quete'))}</small><b>${esc(titre)}</b></div>`;
-  $('#scene').appendChild(d); setTimeout(() => d.remove(), 3200);
-  efGerbe(50, 42, '#ffd77a', 22, { force: 1.2 });
+/* ---------- 6. Quête annexe : un cadre au début (parchemin bleu) et à la fin (sceau doré) ---------- */
+function finCadreQuete(genre, titre) {
+  const d = document.createElement('div'); d.className = 'fin-quete ' + genre;
+  d.innerHTML = `<div class="fq-cadre"><span class="fq-orne g"></span><span class="fq-orne d"></span>
+    <small>${esc(t(genre === 'fin' ? 'fin.quete' : 'fin.quete.debut'))}</small><b>${esc(titre)}</b><i class="fq-reflet"></i></div>`;
+  $('#scene').appendChild(d); setTimeout(() => d.remove(), 3600);
+  if (genre === 'fin') { setTimeout(() => efGerbe(50, 40, '#ffd77a', 30, { force: 1.4 }), 650); }
+  else { SON.bruitage('queteDebut'); setTimeout(() => efGerbe(50, 40, '#bfe3ff', 16, { force: 1.1 }), 500); }
 }
+const finQuete = titre => finCadreQuete('fin', titre);
+const finQueteDebut = titre => finCadreQuete('debut', titre);
 
 /* ---------- 7. Or : halo qui pulse sur la bourse, doré au gain, rouge à la dépense ---------- */
 let FIN_OR = null;
@@ -125,6 +129,28 @@ function finFondu() {
   const k = S.screen + '|' + (S.screen === 'map' ? regionDe(S.loc) : lieuDe(S.loc || ''));
   if (FIN_ECRAN && k !== FIN_ECRAN) { efRelance($('#scene'), 'fin-fondu'); efRelance($('#panel'), 'fin-fondu'); }
   FIN_ECRAN = k;
+}
+
+/* ---------- 11. Micro-pause à l'impact : sur une faiblesse, le jeu se fige un instant (plus long si la garde casse) ---------- */
+async function finArret(e, casse) {
+  const u = efUnit(e), sc = $('#scene'); if (!u) return;
+  u.classList.add('fin-arret'); sc.classList.add('fin-gel');
+  await wait(casse ? 120 : 65);
+  u.classList.remove('fin-arret'); sc.classList.remove('fin-gel');
+}
+
+/* ---------- 12. Coup final d'un boss : flash, ralenti, silence, puis la fanfare ---------- */
+async function finCoupFinal(e) {
+  const u = efUnit(e), sc = $('#scene');
+  SON.musique(null); SON.bruitage('coupFinal');
+  const f = document.createElement('div'); f.className = 'fin-flash'; sc.appendChild(f); setTimeout(() => f.remove(), 1400);
+  sc.classList.add('fin-final');
+  if (u) u.classList.add('fin-final-u');
+  await wait(900);
+  if (u) u.classList.add('dissout');
+  const [x, y] = epos(e); efGerbe(x, y + 10, '#fff4d0', 40, { haut: true, force: 1.6 });
+  await wait(1300);
+  sc.classList.remove('fin-final');
 }
 
 /* ---------- 10. Dialogues : le portrait de celui qui prend la parole ---------- */
