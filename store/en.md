@@ -38,5 +38,14 @@ PLAY AT YOUR OWN PACE
 
 A game by Keismey Studio, a one-person independent studio.
 
+## Release notes (1.0.2)
+Version 1.0.2: livelier battles!
+• Union, attacks and spells animated in their element's colours, new sounds
+• Clear buffs and debuffs: one box each, hold your finger for details
+• Guard breaks, boss finishing blows, clearer health bars
+• Animated ambience in every place, region and quest banners
+• New victory fanfare
+• The app tells you when an update is required
+
 ## Release notes (1.0)
 First release on Google Play! All four acts, New Game+ and the Echoes are open to everyone during the test. Tell me what you think: every bit of feedback counts.

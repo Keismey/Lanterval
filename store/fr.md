@@ -38,5 +38,14 @@ JOUE À TON RYTHME
 
 Un jeu de Keismey Studio, un studio indépendant d'une seule personne.
 
+## Notes de version (1.0.2)
+Version 1.0.2 : des combats plus vivants !
+• Union, attaques et sorts animés aux couleurs de leur élément, nouveaux sons
+• Bonus et malus lisibles : une case chacun, détail en gardant le doigt appuyé
+• Gardes brisées, coups finaux de boss, barres de vie plus parlantes
+• Ambiance animée dans chaque lieu, bandeaux de région et de quête
+• Nouvelle fanfare de victoire
+• L'appli te prévient quand une mise à jour est nécessaire
+
 ## Notes de version (1.0)
 Première version sur Google Play ! Les quatre actes, la Partie+ et les Échos sont ouverts à tous pendant le test. Écris-moi ce que tu en penses : chaque retour compte.
