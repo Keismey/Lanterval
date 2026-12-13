@@ -95,7 +95,8 @@ function renderMap() {
   const pos = id => surCarte(id, reg), verrou = id => !!R[id] && trajetVerrouille(id, R[id]);
   const paires = LIENS.filter(([a, b]) => regionDe(a) === reg && regionDe(b) === reg).map(([a, b]) => [lieuDe(a), lieuDe(b)]).filter(([a, b]) => ids.includes(a) && ids.includes(b));
   const ouvert = ([a, b]) => !(!lieuOuvert(a) || !lieuOuvert(b) || LIEUX[a].bientot || LIEUX[b].bientot);
-  finTraceInit(paires.filter(ouvert).map(p => p.join('|')));
+  // première ouverture d'une carte avec cette version : tous les chemins déjà ouverts, de toutes les régions, sont notés sans tracé
+  finTraceInit(LIENS.map(([a, b]) => [lieuDe(a), lieuDe(b)]).filter(p => lieuVisible(p[0]) && lieuVisible(p[1]) && ouvert(p)).map(p => p.join('|')));
   const traits = paires.map(([a, b]) => {
     const ferme = !ouvert([a, b]), neuf = !ferme && finTraceNeuf(a + '|' + b);
     if (neuf) return `<line class="fin-neuf" data-b="${b}" data-x2="${pos(b).x * 100}" data-y2="${pos(b).y * 100}" x1="${pos(a).x * 100}" y1="${pos(a).y * 100}" x2="${pos(a).x * 100}" y2="${pos(a).y * 100}" stroke="#fff1c0" stroke-width="3" stroke-dasharray="7 5" vector-effect="non-scaling-stroke"/>`;
