@@ -34,7 +34,7 @@ function bOverlay() {
     return `<span class="chipw ${ch ? 'ch' : ''}" title="${esc(p.u.isEnemy ? p.u.name : nomH(p.u))}"><span class="chip ${p.u.isEnemy ? 'e' : 'h'} ${!p.u.isEnemy && (ficheDe(p.u.id) || {}).portrait ? 'face' : ''} ${i === 0 ? 'now' : ''}"><img alt="" src="${vignette(p.u)}"></span>${p.rec ? '<i class="rec">KO</i>' : p.chg ? '<i class="chg">!</i>' : ''}</span>`;
   }).join('');
   const m = chaine();
-  const ei = B.enemies.map((e, i) => e.hp <= 0 ? '' : `<div class="einfo glass ${B.targeting ? 'tg' : ''} ${B.enemies.length === 1 ? 'seul' : ''}" data-ei="${i}" style="left:${e.px * 100}%;top:${(e.py * 100 + 1.5).toFixed(1)}%">
+  const ei = B.enemies.map((e, i) => e.hp <= 0 && !e.finDiffere ? '' : `<div class="einfo glass ${B.targeting ? 'tg' : ''} ${B.enemies.length === 1 ? 'seul' : ''}" data-ei="${i}" style="left:${e.px * 100}%;top:${(e.py * 100 + 1.5).toFixed(1)}%">
     <div class="nm">${esc(e.name)}</div><div class="bar ${e.hp / e.mhp < .3 ? 'low' : ''}"><i style="width:${e.hp / e.mhp * 100}%"></i></div>
     <div class="erow">${e.broken ? `<span class="brk">${esc(t('combat.brise.court'))}</span>` : `<span class="shield" title="${esc(t('combat.garde.titre'))}">${MONSTRES[e.id].intouchable ? '∞' : e.shield}</span>`}${elChips(e)}${e.cristal !== undefined ? `<span class="zz">${esc(t('combat.cristal.' + cristalDe(e).c))}</span>` : ''}</div>${casesStatut(e)}</div>`).join('');
   ovc().innerHTML = `<div class="tl glass"><span class="tll">${esc(t('combat.tours'))}</span>${chips}</div>
@@ -319,7 +319,8 @@ async function strike(e, els, base, mult, brise = 1.5, corrode = false, aerien =
     if (e.air) { e.air = false; line += ' ' + tx('combat.air.chute', { nom: e.name }); }
     if (e.charged) { e.charged = false; line += ' ' + tx('combat.charge.annulee'); }
   }
-  if (e.hp <= 0 && B.boss && !aliveE().length && !MONSTRES[e.id].fin) { e.dying = true; await finBarreVide(e); await finCoupFinal(e); line += ' ' + esc(t(MONSTRES[e.id].f ? 'combat.vaincue' : 'combat.vaincu', { nom: e.name })); e.dying = false; }
+  if (e.hp <= 0 && B.boss && !aliveE().length && !MONSTRES[e.id].fin && B.inUnion) { e.dying = true; e.finDiffere = true; line += ' ' + esc(t(MONSTRES[e.id].f ? 'combat.vaincue' : 'combat.vaincu', { nom: e.name })); }
+  else if (e.hp <= 0 && B.boss && !aliveE().length && !MONSTRES[e.id].fin) { e.dying = true; await finBarreVide(e); await finCoupFinal(e); line += ' ' + esc(t(MONSTRES[e.id].f ? 'combat.vaincue' : 'combat.vaincu', { nom: e.name })); e.dying = false; }
   else if (e.hp <= 0) { e.dying = true; SON.bruitage('vaincu'); effetMort(e); line += ' ' + esc(t(MONSTRES[e.id].f ? 'combat.vaincue' : 'combat.vaincu', { nom: e.name })); bOverlay(); await wait(450); e.dying = false; }
   bOverlay();
   return line;
@@ -391,6 +392,8 @@ async function heroAct(h, a) {
     }
     B.inUnion = false;
     await unionFin(total);
+    // boss tué par l'Union : le coup final attend la fin de l'Union (barre déjà à 0)
+    for (const e of B.enemies) if (e.finDiffere) { await wait(250); await finCoupFinal(e); e.finDiffere = false; e.dying = false; bOverlay(); }
     bMsg(lines.filter(l => l.includes('<b>') || /vaincu/.test(l)).join(' ') || esc(t('combat.union.fin'))); bDraw(); await wait(300); return 1.2;
   }
   const sk = a.sk === 'attaque' ? { el: elArme(h), type: 'phys', pow: 1, pp: 0, cible: 'ennemi', poids: 1 } : TECHNIQUES[a.sk], nomT = t('tech.' + a.sk);

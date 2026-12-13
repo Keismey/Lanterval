@@ -95,7 +95,7 @@ function majMonstres() {
     el.style.setProperty('--lev', (lv / MONSTRES[e.id].taille * 100).toFixed(1) + '%');
     el.classList.toggle('vol', !!e.air);
     el.classList.toggle('mort', e.hp <= 0 && !e.dying);
-    el.classList.toggle('mourant', !!e.dying);
+    el.classList.toggle('mourant', !!e.dying && !e.finDiffere);
     el.classList.toggle('brise', !!e.broken);
     el.classList.toggle('charge', !!e.charged);
     el.classList.toggle('actif', B.cur === e);
