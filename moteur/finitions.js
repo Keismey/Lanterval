@@ -153,6 +153,14 @@ async function finArret(e, casse) {
 }
 
 /* ---------- 12. Coup final d'un boss : flash, ralenti, silence, puis la fanfare ---------- */
+// la barre du boss descend d'abord à 0 (avec sa traînée), puis la mort se joue
+async function finBarreVide(e) {
+  const i = B.enemies.indexOf(e), bar = document.querySelector(`.einfo[data-ei="${i}"] .bar`);
+  if (!bar) return;
+  const j = bar.querySelector('i'); if (j) j.style.width = '0%';
+  bar.classList.add('low'); finBarres();
+  await wait(650);
+}
 async function finCoupFinal(e) {
   const u = efUnit(e), sc = $('#scene');
   SON.musique(null); SON.bruitage('coupFinal');
