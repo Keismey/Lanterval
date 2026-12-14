@@ -11,6 +11,7 @@
 - Finitions, 2e lot (13/12, validé par Keismey) : quête annexe, cadre bleu « Nouvelle quête » au début (`finQueteDebut`, jouerOffre et `lance`, son `queteDebut`) et cadre doré « Quête accomplie » à la fin (remplace le ruban) ; micro-pause à l'impact sur une faiblesse (`finArret`, 65 ms, 120 ms si la garde casse ; pas pendant l'Union) ; coup final d'un boss (`finCoupFinal` : musique coupée, flash, noir et blanc et zoom, dissolution lente, son `coupFinal`, puis la fanfare ; pas pour un boss à `fin`). Refusé : badge « Nouveau » dans le sac.
 - Mort de boss (14/12) : la barre de PV descend à 0 avant le coup final (`finBarreVide`, 650 ms) ; `.unit.mort` sans transition, le monstre ne réapparaît plus une fraction de seconde après la dissolution.
 - Union qui achève un boss (14/12) : le coup final attend la fin de l’Union (`e.finDiffere`, cadre et barre à 0 gardés pendant l’Union).
+- Bandeau de boss (15/12) : seulement le nom du boss (plus gros PV), sans les renforts ; deux boss identiques = un seul nom.
 - AAB : versionCode 10 (le run 9 a été annulé).
 
 ## Version 1.0.1 (2026-12-12) : galerie, relire les dialogues, taille du texte

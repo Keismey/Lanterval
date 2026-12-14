@@ -111,7 +111,9 @@ async function battle(ids, o) {
   $('#app').classList.add('inb'); SON.combat(ids, o);
   setDecor(decorDuLieu(o.zone || lieuActuel()));
   poserMonstres(B.enemies);
-  effetEntree(B.boss, nomsEnnemis());
+  // bandeau de boss : seulement le boss (le plus gros PV), pas ses renforts ; un nom en double n'est écrit qu'une fois
+  const pvMax = Math.max(...B.enemies.map(e => e.mhp));
+  effetEntree(B.boss, [...new Set(B.enemies.filter(e => e.mhp === pvMax).map(e => t('monstre.' + e.id)))].join(', '));
   $('#panel').innerHTML = `<div class="pcards" id="pcards"></div><div class="msgline" id="bmsg"></div><div class="cmds" id="bcmd"></div>`;
   bDraw();
   bMsg(o.perdu ? tx('combat.ecrasant') : o.boss ? tx('combat.boss') : esc(t('combat.debut', { noms: nomsEnnemis() })));
