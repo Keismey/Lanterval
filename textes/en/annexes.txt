@@ -503,7 +503,7 @@ Tilo: “Thank you, Kael! Here, that's all my savings. And Mum kept some tonics 
 
 == chevre.e2.hilde
 ## Lanterval
-Hilde walks past the forge, stops dead and bends over your boots.
+In the doorway of her forge, Hilde stops dead and bends over your boots.
 Hilde: “That grey… Greyiron. Where have you been walking?”
 Hilde: “The old quarry? My father used to say the best iron in the valley slept down there, before the rockslide.”
 Hilde: “Bring me some from three different veins and I'll forge you something that can stand up to whatever's prowling out there.” [All right]
@@ -1086,7 +1086,7 @@ Show Aldric's page to Brann
 == aldric.e1.coffre
 ## Aldric's notebook
 Brann reads the page without a word. Then he opens the old chest that serves as a bench outside the guard post.
-Brann: “He gave me this the night before he left. I was to give it to you when you were ready. I think you are.”
+Brann: “He gave me this the night before he left. The sword when you were ready, the page when you learned what had become of him. That day has come.”
 
 == aldric.e1.page
 ## The second page
@@ -1575,7 +1575,7 @@ The light slowly fades. Kael keeps his hand closed around the tear for a long ti
 Side quest: the *crystal tear* is yours.
 
 == larmes.e1.m2.titre
-The foam tear, in the Sunken Wreck
+The sea-foam tear, in the Sunken Wreck
 
 == larmes.e1.m2.bouton
 Dive towards the glow
@@ -1589,13 +1589,13 @@ The water starts to swirl. A shape of foam and shells rises and opens a bottomle
 ? The *Foam guardian* resists *Water* and *Fire*. *Earth* and *Wind* crack its guard. It strikes twice while its guard holds.
 
 == larmes.e1.m2.souvenir
-## The foam tear
+## The sea-foam tear
 Sol touches the tear. A little boat on a calm sea, two children counting the stars.
 “Do you think we'll ever get lost?” asks little Naïa. “Never,” answers little Sol. “If you get lost, I'll sing you the lullaby.”
 Sol wipes his eyes with the back of his hand, without a word.
 
 == larmes.e1.m2.message
-Side quest: the *foam tear* is yours.
+Side quest: the *sea-foam tear* is yours.
 
 == larmes.e1.m3.titre
 The ember tear, deep in the Red Mines

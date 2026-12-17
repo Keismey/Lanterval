@@ -295,16 +295,16 @@ She forgave Nev and Varen, and promised them to mend the rest like the sail.
 On the Stair of Mist, he lowered his weapon before the Nameless and held out the reforged sword. His father remembered him.
 
 == perso.kael.11
-He returned the four crystals, then lit Lanterval's great lantern with Orvan's staff. He keeps watch on the ramparts, beside his father.
+He returned the four crystals, then received Orvan's staff and lit Lanterval's great lantern by laying his hand on its crystal. He keeps watch on the ramparts, beside his father.
 
 == perso.mira.8
 She returned the ember crystal to the volcano, then went home to Forgecendre, to her mother's forge.
 
 == perso.sol.7
-He returned the foam crystal to Erwan's lighthouse. He settled in Salvent, near Naïa, who lost her memories in the shipwreck and not in the mist.
+He returned the sea-foam crystal to Erwan's lighthouse, then settled in Salvent, near Naïa.
 
 == perso.orvan.7
-At the Heart of the Eye, he threw himself in front of the Eyelid's shadow in the heroes' place, and forgot everything. He left far away with Ysold, and gave his lamplighter's staff to Kael.
+At the Heart of the Eye, he threw himself in front of the Eyelid's shadow in the heroes' place. He left far away with Ysold, and gave his lamplighter's staff to Kael.
 
 == perso.varen.7
 He fought on the Stair of Mist up to the Nameless, then stayed on the landing with Aldric to hold back the Shadows. They held to the end.
@@ -319,7 +319,7 @@ He held the Stair to the end, and came down with his son. He paid his respects a
 She returned the azure crystal to the monks' sanctuary. She lives at the Nest, in Aerie, where the wind still sings.
 
 == perso.ysold.4
-At the Heart of the Eye, Orvan took the Eyelid's shadow in her place, and forgot her. When the Eye opened, she remembered everything, and left far away with him.
+At the Heart of the Eye, Orvan took the Eyelid's shadow in her place. When the Eye opened, she remembered everything, and left far away with him.
 
 == perso.garrick.1
 Roxane's old teacher, in Aerie. He says the mist copies the beasts you bring down, only worse: they are called Echoes.

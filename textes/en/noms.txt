@@ -1719,7 +1719,7 @@ Crystal tear
 A tear of the Eye, found deep in the Crystal Cave. It holds a memory of Kael and his father.
 
 == important.larme-ecume
-Foam tear
+Sea-foam tear
 
 == important.larme-ecume.desc
 A tear of the Eye, found in the Sunken Wreck. It holds a memory of Sol and Naïa.

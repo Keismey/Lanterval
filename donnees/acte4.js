@@ -228,7 +228,7 @@ ACTES.push({
       ['panorama', 'pano.lanterne.fin'],
       ['dialogue', 'a4.e12.lanterne'],
       ['si', 'annexe graine 5', [['panorama', 'pano.fleur'], ['dialogue', 'a4.e12.fleur']],
-        [['panorama', 'titre.paix'], ['dialogue', 'a4.e12.lanterval']]],
+        [['panorama', 'pano.lanterne.fin'], ['dialogue', 'a4.e12.lanterval']]],
       ['panorama', 'pano.epilogue.kael'],
       ['dialogue', 'a4.e12.kael'],
       ['dialogue', 'a4.e12.adieu'],

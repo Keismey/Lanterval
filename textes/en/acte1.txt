@@ -202,7 +202,7 @@ Sol: “Or someone.”
 
 == a1.e8.sommet
 ## Summit of the pass
-At the summit, a ring of standing stones surrounds the amber crystal, resting on a flat stone.
+At the summit, a ring of standing stones surrounds the amber crystal, resting on a stone pedestal.
 Behind the stones, voices echo, and the sound of hammered metal.
 Against your chest, the lantern shard begins to tremble.
 
