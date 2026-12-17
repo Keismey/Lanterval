@@ -99,7 +99,8 @@ ACTES.push({
       ['classes', 'berserker alchimiste invocateur'],
       ['dialogue', 'a3.e8.classes'],
       ['decor'],
-      ['dialogue', 'a3.e8.varen'],
+      // 1.0.3 : panorama dans une branche 'si' (mêmes numéros d'événements, voir les points de reprise)
+      ['si', true, [['panorama', 'pano.varen-cratere'], ['dialogue', 'a3.e8.varen']]],
       ['combat', 'varen2', { boss: true, equipe: 'kael nev', conseil: 'a3.e8.conseil' }],
       ['dialogue', 'a3.e8.fuite'],
       // repos au bord du cratère (onglet Rythme, correction D) : soin complet, Nev et Mira parlent de Varen

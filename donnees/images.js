@@ -230,6 +230,13 @@ const IMAGES = {
   'monstre.echosansnom': { fichier: 'img/monstres/sansnom.webp', provisoire: 'sansnom', brume: true, sujet: 'Écho du Sans-Nom (image du Sans-Nom en brume)' },
   'pnj.aldric': { fichier: 'img/pnj/aldric.webp', portrait: 'img/pnj/aldric.webp', provisoire: 'f_aldric', sujet: 'Aldric, père de Kael, la quarantaine, cheveux blonds grisonnants, barbe courte, armure noire de l\'Ordre fendue, sans masque' },
   'pnj.garrick': { fichier: 'img/pnj/garrick.webp', portrait: 'img/pnj/garrick.webp', provisoire: 'f_garrick', sujet: 'Garrick, vieux chasseur d\'Aerie, cheveux gris en bataille, bandeau sur un œil, manteau de plumes et de fourrure' },
+  // 1.0.3 : six grands moments (images de Keismey)
+  'pano.sansnom-col': { fichier: 'img/panoramas/sansnom-col.webp', sujet: 'Au col, le Sans-Nom lève sa masse sur Kael à terre ; Mira crie, Sol à genoux' },
+  'pano.mere-abysses': { fichier: 'img/panoramas/mere-abysses.webp', sujet: 'Dans les cales de l\'épave, la Mère-des-abysses se dresse devant son nid' },
+  'pano.varen-cratere': { fichier: 'img/panoramas/varen-cratere.webp', sujet: 'Au cratère, Varen applaudit ; Kael et Nev s\'avancent, Mira et Sol gardent le cristal de braise' },
+  'pano.vol-azur': { fichier: 'img/panoramas/vol-azur.webp', sujet: 'Au sanctuaire, Varen fait sauter le cristal d\'azur dans sa paume, perché sur une colonne' },
+  'pano.nev-varen': { fichier: 'img/panoramas/nev-varen.webp', sujet: 'Au sommet du Pic hurlant, Nev face à Varen ; Kael, Mira et Sol restent en arrière' },
+  'pano.cristaux': { fichier: 'img/panoramas/cristaux.webp', sujet: 'Devant l\'Œil ouvert, les quatre cristaux descendent vers les héros ; Ysold à genoux' },
   'pano.aldric': { fichier: 'img/panoramas/aldric.webp', sujet: 'Sur l\'Escalier de brume, Aldric sans masque et Varen, côte à côte, retiennent une marée d\'Ombres pour laisser passer l\'équipe' },
   'pano.lanterne.fin': { fichier: 'img/panoramas/lanterne-fin.webp', sujet: 'Le soir de la fête, Kael allume la grande lanterne de Lanterval avec le bâton d\'Orvan, devant Aldric, Brann, Mira, Sol, Nev et le village' },
   'pano.tombe': { fichier: 'img/panoramas/tombe.webp', sujet: 'Sur la colline au-dessus de Lanterval, Aldric à genoux devant la tombe d\'Elna sous un pommier en fleurs, Kael y pose une fleur' },

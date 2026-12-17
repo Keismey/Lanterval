@@ -645,13 +645,13 @@ Brann: “Your turn, Kael. Tonight, you're the lamplighter.” [Light the lanter
 
 == a4.e12.fleur
 ## Lanterval
-The flame rises, and at the foot of the great lantern, Pia's flower bursts open. Its little blooms glow all over the square.
+Kael lays his hand on the crystal. The light rises, and at the foot of the great lantern, Pia's flower bursts open. Its little blooms glow all over the square.
 Pia: “Grandma was right. All it took was a seed.”
 The whole valley lights up, the fields, the forest, all the way to the pass.
 
 == a4.e12.lanterval
 ## Lanterval
-The flame rises, and the great lantern shines over a clear valley. For the first time in fifty years, the mist does not come back.
+Kael lays his hand on the crystal. The light rises, and the great lantern shines over a clear valley. For the first time in fifty years, the mist does not come back.
 They celebrate for three days and three nights. People already tell the story of four friends who kept the Eye open.
 
 == a4.e12.kael
