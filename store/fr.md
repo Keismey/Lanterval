@@ -31,12 +31,20 @@ PEINT À LA MAIN
 JOUE À TON RYTHME
 • Environ 6 heures pour l'histoire complète, bien plus pour tout finir.
 • Difficulté normale ou mode Histoire, pour qui veut surtout l'aventure.
-• L'acte 1 est gratuit en entier. La suite de l'aventure (actes 2 à 4, Partie+ et Échos) se débloque par un achat unique : pas de pub, pas d'abonnement, pas de monnaie à acheter. Pendant le test, tout est offert.
+• L'acte 1 est gratuit en entier. La suite de l'aventure (actes 2 à 4, Partie+ et Échos) se débloque par un achat unique : pas de pub, pas d'abonnement, pas de monnaie à acheter.
 • Jouable hors ligne, sans compte, sans pub.
 • Ta sauvegarde reste sur ton téléphone, et tu peux l'exporter sous forme de code.
 • En français et en anglais.
 
 Un jeu de Keismey Studio, un studio indépendant d'une seule personne.
+
+## Notes de version (1.0.3)
+Version 1.0.3 : l'histoire en images !
+• Nouveaux panoramas et illustrations retouchées, plus aucune scène sans image
+• Transitions douces entre lieux et panoramas, effet à part pour les souvenirs
+• Dialogues relus de bout en bout
+• Boutique : achat et vente dans un cadre clair, vente par 1, par 5 ou tout
+• Conseils d'équipement adaptés à la classe
 
 ## Notes de version (1.0.2)
 Version 1.0.2 : des combats plus vivants !
@@ -46,6 +54,3 @@ Version 1.0.2 : des combats plus vivants !
 • Ambiance animée dans chaque lieu, bandeaux de région et de quête
 • Nouvelle fanfare de victoire
 • L'appli te prévient quand une mise à jour est nécessaire
-
-## Notes de version (1.0)
-Première version sur Google Play ! Les quatre actes, la Partie+ et les Échos sont ouverts à tous pendant le test. Écris-moi ce que tu en penses : chaque retour compte.
