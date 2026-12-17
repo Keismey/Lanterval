@@ -436,8 +436,10 @@ img[src^="img/"]{image-rendering:auto!important}
 .acts.village .btn small{font-size:12.5px}
 .acts.village .btn.partir{grid-column:1/-1;position:sticky;bottom:0;z-index:1;background:#1a1e38}
 .who.court{align-items:center}.who-t{flex:1;min-width:0}.who .pillv{flex:none}
-.ptext.ligne{font-size:13px;color:#d6d9ec;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;cursor:pointer}
-.ptext.ligne.ouverte{white-space:normal}
+/* réplique du marchand : toujours la même hauteur (3 lignes), le texte entier, sans rien déplacer ; un texte plus long défile */
+.ptext.ligne{font-size:12.5px;line-height:1.32;color:#d6d9ec;white-space:normal;height:calc(3 * 1.32em);overflow-y:auto;margin-top:2px;scrollbar-width:none}
+.ptext.ligne::-webkit-scrollbar{display:none}
+.who.court{position:relative;align-items:flex-start}.who.court>.pillv{position:absolute;top:-2px;right:0}
 .tab.vendre{border-color:rgba(111,182,255,.55);color:var(--side);background:transparent}
 .tab.vendre.on{background:var(--side);color:#04203a}
 .acts.rayon{grid-template-columns:1fr;gap:6px}
