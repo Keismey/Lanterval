@@ -19,6 +19,7 @@
 - 1.0.3 : 5 images refaites par Keismey (lanterne de la fin au cristal, cage vide de Hilde, soldats derrière Nev, cage noire du Héraut, Forgecendre libérée sans œil de l'Ordre).
 - 1.0.3 : transitions entre décors et panoramas (fondu 0,5 s + léger zoom) ; souvenirs (images.js `souvenir: true`, pano.vision) en voile clair, sépia doux et bord lumineux.
 - 1.0.3 : relecture de cohérence (socle du cristal d'ambre, Nev sur l'écume, Naïa connaît Sol, berceuse, colonne de Varen, Codex sans contradiction entre fins, page de Brann, « sea-foam » partout en anglais ; titre.paix remplacé par pano.lanterne.fin en fin de jeu).
+- 1.0.3 : Ysold n'a pas vieilli en 50 ans (a4.e6.ysold + Orvan au feu de camp : près de l'Œil à demi fermé, on cesse de vieillir) ; ses images restent jeunes.
 - AAB : versionCode 10 (le run 9 a été annulé).
 
 ## Version 1.0.1 (2026-12-12) : galerie, relire les dialogues, taille du texte

@@ -206,7 +206,7 @@ Varen : « Je n'y arrive pas. Je n'y suis jamais arrivé. Tu es ma sœur, Nev. �
 
 == a4.e6.ysold
 ## Le sommet
-Une femme aux cheveux argentés sort de la brume, sans bruit. Ysold. Elle arrache le cristal de la ceinture de Varen.
+Une femme aux cheveux argentés sort de la brume, sans bruit. Ysold, le visage exact de la vision de Salvent : en cinquante ans, elle n'a pas vieilli d'un jour. Elle arrache le cristal de la ceinture de Varen.
 Ysold : « Tu as échoué, Varen. Je t'ai tout donné, et tu choisis ta sœur. »
 Ysold : « Garde-la. Je n'ai plus besoin de toi. Il me reste un escalier à monter. »
 Elle disparaît. Varen ne la regarde même pas partir.
@@ -277,6 +277,7 @@ Nev : « Elle ne m'a pas parlé pendant trois jours, moi. Laisse-lui le temps. �
 ## Le feu de camp
 Des pas sur la passerelle. Un vieil homme à barbe blanche, appuyé sur un bâton, le souffle court.
 Kael : « Ancien Orvan ? Vous êtes monté jusqu'ici ? »
+Orvan : « Tu l'as vue, là-haut ? Pas une ride en cinquante ans. Ceux qui vivent près de l'Œil à demi fermé cessent de vieillir : même le temps les oublie. »
 Orvan : « Il y a cinquante ans, j'ai aidé à fermer cet Œil. Laisse-moi au moins t'aider à le garder ouvert. »
 Orvan : « Demain, je monte avec vous. Ne discute pas, Kael. Ton père n'a jamais discuté non plus. »
 
