@@ -206,7 +206,7 @@ Varen: “I can't. I never could. You're my sister, Nev.”
 
 == a4.e6.ysold
 ## The summit
-A silver-haired woman steps out of the mist without a sound. Ysold. She tears the crystal from Varen's belt.
+A silver-haired woman steps out of the mist without a sound. Ysold, with the very face from the vision in Salvent: in fifty years, she hasn't aged a day. She tears the crystal from Varen's belt.
 Ysold: “You have failed, Varen. I gave you everything, and you choose your sister.”
 Ysold: “Keep her. I no longer need you. I have a staircase left to climb.”
 She vanishes. Varen doesn't even watch her go.
@@ -277,6 +277,7 @@ Nev: “She didn't speak to me for three days. Give her time.”
 ## The campfire
 Footsteps on the walkway. An old man with a white beard, leaning on a staff, out of breath.
 Kael: “Elder Orvan? You climbed all the way up here?”
+Orvan: “You saw her up there? Not a single wrinkle in fifty years. Those who live near the half-closed Eye stop growing old: even time forgets them.”
 Orvan: “Fifty years ago, I helped close that Eye. At least let me help you keep it open.”
 Orvan: “Tomorrow, I'm coming with you. Don't argue, Kael. Your father never argued either.”
 
