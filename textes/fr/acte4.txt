@@ -495,7 +495,7 @@ Nev : « Rentrons au Nid. Grand-mère doit nous attendre. »
 Sur la plateforme du Nid, Liss attend, la main sur le grand cerf-volant bleu. Varen est à côté d'elle.
 Liss : « Mes deux petits-enfants, rentrés tous les deux. Je n'en demandais pas tant. »
 Varen : « Je reste, grand-mère. Il y a des toiles à réparer, et je sais coudre, maintenant. »
-Nev : « Moi aussi, je reste. Tavor a besoin d'une moinesse du vent. »
+Nev : « Moi aussi, je reviendrai vivre ici, quand les cristaux seront rendus. Tavor a besoin d'une moinesse du vent. »
 Le soir, Varen et Nev font voler le cerf-volant bleu. Liss les regarde jusqu'à la nuit.
 
 == a4.e11.m1.route
@@ -504,7 +504,7 @@ Liss attend sur la plateforme du Nid. Varen s'arrête au bout de la passerelle, 
 Liss : « Bonjour, Varen. »
 Varen : « Je ne reste pas, grand-mère. Je pars sur les routes réparer ce que l'Ordre a cassé, village après village. »
 Varen : « Je reviendrai quand j'aurai le droit de m'asseoir à ta table. »
-Nev reste au Nid. Chaque soir, elle regarde la route, comme Liss regardait le Pic.
+Nev reviendra vivre au Nid. Chaque soir, elle regardera la route, comme Liss regardait le Pic.
 
 == a4.e11.m1.message
 Le cristal d'*azur* est rendu. L'*ambre* ira au *Col des Pierres* quand les trois autres cristaux seront rendus.
@@ -570,7 +570,7 @@ Naïa salue Sol sur le port, comme un voisin poli.
 Naïa : « Tout le monde retrouve des souvenirs, depuis que l'Œil s'est ouvert. Moi, rien. »
 Naïa : « Ce n'est pas la brume qui me les a pris, c'est le naufrage. J'avais deux ans. La mer a gardé le reste. »
 Sol : « Un jour, je te chanterai une berceuse. Peut-être que celle-là, la mer l'a rendue. »
-Sol s'installe à Salvent, près du phare. Il attend le bon moment pour lui dire qui il est.
+Sol reviendra s'installer à Salvent, près du phare. Il attendra le bon moment pour lui dire qui il est.
 
 == a4.e11.m3.message
 Le cristal d'*écume* est rendu. L'*ambre* ira au *Col des Pierres* quand les trois autres cristaux seront rendus.

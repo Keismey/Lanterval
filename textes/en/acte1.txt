@@ -275,7 +275,7 @@ You receive the *Father's sword* (key item).
 Brann: “It's too damaged to fight with. But one day, someone will know how to mend it.”
 
 == a1.e10.depart
-Sol: “I heard the Shadows up there. They're taking the crystal to the coast, to Salvent.”
+Sol: “Up there, while the Shadows held me, I heard Varen. They're taking the crystal to the coast, to Salvent.”
 Sol falls silent. Salvent is the port where his little sister disappeared.
 Mira: “Then we go to Salvent. Through the Salt Marsh, it's the shortest way.”
 Brann: “Go. And come back, this time.”
@@ -348,7 +348,7 @@ Hilde: “They say you found a badge with a closed eye. Don't show it to anyone 
 Hilde: “The pass, already? I've pulled some new pieces out of the fire. Take what you need, I don't want to stitch you back up.”
 
 == pnj.hilde.accueil.a1.e10
-Hilde: “You're up, good. Mira is still asleep, let her rest.”
+Hilde: “You're up, good. Mira has dozed off again, let her rest.”
 
 == pnj.hilde.accueil.a2.e1
 Hilde: “Salvent… Take care of her, Kael.”

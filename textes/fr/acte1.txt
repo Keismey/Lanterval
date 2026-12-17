@@ -285,7 +285,7 @@ Tu reçois l'*Épée du père* (objet important).
 Brann : « Elle est trop abîmée pour se battre. Mais un jour, quelqu'un saura la réparer. »
 
 == a1.e10.depart
-Sol : « J'ai entendu les Ombres, là-haut. Elles emportent le cristal vers la côte, à Salvent. »
+Sol : « Là-haut, pendant que les Ombres me tenaient, j'ai entendu Varen. Ils emportent le cristal vers la côte, à Salvent. »
 Sol se tait. Salvent, c'est le port où sa petite sœur a disparu.
 Mira : « Alors on va à Salvent. Par le Marais salant, c'est le plus court. »
 Brann : « Allez. Et revenez, cette fois. »
@@ -359,7 +359,7 @@ Hilde : « On raconte que vous avez trouvé un insigne à l'œil fermé. Ne le m
 Hilde : « Le col, déjà ? J'ai sorti de nouvelles pièces du feu. Prenez ce qu'il faut, je n'ai pas envie de vous recoudre. »
 
 == pnj.hilde.accueil.a1.e10
-Hilde : « Tu es debout, c'est bien. Mira dort encore, laisse-la se reposer. »
+Hilde : « Tu es debout, c'est bien. Mira s'est rendormie, laisse-la se reposer. »
 
 == pnj.hilde.accueil.a2.e1
 Hilde : « Salvent… Prends soin d'elle, Kael. »
