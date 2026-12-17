@@ -1,8 +1,8 @@
-# Lanterval · Act 3: The Forges of Cendre (English texts)
+# Lanterval · Act 3: The Cendre Plains (English texts)
 # Same format as acte1.txt (see the help at the top of that file).
 
 == a3.titre
-The Forges of Cendre
+The Cendre Plains
 
 # ---------- Step 1: Burnt Fields ----------
 
@@ -10,10 +10,10 @@ The Forges of Cendre
 Cross the Burnt Fields
 
 == a3.e1.bouton
-Take the road to Cendre
+Take the road to the Cendre Plains
 
 == a3.e1.lisiere
-## Act 3 · The Forges of Cendre
+## Act 3 · The Cendre Plains
 East of Lanterval, the wheat turns grey. Then black. A smell of smoke hangs over fields that burned long ago.
 Mira: “The Cendre Plains. My mother never talks about them. She changes the subject as soon as anyone says the name.”
 Sol: “Listen. Someone is running, over there.” [Cross the fields]

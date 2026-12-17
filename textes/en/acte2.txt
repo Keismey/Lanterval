@@ -293,31 +293,33 @@ Naïa: “I don't know. It's always been in my head. Nobody else knows it.”
 Sol smiles without answering. Their mother sang it every night.
 
 == a2.e8.vision
-## A vision
-That night, under the lighthouse beam, the lantern shard starts to glow in your hand.
+## On the jetty
+You leave Sol and Naïa to their song and step out onto the jetty for some air. The lighthouse beam sweeps the sea.
+In your pocket, the lantern shard grows warm. You take it out: it glows brighter and brighter, and the jetty fades away.
 A vision: a woman with a calm gaze, and beside her a smiling young man. Behind them, a huge eye carved in stone.
-Kael: “That young man… it's Orvan. Orvan, at twenty.”
-The next day, you hand a letter for Orvan to the valley coach.
+Kael: “That young man… it's Orvan, at twenty. And that eye is the one on the Order's banners. He's been hiding something from us.”
+The next day, you write to Orvan to ask for the truth, and hand the letter to the valley coach.
 
 == a2.e8.lettre
-## The inn
-Maëlle: “Kael! The valley coach brought a letter for you. The handwriting shakes a little.”
+## A week later
+The coach takes a week to get there and back. Sol spends his days with Naïa, and Mira helps Erwan mend the nets.
+Maëlle: “Kael! The valley coach is back, with a letter for you. The handwriting shakes a little.”
 
 == a2.e8.aveu
 ## Orvan's letter
 “Kael, you saw right. Fifty years ago, I founded the Order of the Eyelid with Ysold. We wanted no one to suffer ever again.”
 “Ysold lost her whole family in the war. She wanted to close the Eye, the source of the world's memory.”
 “I was afraid, and I left. I never told you. Forgive me.”
-“Brann's scouts are certain: the amber crystal from the pass was taken to the forges of Cendre, in the east.”
-Mira: “Cendre… My mother's homeland.”
+“Brann's scouts are certain: the amber crystal from the pass was taken to the Cendre Plains, in the east.”
+Mira: “The Cendre Plains… My mother's homeland.”
 
 == a2.e8.est
 ## Heading east
 Sol: “I'm staying with you. Naïa has Erwan, and the lighthouse. I'll come back to talk to her when the mist is gone.”
-Kael: “Then we set off again. The forges of Cendre, in the east.”
+Kael: “Then we set off again. On to the Cendre Plains.”
 
 == a2.e8.message
-Act 2 is over! The sea-foam crystal protects Salvent, and the road to Cendre goes through Lanterval.
+Act 2 is over! The sea-foam crystal protects Salvent, and the road to the Cendre Plains goes through Lanterval.
 
 # ---------- What people say as the story moves on ----------
 
@@ -363,4 +365,4 @@ Tilo: “Did you bring me a shell? No? Well, next time.”
 Hilde: “Any news from the coast? Is Mira at least eating? Take what you need, and bring her back in one piece.”
 
 == pnj.hilde.accueil.a3.e1
-Hilde: “Cendre… If you're going there, I'm coming. Don't argue.”
+Hilde: “The Cendre Plains… If you're going there, I'm coming. Don't argue.”

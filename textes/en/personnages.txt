@@ -32,7 +32,7 @@ Daughter of Hilde the blacksmith, 18, Fire element. She was following the mist a
 She was the one who worked out that the mist was pouring out of the Crystal Cave.
 
 == perso.mira.3
-The forges of Cendre, where the Order took the amber crystal, are in her mother's home town.
+Forgecendre, where the Order took the amber crystal, is her mother's home town.
 
 == perso.mira.4
 In the Red Mines, she learned that her mother forged the Order's first cage, then fled with her when she was a baby.
@@ -80,7 +80,7 @@ He brought the team down from the pass on a cart after their defeat against the 
 Kael's father left him his sword the night he went off into the mist: “For Kael, when he's ready.”
 
 == perso.brann.4
-His scouts followed the amber crystal to the forges of Cendre, in the east.
+His scouts followed the amber crystal to the Cendre Plains, in the east.
 
 == perso.brann.5
 Aldric had left him a page of his notebook, to give to Kael the day he was ready. He kept it in a chest for ten years.

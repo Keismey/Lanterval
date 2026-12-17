@@ -95,7 +95,7 @@ Warm the shoot in hot ash
 Plant the shoot in the ash
 
 == graine.e2.attente
-Pia: “Has it grown? Grandma says after the water, it needs hot ash. There's lots of it in Cendre, it's in the name!”
+Pia: “Has it grown? Grandma says after the water, it needs hot ash. There's lots of it in the Cendre Plains, it's in the name!”
 
 == graine.e2.cendre
 ## The lantern seed
@@ -375,7 +375,7 @@ Trade the pearl with Fennel
 
 == colporteur.e4.scene
 Fennel: “A grey pearl, the colour of mist! For that, a foghorn. That's no coincidence.”
-Fennel: “Someone in Cendre has been dreaming of one for years. Keep it safe, we'll meet again there.”
+Fennel: “Someone in Forgecendre has been dreaming of one for years. Keep it safe, we'll meet again there.”
 
 == colporteur.e4.message
 Side quest: Fennel traded the pearl for a *foghorn*. *To be continued in act 3*, in Forgecendre.
@@ -928,7 +928,7 @@ When Kael comes closer, two standing stones rise up with a rumble. They guard th
 == pierre.e1.fin
 ## The singing stone
 The golems collapse into piles of pebbles. In the heart of the boulder lies a grey stone that fits in a hand. It is still humming.
-Nev: “It sings louder when you turn it towards Cendre. As if it wanted to go home.”
+Nev: “It sings louder when you turn it towards the Cendre Plains. As if it wanted to go home.”
 
 == pierre.e1.message
 Side quest: the stone sings louder towards the *Red Mines*. Maybe it is looking for the vein Dorn spoke of.
@@ -967,7 +967,7 @@ Dorn: “The earth doesn't have just one element. In the valley it is rock; on t
 == pierre.e3.fin
 ## Side quest complete
 Dorn: “Take my old staff. It has sounded more rock than every pickaxe in Forgecendre.”
-? *Secret class unlocked: Geomancer*. Its magic takes the element of the region you fight in: Earth in the valley, Water on the coast, Fire in Cendre. You receive *Dorn's staff* (for the Geomancer).
+? *Secret class unlocked: Geomancer*. Its magic takes the element of the region you fight in: Earth in the valley, Water on the coast, Fire in the Cendre Plains. You receive *Dorn's staff* (for the Geomancer).
 
 == pierre.apres
 Dorn: “Every morning I go down to listen to the vein. It sings better since the Order's hammers fell silent.”

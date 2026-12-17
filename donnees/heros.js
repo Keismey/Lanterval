@@ -108,7 +108,7 @@ const TECHNIQUES = {
   priere: { type: 'soins', pow: 1.3, pp: 14, cible: 'allies', poids: 1.3 },
   jugement: { el: 'X', type: 'mag', pow: 1.85, pp: 8, cible: 'ennemi', poids: 1.15 },
   kunai: { el: 'L', type: 'phys', pow: .8, pp: 6, cible: 'tous', poids: 1 },
-  ninjutsu: { el: 'X', type: 'mag', pow: 1.3, pp: 6, cible: 'ennemi', poids: .9, corrode: true },
+  ninjutsu: { el: 'X', type: 'phys', pow: 1.3, pp: 6, cible: 'ennemi', poids: .9, corrode: true },
   tranchesort: { el: 'LX', type: 'phys', mixte: true, pow: 1.45, pp: 5, cible: 'ennemi', poids: 1.05 },
   enchant: { type: 'enchant', pp: 4, cible: 'soi', poids: .7 },
   // classes cachées de l'acte 4
@@ -140,7 +140,7 @@ Object.assign(TECHNIQUES, {
   brulot: { el: 'F', type: 'mag', pow: 1.25, pp: 5, cible: 'ennemi', poids: 1 },
   ondine: { el: 'E', type: 'mag', pow: 1, pp: 12, cible: 'tous', poids: 1.5 },
   purification: { type: 'purge', pow: 1, pp: 9, cible: 'allies', poids: 1.1 },
-  katon: { el: 'F', type: 'mag', pow: 1.4, pp: 6, cible: 'ennemi', poids: .9 },
+  katon: { el: 'F', type: 'phys', pow: 1.4, pp: 6, cible: 'ennemi', poids: .9 },
   givrelame: { el: 'E', type: 'phys', mixte: true, pow: 1.4, pp: 5, cible: 'ennemi', poids: 1 },
   flechevent: { el: 'V', type: 'phys', pow: 1.35, pp: 4, cible: 'ennemi', poids: 1 },
   mitraille: { el: 'F', type: 'phys', pow: .75, pp: 8, cible: 'tous', poids: 1.2 },

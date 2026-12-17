@@ -128,7 +128,14 @@ function gainEq(h, id) {
   if (!canWear(h, id)) return null;
   const p = EQUIPEMENT[id].place, avant = stats(h), apres = stats({ ...h, eq: { ...h.eq, [p]: id } }), cur = h.eq[p] && EQUIPEMENT[h.eq[p]];
   const cles = new Set([...Object.keys(EQUIPEMENT[id].st), ...Object.keys(cur ? cur.st : {})]);
-  return [...cles].reduce((n, k) => n + apres[k] - avant[k], 0);
+  const u = usageClasse(h.job);
+  return [...cles].filter(k => (k !== 'mag' || u.mag) && (k !== 'atk' || u.atk)).reduce((n, k) => n + apres[k] - avant[k], 0);
+}
+// L'Attaque et la Magie ne comptent dans les conseils que si la classe s'en sert (le Moine n'a aucun sort, le Mage aucun coup)
+function usageClasse(job) {
+  const ts = CLASSES[job].tech.map(k => TECHNIQUES[k]);
+  return { mag: ts.some(x => x.mixte || ['mag', 'soin', 'soins', 'purge', 'mixture', 'rappel'].includes(x.type)),
+    atk: ts.some(x => x.mixte || ['phys', 'saut', 'rappel'].includes(x.type)) || ['frappe', 'defense'].includes(CLASSES[job].role) };
 }
 // petits visages de l'équipe avec le gain : +4 en vert, = en gris, ✕ si la pièce ne lui va pas
 function gainsHtml(id) {

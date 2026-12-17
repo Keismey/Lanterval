@@ -32,7 +32,7 @@ Fille de Hilde la forgeronne, 18 ans, élément Feu. Elle suivait seule la brume
 C'est elle qui a compris que la brume sortait de la Grotte de cristal.
 
 == perso.mira.3
-Les forges de Cendre, où l'Ordre a emporté le cristal d'ambre, sont dans la ville natale de sa mère.
+Forgecendre, où l'Ordre a emporté le cristal d'ambre, est la ville natale de sa mère.
 
 == perso.mira.4
 Dans les Mines rouges, elle a appris que sa mère avait forgé la première cage de l'Ordre, puis s'était enfuie avec elle, bébé.
@@ -80,7 +80,7 @@ Il a redescendu l'équipe du col sur une charrette après sa défaite contre le 
 Le père de Kael lui avait confié son épée la nuit où il est parti dans la brume : « Pour Kael, quand il sera prêt. »
 
 == perso.brann.4
-Ses éclaireurs ont suivi le cristal d'ambre jusqu'aux forges de Cendre, à l'est.
+Ses éclaireurs ont suivi le cristal d'ambre jusqu'aux Plaines de Cendre, à l'est.
 
 == perso.brann.5
 Aldric lui avait confié une page de son carnet, à donner à Kael le jour où il serait prêt. Il l'a gardée dix ans dans un coffre.
