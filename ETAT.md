@@ -22,6 +22,7 @@
 - 1.0.3 : Ysold n'a pas vieilli en 50 ans (a4.e6.ysold + Orvan au feu de camp : près de l'Œil à demi fermé, on cesse de vieillir) ; ses images restent jeunes.
 - 1.0.3 : 4 images de Keismey : pano.fleur-nuit et pano.vallee-claire (nuit de la fête, à la place de pano.fleur et de titre.paix, même index), decor.phare et pano.nev-champs avec l'œil fermé de l'Ordre.
 - 1.0.3 : 5 panoramas refaits par Keismey (fête de la lanterne, Ysold et l'azur, Nev à l'escalier du phare, bulle vers l'épave, Tisseuse).
+- 17/12 : 5 panoramas retouchés (Hilde vieillie sur cage-hilde, forge, epee-aldric ; flamme de Mira sur mira-loups ; Naïa 16 ans et mouette sur la boîte, berceuse).
 - AAB : versionCode 10 (le run 9 a été annulé).
 
 ## Version 1.0.1 (2026-12-12) : galerie, relire les dialogues, taille du texte
