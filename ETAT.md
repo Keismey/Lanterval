@@ -16,6 +16,7 @@
 - Relecture des dialogues (17/12) : Mira réveillée (Hilde), Sol a entendu Varen au col, Mira s’étonne de l’absence d’ambre au phare, Kael demande l’ambre après les mines, Nev et Sol « reviendront » vivre chez eux à la fin (ils continuent la tournée des cristaux), fer de Forgecendre, charrette jusqu’à Forgecendre.
 - Boutique (17/12) : réplique du marchand en entier dans une zone fixe de 3 lignes (défile si plus long), bourse remontée à côté du nom ; plus de texte rogné ni de menu qui bouge.
 - 1.0.3 : 6 panoramas de Keismey (Sans-Nom au col, Mère des abysses, Varen au cratère, vol de l'Azur, Nev contre Varen, cristaux) en branches 'si' ; textes : cristal d'ambre sans taille, la grande lanterne s'allume par le cristal (plus de flamme).
+- 1.0.3 : 5 images refaites par Keismey (lanterne de la fin au cristal, cage vide de Hilde, soldats derrière Nev, cage noire du Héraut, Forgecendre libérée sans œil de l'Ordre).
 - AAB : versionCode 10 (le run 9 a été annulé).
 
 ## Version 1.0.1 (2026-12-12) : galerie, relire les dialogues, taille du texte
