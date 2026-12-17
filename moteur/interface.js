@@ -26,13 +26,12 @@ function show(text, o = {}) {
   return new Promise(res => {
     const p = $('#panel');
     const ch = (o.choices || [{ label: esc(t('continuer')), k: 0, ic: 'run' }]).map(x => typeof x === 'string' ? { label: x, ic: 'run' } : x);
-    // o.bourse : l'or à côté du nom ; o.court : la réplique tient sur une ligne (un appui la déplie) ; o.acts : classe de la liste
+    // o.bourse : l'or à côté du nom ; o.court : la réplique tient dans une zone fixe de 3 lignes (boutiques) ; o.acts : classe de la liste
     const bourse = o.bourse ? `<span class="pillv gold">${ic('coin')}${S.gold} ${esc(t('po'))}</span>` : '';
     const relire = o.relire && RELU.length > 1 ? `<button class="ibtn relire" id="p-relire" aria-label="${esc(t('relire.titre'))}" title="${esc(t('relire.titre'))}">${ic('histo')}</button>` : '';
     p.innerHTML = `${relire}${o.title ? `<div class="ptitle">${esc(o.title)}</div>` : ''}${o.who ? `<div class="who ${o.court ? 'court' : ''}">${av(o.portrait)}<div class="who-t"><b>${esc(o.who)}</b>${o.court ? `<div class="ptext ligne">${text}</div>` : ''}</div>${bourse}</div>` : ''}
       ${o.court && o.who ? '' : `<div class="ptext">${text}</div>`}${o.note ? `<p class="note">${o.note}</p>` : ''}${o.tabs ? `<div class="tabs ptabs">${o.tabs.map(x => `<button class="tab txt ${x.cls || ''} ${x.k === o.tab ? 'on' : ''}" data-t="${x.k}">${esc(x.label)}</button>`).join('')}</div>` : ''}<div class="acts ${o.acts || ''}">${btns(ch)}</div>`;
     finOrateur(o.who ? o.portrait : null);
-    const ligne = p.querySelector('.ptext.ligne'); if (ligne) ligne.onclick = () => ligne.classList.toggle('ouverte');
     let fini = false;
     const choisir = k => { if (fini) return; fini = true; document.removeEventListener('click', partout); res(k); };
     bind(p, ch, choisir);

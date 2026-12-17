@@ -14,6 +14,7 @@
 - Bandeau de boss (15/12) : seulement le nom du boss (plus gros PV), sans les renforts ; deux boss identiques = un seul nom.
 - Retours du 15-16/12 : Plaines de Cendre (région) et Forgecendre (ville) partout, plus de « forges de Cendre » ; transition Naïa → vision sur la jetée ; une semaine passe avant la réponse d’Orvan. Conseils de boutique : Attaque et Magie ne comptent que si la classe s’en sert (`usageClasse`). Ninja : Ninjutsu et Katon deviennent physiques (même puissance).
 - Relecture des dialogues (17/12) : Mira réveillée (Hilde), Sol a entendu Varen au col, Mira s’étonne de l’absence d’ambre au phare, Kael demande l’ambre après les mines, Nev et Sol « reviendront » vivre chez eux à la fin (ils continuent la tournée des cristaux), fer de Forgecendre, charrette jusqu’à Forgecendre.
+- Boutique (17/12) : réplique du marchand en entier dans une zone fixe de 3 lignes (défile si plus long), bourse remontée à côté du nom ; plus de texte rogné ni de menu qui bouge.
 - AAB : versionCode 10 (le run 9 a été annulé).
 
 ## Version 1.0.1 (2026-12-12) : galerie, relire les dialogues, taille du texte
