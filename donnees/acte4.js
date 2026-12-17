@@ -75,7 +75,8 @@ ACTES.push({
       ['dialogue', 'a4.e5.cristal'],
       ['classes', 'sage ninja lamemage'],
       ['dialogue', 'a4.e5.classes'],
-      ['dialogue', 'a4.e5.vol'],
+      // 1.0.3 : panorama dans une branche 'si' (mêmes numéros d'événements, voir les points de reprise)
+      ['si', true, [['panorama', 'pano.vol-azur'], ['dialogue', 'a4.e5.vol'], ['decor']]],
       ['message', 'a4.e5.message']
     ] },
 
@@ -86,7 +87,8 @@ ACTES.push({
         ['combat', 'griffon givre'],
         ['dialogue', 'a4.e6.vent']
       ] }],
-      ['dialogue', 'a4.e6.varen'],
+      // 1.0.3 : panorama dans une branche 'si' (mêmes numéros d'événements, voir les points de reprise)
+      ['si', true, [['panorama', 'pano.nev-varen'], ['dialogue', 'a4.e6.varen']]],
       ['combat', 'varen3', { boss: true, equipe: 'nev', conseil: 'a4.e6.conseil' }],
       ['dialogue', 'a4.e6.refus'],
       ['panorama', 'pano.ysold-azur'],
@@ -170,7 +172,8 @@ ACTES.push({
       ['dialogue', 'a4.e10.souvenir'],
       // le drapeau est posé dans les deux branches pour ne pas décaler les numéros d'événements (points de reprise)
       ['si', 'annexe larmes 3', [['dialogue', 'a4.e10.orvan.larmes'], ['drapeau', 'oeilouvert']], [['dialogue', 'a4.e10.orvan.brume'], ['drapeau', 'oeilouvert']]],
-      ['dialogue', 'a4.e10.cristaux'],
+      // 1.0.3 : panorama dans une branche 'si' (mêmes numéros d'événements, voir les points de reprise)
+      ['si', true, [['panorama', 'pano.cristaux'], ['dialogue', 'a4.e10.cristaux']]],
       ['decor'],
       ['dialogue', 'a4.e10.descente'],
       // fin du final : l'Escalier disparaît de la carte, l'équipe est à Aerie

@@ -645,13 +645,13 @@ Brann : « À toi, Kael. Ce soir, c'est toi le lanternier. » [Allumer la lanter
 
 == a4.e12.fleur
 ## Lanterval
-La flamme monte, et au pied de la grande lanterne, la fleur de Pia s'ouvre d'un coup. Ses petites fleurs brillent dans toute la place.
+Kael pose la main sur le cristal. La lumière monte, et au pied de la grande lanterne, la fleur de Pia s'ouvre d'un coup. Ses petites fleurs brillent dans toute la place.
 Pia : « Grand-mère avait raison. Il suffisait d'une graine. »
 Toute la vallée s'illumine, les champs, la forêt, jusqu'au col.
 
 == a4.e12.lanterval
 ## Lanterval
-La flamme monte, et la grande lanterne brille sur une vallée claire. Pour la première fois depuis cinquante ans, la brume ne revient pas.
+Kael pose la main sur le cristal. La lumière monte, et la grande lanterne brille sur une vallée claire. Pour la première fois depuis cinquante ans, la brume ne revient pas.
 On fait la fête trois jours et trois nuits. On raconte déjà l'histoire de quatre amis qui ont gardé l'Œil ouvert.
 
 == a4.e12.kael

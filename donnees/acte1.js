@@ -138,7 +138,8 @@ ACTES.push({
       ['dialogue', 'a1.e9.varen.fin'],
       ['dialogue', 'a1.e9.sansnom'],
       ['combat', 'sansnom', { boss: true, perdu: true }],
-      ['dialogue', 'a1.e9.cri'],
+      // 1.0.3 : panorama dans une branche 'si' (mêmes numéros d'événements, voir les points de reprise)
+      ['si', true, [['panorama', 'pano.sansnom-col'], ['dialogue', 'a1.e9.cri']]],
       ['position', 'lanterval'],
       ['decor'],
       ['soin'],

@@ -58,7 +58,8 @@ ACTES.push({
       ] }],
       ['dialogue', 'a2.e4.journal'],
       ['gagne', 'journal-bord'],
-      ['dialogue', 'a2.e4.mere'],
+      // 1.0.3 : panorama dans une branche 'si' (mêmes numéros d'événements, voir les points de reprise)
+      ['si', true, [['panorama', 'pano.mere-abysses'], ['dialogue', 'a2.e4.mere']]],
       ['combat', 'crabe mere crabe', { boss: true, conseil: 'a2.e4.conseil' }],
       ['decor'],
       ['dialogue', 'a2.e4.fin'],
