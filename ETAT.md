@@ -24,6 +24,7 @@
 - 1.0.3 : 5 panoramas refaits par Keismey (fête de la lanterne, Ysold et l'azur, Nev à l'escalier du phare, bulle vers l'épave, Tisseuse).
 - 17/12 : 5 panoramas retouchés (Hilde vieillie sur cage-hilde, forge, epee-aldric ; flamme de Mira sur mira-loups ; Naïa 16 ans et mouette sur la boîte, berceuse).
 - 17/12 : panorama de la Tisseuse retouché (insigne à l'œil fermé dans la soie, comme le dit le dialogue).
+- 17/12 : nouveau panorama pano.pell-lettre (Kael lit la lettre d'Orvan ou d'Ysold), placé en branche si true devant a4.e12.pell (index d'étape inchangé), musique émotion.
 - AAB : versionCode 10 (le run 9 a été annulé).
 
 ## Version 1.0.1 (2026-12-12) : galerie, relire les dialogues, taille du texte
