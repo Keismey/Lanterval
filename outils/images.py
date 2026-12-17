@@ -170,7 +170,7 @@ LISTE = [
     ('perso-sansnom.jpg', 'pnj/sansnom.webp', 'portrait', {'boite': (665, 30, 160, 160), 'cote': 192}),
     ('perso-orvan.jpg', 'pnj/orvan.webp', 'portrait', {'boite': (250, 40, 580), 'cote': 192}),
     ('perso-brann.jpg', 'pnj/brann.webp', 'portrait', {'boite': (230, 50, 580), 'cote': 192}),
-    ('perso-hilde.jpg', 'pnj/hilde.webp', 'portrait', {'boite': (280, 60, 560), 'cote': 192}),
+    ('perso-hilde.jpg', 'pnj/hilde.webp', 'portrait', {'boite': (170, 70, 560), 'cote': 192}),
     ('perso-berthe.jpg', 'pnj/berthe.webp', 'portrait', {'boite': (220, 20, 580), 'cote': 192}),
     ('perso-nell.jpg', 'pnj/nell.webp', 'portrait', {'boite': (230, 60, 580), 'cote': 192}),
     ('perso-tilo.jpg', 'pnj/tilo.webp', 'portrait', {'boite': (220, 40, 580), 'cote': 192}),
