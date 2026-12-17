@@ -20,6 +20,7 @@
 - 1.0.3 : transitions entre décors et panoramas (fondu 0,5 s + léger zoom) ; souvenirs (images.js `souvenir: true`, pano.vision) en voile clair, sépia doux et bord lumineux.
 - 1.0.3 : relecture de cohérence (socle du cristal d'ambre, Nev sur l'écume, Naïa connaît Sol, berceuse, colonne de Varen, Codex sans contradiction entre fins, page de Brann, « sea-foam » partout en anglais ; titre.paix remplacé par pano.lanterne.fin en fin de jeu).
 - 1.0.3 : Ysold n'a pas vieilli en 50 ans (a4.e6.ysold + Orvan au feu de camp : près de l'Œil à demi fermé, on cesse de vieillir) ; ses images restent jeunes.
+- 1.0.3 : 4 images de Keismey : pano.fleur-nuit et pano.vallee-claire (nuit de la fête, à la place de pano.fleur et de titre.paix, même index), decor.phare et pano.nev-champs avec l'œil fermé de l'Ordre.
 - AAB : versionCode 10 (le run 9 a été annulé).
 
 ## Version 1.0.1 (2026-12-12) : galerie, relire les dialogues, taille du texte
