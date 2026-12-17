@@ -619,7 +619,7 @@ The logbook of the ship Sol was shipwrecked on. A little girl was taken in at Sa
 Orvan's letter
 
 == important.lettre-orvan.desc
-Orvan admits he founded the Order with Ysold. The amber crystal is at the forges of Cendre.
+Orvan admits he founded the Order with Ysold. The amber crystal is in the Cendre Plains.
 
 == important.journal-salicorne
 Salicorne's log
@@ -920,7 +920,7 @@ Unlocked by the ember crystal
 Geomancer
 
 == classe.geomancien.desc
-Their spells take the element of the region: Earth in the valley, Water on the coast, Fire in Cendre, Wind in the High Winds.
+Their spells take the element of the region: Earth in the valley, Water on the coast, Fire in the Cendre Plains, Wind in the High Winds.
 
 == classe.geomancien.verrou
 Secret class: someone in Forgecendre knows how to listen to the rock
@@ -1429,7 +1429,7 @@ Blades thrown at every enemy.
 Ninjutsu
 
 == tech.ninjutsu.desc
-A quick spell of the hero's element that removes one guard point, even without a weakness.
+A quick strike of the hero's element that removes one guard point, even without a weakness.
 
 == tech.tranchesort
 Spellslash
@@ -2003,7 +2003,7 @@ Heals the team and cures poison, burn and torpor.
 Katon
 
 == tech.katon.desc
-Quick Fire spell on one enemy.
+Quick flaming blade on one enemy (Fire).
 
 == tech.givrelame
 Water blade

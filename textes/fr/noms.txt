@@ -490,7 +490,7 @@ Le journal du navire du naufrage de Sol. Une fillette a été recueillie à Salv
 Lettre d'Orvan
 
 == important.lettre-orvan.desc
-Orvan avoue avoir fondé l'Ordre avec Ysold. Le cristal d'ambre est aux forges de Cendre.
+Orvan avoue avoir fondé l'Ordre avec Ysold. Le cristal d'ambre est dans les Plaines de Cendre.
 
 == important.journal-salicorne
 Journal de la Salicorne
@@ -938,7 +938,7 @@ Débloquée par le cristal de braise
 Géomancien
 
 == classe.geomancien.desc
-Ses sorts prennent l'élément de la région : Terre dans la vallée, Eau sur la côte, Feu à Cendre, Vent dans les Hauts-Vents.
+Ses sorts prennent l'élément de la région : Terre dans la vallée, Eau sur la côte, Feu dans les Plaines de Cendre, Vent dans les Hauts-Vents.
 
 == classe.geomancien.verrou
 Classe secrète : quelqu'un à Forgecendre sait écouter la roche
@@ -1447,7 +1447,7 @@ Des lames lancées sur tous les ennemis.
 Ninjutsu
 
 == tech.ninjutsu.desc
-Sort rapide de l'élément du héros qui enlève un point de garde, même sans faiblesse.
+Coup rapide de l'élément du héros qui enlève un point de garde, même sans faiblesse.
 
 == tech.tranchesort
 Taille-sort
@@ -2022,7 +2022,7 @@ Soigne l'équipe et retire poison, brûlure et torpeur.
 Katon
 
 == tech.katon.desc
-Sort de Feu rapide sur un ennemi.
+Lame enflammée rapide sur un ennemi (Feu).
 
 == tech.givrelame
 Lame d'eau

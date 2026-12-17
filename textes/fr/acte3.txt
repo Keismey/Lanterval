@@ -1,8 +1,8 @@
-# Lanterval · Acte 3 : Les forges de Cendre (textes en français)
+# Lanterval · Acte 3 : Les Plaines de Cendre (textes en français)
 # Même format que acte1.txt (voir l'aide en haut de ce fichier).
 
 == a3.titre
-Les forges de Cendre
+Les Plaines de Cendre
 
 # ---------- Étape 1 : Champs brûlés ----------
 
@@ -10,10 +10,10 @@ Les forges de Cendre
 Traverser les Champs brûlés
 
 == a3.e1.bouton
-Prendre la route de Cendre
+Prendre la route des Plaines de Cendre
 
 == a3.e1.lisiere
-## Acte 3 · Les forges de Cendre
+## Acte 3 · Les Plaines de Cendre
 À l'est de Lanterval, les blés deviennent gris. Puis noirs. Une odeur de fumée flotte sur des champs qui ont brûlé il y a longtemps.
 Mira : « Les Plaines de Cendre. Ma mère n'en parle jamais. Elle change de sujet dès qu'on dit le nom. »
 Sol : « Écoutez. Quelqu'un court, là-bas. » [Traverser les champs]

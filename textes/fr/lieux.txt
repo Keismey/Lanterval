@@ -1185,7 +1185,7 @@ Un pont de cordes et de planches tendu au-dessus des nuages. Le vent le fait dan
 
 == lieu.pont.intro
 ## Pont des Nuées
-On traverse de la route de Cendre jusqu'aux falaises d'Aerie. Ne regarde pas en bas : il n'y a que du blanc, très loin.
+On traverse de la route des Plaines de Cendre jusqu'aux falaises d'Aerie. Ne regarde pas en bas : il n'y a que du blanc, très loin.
 
 == pont.n1.nom
 Sacoche accrochée

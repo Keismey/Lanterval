@@ -83,7 +83,7 @@ Mira : « Elle brille ! Attends… Elle attire les feux follets. » [Combattre]
 == graine.e1.fin
 ## La graine-lanterne
 Les feux follets dispersés, une pousse verte sort de la vase. Une minuscule lanterne pend au bout de sa tige.
-Sol : « Elle a encore faim. De la cendre chaude, d'après la petite. Il faudra attendre d'aller à Cendre. »
+Sol : « Elle a encore faim. De la cendre chaude, d'après la petite. Il faudra attendre d'aller dans les Plaines de Cendre. »
 
 == graine.e1.message
 Quête annexe : la graine est devenue une *pousse-lanterne*. *La suite à l'acte 3*, dans la cendre chaude.
@@ -95,7 +95,7 @@ Réchauffer la pousse dans la cendre chaude
 Planter la pousse dans la cendre
 
 == graine.e2.attente
-Pia : « Elle a poussé ? Grand-mère dit qu'après l'eau, il lui faut de la cendre chaude. Il y en a plein à Cendre, c'est écrit dans le nom ! »
+Pia : « Elle a poussé ? Grand-mère dit qu'après l'eau, il lui faut de la cendre chaude. Il y en a plein dans les Plaines de Cendre, c'est écrit dans le nom ! »
 
 == graine.e2.cendre
 ## La graine-lanterne
@@ -230,7 +230,7 @@ Rapporter l'écaille à Roxane
 
 == chasse.e4.scene
 Roxane : « Une écaille d'Anguille-tonnerre, et tu as encore tous tes cheveux ! Deux bêtes dans le carnet. »
-Roxane : « Voilà 200 pièces. La troisième vit dans les Champs brûlés, à Cendre : une salamandre reine qui appelle ses petites. »
+Roxane : « Voilà 200 pièces. La troisième vit dans les Champs brûlés, côté Cendre : une salamandre reine qui appelle ses petites. »
 Roxane : « Je t'attendrai là-bas. Une chasseuse suit toujours le gibier, et toi, tu en trouves beaucoup. »
 
 == chasse.e4.message
@@ -375,7 +375,7 @@ Troquer la perle avec Fennel
 
 == colporteur.e4.scene
 Fennel : « Une perle grise, couleur de brume ! Contre ça, une corne de brume. Ce n'est pas un hasard. »
-Fennel : « Quelqu'un à Cendre en rêve depuis des années. Garde-la bien, on se retrouvera là-bas. »
+Fennel : « Quelqu'un à Forgecendre en rêve depuis des années. Garde-la bien, on se retrouvera là-bas. »
 
 == colporteur.e4.message
 Quête annexe : Fennel a troqué la perle contre une *corne de brume*. *La suite à l'acte 3*, à Forgecendre.
@@ -930,7 +930,7 @@ Quand Kael s'approche, deux menhirs se redressent en grondant. Ils gardent le ro
 == pierre.e1.fin
 ## La pierre qui chante
 Les golems retombent en tas de cailloux. Au cœur du rocher, une pierre grise tient dans la main. Elle fredonne toujours.
-Nev : « Elle chante plus fort quand on la tourne vers Cendre. Comme si elle voulait rentrer chez elle. »
+Nev : « Elle chante plus fort quand on la tourne vers les Plaines de Cendre. Comme si elle voulait rentrer chez elle. »
 
 == pierre.e1.message
 Quête annexe : la pierre chante plus fort vers les *Mines rouges*. Elle cherche peut-être la veine dont parle Dorn.
@@ -969,7 +969,7 @@ Dorn : « La terre n'a pas un seul élément. Dans la vallée, elle est roche ; 
 == pierre.e3.fin
 ## Quête annexe terminée
 Dorn : « Prends mon vieux bâton. Il a sondé plus de roche que toutes les pioches de Forgecendre. »
-? *Classe secrète débloquée : Géomancien*. Sa magie prend l'élément de la région où tu te bats : Terre dans la vallée, Eau sur la côte, Feu à Cendre. Tu reçois le *Bâton de Dorn* (pour le Géomancien).
+? *Classe secrète débloquée : Géomancien*. Sa magie prend l'élément de la région où tu te bats : Terre dans la vallée, Eau sur la côte, Feu dans les Plaines de Cendre. Tu reçois le *Bâton de Dorn* (pour le Géomancien).
 
 == pierre.apres
 Dorn : « Tous les matins, je descends écouter la veine. Elle chante mieux depuis que les marteaux de l'Ordre se sont tus. »
