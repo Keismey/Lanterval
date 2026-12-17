@@ -346,7 +346,7 @@ Naïa: “My father says the sea keeps everything you give it. Even memories.”
 Naïa: “If you see my father up there, tell him I'm waiting. Every evening.”
 
 == pnj.naia.a3.e1
-Naïa: “Sol, is it? You look at me as if you knew me. Funny, I feel the same way.”
+Naïa: “Leaving already, Sol? You still look at me as if you knew me. Funny, I feel the same way.”
 
 # Lanterval during act 2 (the “a2.e1” texts in acte1.txt are used at the start)
 

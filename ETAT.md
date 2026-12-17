@@ -18,6 +18,7 @@
 - 1.0.3 : 6 panoramas de Keismey (Sans-Nom au col, Mère des abysses, Varen au cratère, vol de l'Azur, Nev contre Varen, cristaux) en branches 'si' ; textes : cristal d'ambre sans taille, la grande lanterne s'allume par le cristal (plus de flamme).
 - 1.0.3 : 5 images refaites par Keismey (lanterne de la fin au cristal, cage vide de Hilde, soldats derrière Nev, cage noire du Héraut, Forgecendre libérée sans œil de l'Ordre).
 - 1.0.3 : transitions entre décors et panoramas (fondu 0,5 s + léger zoom) ; souvenirs (images.js `souvenir: true`, pano.vision) en voile clair, sépia doux et bord lumineux.
+- 1.0.3 : relecture de cohérence (socle du cristal d'ambre, Nev sur l'écume, Naïa connaît Sol, berceuse, colonne de Varen, Codex sans contradiction entre fins, page de Brann, « sea-foam » partout en anglais ; titre.paix remplacé par pano.lanterne.fin en fin de jeu).
 - AAB : versionCode 10 (le run 9 a été annulé).
 
 ## Version 1.0.1 (2026-12-12) : galerie, relire les dialogues, taille du texte

@@ -505,7 +505,7 @@ Tilo : « Merci, Kael ! Tiens, c'est toutes mes économies. Et maman t'a gardé 
 
 == chevre.e2.hilde
 ## Lanterval
-Hilde passe devant la forge, s'arrête net et se penche sur tes bottes.
+Sur le pas de sa forge, Hilde s'arrête net et se penche sur tes bottes.
 Hilde : « Ce gris-là… Du fer gris. Où as-tu marché ? »
 Hilde : « La vieille carrière ? Mon père disait que le meilleur fer de la vallée dormait là-dessous, avant l'éboulis. »
 Hilde : « Rapporte-m'en de trois filons différents et je te forge de quoi tenir tête à tout ce qui rôde. » [D'accord]
@@ -1088,7 +1088,7 @@ Montrer la page d'Aldric à Brann
 == aldric.e1.coffre
 ## Le carnet d'Aldric
 Brann lit la page sans un mot. Puis il ouvre le vieux coffre qui sert de banc devant le poste de garde.
-Brann : « Il me l'a confiée la veille de partir. Je devais te la donner quand tu serais prêt. Je crois que tu l'es. »
+Brann : « Il me l'a confiée la veille de partir. L'épée quand tu serais prêt, la page quand tu saurais ce qu'il était devenu. Ce jour-là est venu. »
 
 == aldric.e1.page
 ## La deuxième page

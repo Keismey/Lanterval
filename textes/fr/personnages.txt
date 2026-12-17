@@ -29,7 +29,7 @@ Il a réuni les quatre pages du carnet de son père. Aldric n'était pas parti p
 Fille de Hilde la forgeronne, 18 ans, élément Feu. Elle suivait seule la brume dans la forêt quand Kael l'a tirée d'un cercle de loups.
 
 == perso.mira.2
-C'est elle qui a compris que la brume sortait de la Grotte de cristal.
+C'est elle qui a compris que la brume sortait de la Grotte de Cristal.
 
 == perso.mira.3
 Forgecendre, où l'Ordre a emporté le cristal d'ambre, est la ville natale de sa mère.
@@ -295,16 +295,16 @@ Elle a pardonné à Nev et Varen, et leur a promis de réparer le reste comme la
 Sur l'Escalier de brume, il a baissé son arme devant le Sans-Nom et lui a tendu l'épée reforgée. Son père s'est souvenu de lui.
 
 == perso.kael.11
-Il a rendu les quatre cristaux, puis allumé la grande lanterne de Lanterval avec le bâton d'Orvan. Il monte la garde sur les remparts, aux côtés de son père.
+Il a rendu les quatre cristaux, puis reçu le bâton d'Orvan et allumé la grande lanterne de Lanterval en posant la main sur son cristal. Il monte la garde sur les remparts, aux côtés de son père.
 
 == perso.mira.8
 Elle a rendu le cristal de braise au volcan, puis elle est rentrée à Forgecendre, devant la forge de sa mère.
 
 == perso.sol.7
-Il a rendu le cristal d'écume au phare d'Erwan. Il s'est installé à Salvent, près de Naïa, qui a perdu ses souvenirs dans le naufrage et pas dans la brume.
+Il a rendu le cristal d'écume au phare d'Erwan, puis il s'est installé à Salvent, près de Naïa.
 
 == perso.orvan.7
-Au Cœur de l'Œil, il s'est jeté devant l'ombre de la Paupière à la place des héros, et il a tout oublié. Il est parti au loin avec Ysold, et a laissé son bâton de lanternier à Kael.
+Au Cœur de l'Œil, il s'est jeté devant l'ombre de la Paupière à la place des héros. Il est parti au loin avec Ysold, et a laissé son bâton de lanternier à Kael.
 
 == perso.varen.7
 Il s'est battu sur l'Escalier de brume jusqu'au Sans-Nom, puis il est resté sur le palier avec Aldric pour retenir les Ombres. Ils ont tenu jusqu'au bout.
@@ -319,7 +319,7 @@ Il a tenu l'Escalier jusqu'au bout, et il en est redescendu avec son fils. Il s'
 Elle a rendu le cristal d'azur au sanctuaire des moines. Elle vit au Nid, à Aerie, où le vent chante encore.
 
 == perso.ysold.4
-Au Cœur de l'Œil, Orvan a pris l'ombre de la Paupière à sa place, et il l'a oubliée. Quand l'Œil s'est ouvert, elle s'est souvenue de tout, et elle est partie au loin avec lui.
+Au Cœur de l'Œil, Orvan a pris l'ombre de la Paupière à sa place. Quand l'Œil s'est ouvert, elle s'est souvenue de tout, et elle est partie au loin avec lui.
 
 == perso.garrick.1
 Le vieux maître de Roxane, à Aerie. Il dit que la brume copie les bêtes qu'on abat, en pire : ce sont les Échos.

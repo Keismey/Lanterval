@@ -347,7 +347,7 @@ Naïa : « Mon père dit que la mer garde tout ce qu'on lui donne. Même les sou
 Naïa : « Si vous voyez mon père là-haut, dites-lui que je l'attends. Tous les soirs. »
 
 == pnj.naia.a3.e1
-Naïa : « Sol, c'est ça ? Tu me regardes comme si tu me connaissais. C'est drôle, j'ai la même impression. »
+Naïa : « Tu repars déjà, Sol ? Tu me regardes toujours comme si tu me connaissais. C'est drôle, j'ai la même impression. »
 
 # Lanterval pendant l'acte 2 (les textes « a2.e1 » de l'acte 1 servent au début)
 

@@ -162,10 +162,10 @@ The blue light passes through the team. Kael feels his movements grow lighter, f
 
 == a4.e5.vol
 ## The sanctuary
-A shadow drops from the ceiling and snatches the crystal from Nev's hands. On the ledge, Varen tosses it in his palm.
+A shadow drops from the ceiling and snatches the crystal from Nev's hands. Perched on top of a broken column, Varen tosses it in his palm.
 Varen: “Thanks for doing the work, little sister. The Serpent was the hard part.”
 Varen: “If you want it, come and get it on the Howling Peak. Alone. Like when we were kids.”
-He vanishes into the wind before Kael can reach the ledge.
+He vanishes into the wind before Kael can reach the column.
 
 == a4.e5.message
 Varen has stolen the *azure crystal*. The *Howling Peak* appears on the map.
@@ -403,7 +403,7 @@ Enter the Heart of the Eye
 == a4.e10.coeur
 ## The Heart of the Eye
 Above the platform, the Eye of the world: an eye of light as wide as the sky, half closed under a lid of stone.
-Ysold floats before it. The four crystals circle around her: amber, foam, ember, azure.
+Ysold floats before it. The four crystals circle around her: amber, sea-foam, ember, azure.
 
 == a4.e10.ysold
 ## The Heart of the Eye
@@ -412,7 +412,7 @@ Ysold: “Once the Eye is closed, no one will grieve what they have lost. No one
 Orvan: “Ysold. You said the same thing fifty years ago.” [Fight]
 
 == a4.e10.conseil
-*Ysold* switches crystals after each of her actions, and resists the element of the one she wears. With *amber*, she fears *Wind*; with *foam*, *Fire*; with *ember*, *Water*; with *azure*, *Earth*.
+*Ysold* switches crystals after each of her actions, and resists the element of the one she wears. With *amber*, she fears *Wind*; with *sea-foam*, *Fire*; with *ember*, *Water*; with *azure*, *Earth*.
 
 == a4.e10.paupiere
 ## The Heart of the Eye
@@ -460,7 +460,7 @@ Ysold: “I wanted to make the whole world forget. I'll spend the rest of my lif
 
 == a4.e10.cristaux
 ## The Eye opens
-The four crystals float gently down, each towards a hero: the amber to Kael, the ember to Mira, the foam to Sol, the azure to Nev.
+The four crystals float gently down, each towards a hero: the amber to Kael, the ember to Mira, the sea-foam to Sol, the azure to Nev.
 Ysold: “They don't belong to me. Take them back where they were taken from.”
 Nev: “We'll bring them home. All four of them.”
 
@@ -473,7 +473,7 @@ Varen: “Little sister. You did it.”
 Nev: “We did it. Now we go home.”
 
 == a4.e10.message
-The Eye is open. Take the crystals back where they slept, in any order: the *azure* to the *Monastery ruins*, the *ember* to the *Sleeping Volcano*, the *foam* to the *Drowned Lighthouse*. The *amber* goes last, to the *Stone Pass*.
+The Eye is open. Take the crystals back where they slept, in any order: the *azure* to the *Monastery ruins*, the *ember* to the *Sleeping Volcano*, the *sea-foam* to the *Drowned Lighthouse*. The *amber* goes last, to the *Stone Pass*.
 
 == a4.e11.titre
 Return the crystals
@@ -547,14 +547,14 @@ Behind the door, Hilde's hammer stops for a long moment. Then it starts again, m
 The *ember* crystal is back. The *amber* goes to the *Stone Pass* once the other three crystals are returned.
 
 == a4.e11.m3.titre
-Return the foam crystal
+Return the sea-foam crystal
 
 == a4.e11.m3.bouton
-Set the foam back in the lighthouse
+Set the sea-foam back in the lighthouse
 
 == a4.e11.m3.pose
 ## The lighthouse
-Sol puts the foam crystal back in the lighthouse's great lantern. The light sweeps out over the sea, all the way to the horizon.
+Sol puts the sea-foam crystal back in the lighthouse's great lantern. The light sweeps out over the sea, all the way to the horizon.
 Sol: “Erwan will light this lighthouse every evening. Now it will never go out.”
 
 == a4.e11.m3.naia
@@ -569,11 +569,11 @@ Sol sings. That same evening, they start repairing the boat together.
 Naïa greets Sol on the harbour, like a polite neighbour.
 Naïa: “Everyone's getting memories back since the Eye opened. Not me.”
 Naïa: “It wasn't the mist that took mine, it was the shipwreck. I was two. The sea kept the rest.”
-Sol: “One day, I'll sing you a lullaby. Maybe the sea gave that one back.”
+Sol: “Do you still hum your lullaby? Keep it safe. One day, I'll tell you where it comes from.”
 Sol will come back to settle in Salvent, near the lighthouse. He'll wait for the right moment to tell her who he is.
 
 == a4.e11.m3.message
-The *foam* crystal is back. The *amber* goes to the *Stone Pass* once the other three crystals are returned.
+The *sea-foam* crystal is back. The *amber* goes to the *Stone Pass* once the other three crystals are returned.
 
 == a4.e12.titre
 Return the amber crystal

@@ -162,10 +162,10 @@ La lumière bleue traverse l'équipe. Kael sent ses gestes devenir plus légers,
 
 == a4.e5.vol
 ## Le sanctuaire
-Une ombre tombe du plafond et arrache le cristal des mains de Nev. Sur la corniche, Varen le fait sauter dans sa paume.
+Une ombre tombe du plafond et arrache le cristal des mains de Nev. Perché en haut d'une colonne brisée, Varen le fait sauter dans sa paume.
 Varen : « Merci d'avoir fait le travail, petite sœur. Le Serpent, c'était le plus difficile. »
 Varen : « Si tu le veux, viens le chercher au Pic hurlant. Seule. Comme quand on était enfants. »
-Il disparaît dans le vent avant que Kael n'ait atteint la corniche.
+Il disparaît dans le vent avant que Kael n'ait atteint la colonne.
 
 == a4.e5.message
 Varen a volé le *cristal d'azur*. Le *Pic hurlant* apparaît sur la carte.
@@ -569,7 +569,7 @@ Sol chante. Le soir même, ils commencent à réparer la barque, tous les deux.
 Naïa salue Sol sur le port, comme un voisin poli.
 Naïa : « Tout le monde retrouve des souvenirs, depuis que l'Œil s'est ouvert. Moi, rien. »
 Naïa : « Ce n'est pas la brume qui me les a pris, c'est le naufrage. J'avais deux ans. La mer a gardé le reste. »
-Sol : « Un jour, je te chanterai une berceuse. Peut-être que celle-là, la mer l'a rendue. »
+Sol : « Tu fredonnes encore ta berceuse ? Garde-la bien. Un jour, je te dirai d'où elle vient. »
 Sol reviendra s'installer à Salvent, près du phare. Il attendra le bon moment pour lui dire qui il est.
 
 == a4.e11.m3.message

@@ -344,7 +344,7 @@ Hilde smiles, and says nothing so as not to spoil the moment.
 
 == a3.e10.nev
 ## The forge
-Nev: “The Order has the amber and the ember. The sea-foam is in Salvent. All it lacks now is the azure crystal.”
+Nev: “The Order has the amber and the ember. It still needs the sea-foam, in Salvent, and the azure crystal. The azure is the farthest.”
 Nev: “It sleeps in Aerie, in the High Winds. That's where Varen and I were born.”
 Kael: “Then we go to Aerie. And this time, we get there first.”
 
