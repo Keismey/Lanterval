@@ -31,12 +31,20 @@ HAND-PAINTED
 PLAY AT YOUR OWN PACE
 • About 6 hours for the full story, much more to complete everything.
 • Normal difficulty or Story mode, if you're mostly here for the adventure.
-• Act 1 is entirely free. The rest of the adventure (Acts 2 to 4, New Game+ and the Echoes) unlocks with a single purchase: no ads, no subscription, no currency to buy. During the test, everything is free.
+• Act 1 is entirely free. The rest of the adventure (Acts 2 to 4, New Game+ and the Echoes) unlocks with a single purchase: no ads, no subscription, no currency to buy.
 • Plays offline, no account, no ads.
 • Your save stays on your phone, and you can export it as a code.
 • In English and French.
 
 A game by Keismey Studio, a one-person independent studio.
+
+## Release notes (1.0.3)
+Version 1.0.3: the story in pictures!
+• New panoramas and retouched artwork, every scene now has its picture
+• Smooth transitions between places and panoramas, a special effect for memories
+• Dialogue proofread from start to finish
+• Shop: clearer buying and selling, sell 1, 5 or all at once
+• Equipment tips suited to each class
 
 ## Release notes (1.0.2)
 Version 1.0.2: livelier battles!
@@ -46,6 +54,3 @@ Version 1.0.2: livelier battles!
 • Animated ambience in every place, region and quest banners
 • New victory fanfare
 • The app tells you when an update is required
-
-## Release notes (1.0)
-First release on Google Play! All four acts, New Game+ and the Echoes are open to everyone during the test. Tell me what you think: every bit of feedback counts.

@@ -25,6 +25,7 @@
 - 17/12 : 5 panoramas retouchés (Hilde vieillie sur cage-hilde, forge, epee-aldric ; flamme de Mira sur mira-loups ; Naïa 16 ans et mouette sur la boîte, berceuse).
 - 17/12 : panorama de la Tisseuse retouché (insigne à l'œil fermé dans la soie, comme le dit le dialogue).
 - 17/12 : nouveau panorama pano.pell-lettre (Kael lit la lettre d'Orvan ou d'Ysold), placé en branche si true devant a4.e12.pell (index d'étape inchangé), musique émotion.
+- 17/12 : fiche store prête pour la production : phrase « Pendant le test, tout est offert » et notes de version 1.0 retirées (FR/EN), notes 1.0.3 ajoutées.
 - AAB : versionCode 10 (le run 9 a été annulé).
 
 ## Version 1.0.1 (2026-12-12) : galerie, relire les dialogues, taille du texte
