@@ -49,7 +49,7 @@ const IMAGES = {
 
   // ---------- Panoramas (format large ~2,4:1) ----------
   'pano.ouverture': { fichier: 'img/panoramas/ouverture.webp', sujet: 'Lanterval au crépuscule, la lanterne vacille' },
-  'pano.mira-loups': { fichier: 'img/panoramas/mira-loups.webp', sujet: 'Mira dos à un arbre, trois loups autour d\'elle' },
+  'pano.mira-loups': { fichier: 'img/panoramas/mira-loups.webp', sujet: 'Mira dos à un arbre, une flamme dans la main, trois loups autour d\'elle' },
   'pano.insigne': { fichier: 'img/panoramas/insigne.webp', sujet: 'L\'insigne à l\'œil fermé dans un gant' },
   'pano.lac-sol': { fichier: 'img/panoramas/lac-sol.webp', sujet: 'Le lac souterrain, Sol de dos' },
   'pano.gardien': { fichier: 'img/panoramas/gardien.webp', sujet: 'Le Gardien de cristal se dresse' },
