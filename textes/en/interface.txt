@@ -199,10 +199,10 @@ Purse: *{or} g*.
 To equip what you buy, go to the Team screen.
 
 == boutique.achete
-There you go: *{nom}* put in your bag.
+Bought: *{nom}*
 
 == boutique.achete.eq
-There you go: *{nom}* put in your bag. Go to Team to wear it.
+Bought: *{nom}*, put in your bag
 
 == boutique.possede
 you have {n}
@@ -238,10 +238,10 @@ Classes that can use it: {liste}.
 Tap a hero to choose who will wear it.
 
 == boutique.achete.n
-There you go: *{nom}* ×{n} packed in your bag.
+Bought: *{nom}* ×{n}
 
 == boutique.achete.porte
-There you go: {heros} now wears *{nom}*.
+{heros} now wears *{nom}*
 
 == equipe.mieux
 better in the bag
@@ -286,7 +286,19 @@ Your bag is empty.
 “Anything else?”
 
 == boutique.vendu
-Sold: *{nom}* for {prix} g.
+Sold: *{nom}* · +{prix} g
+
+== boutique.reprise
+Buys for
+
+== boutique.vendre.tout
+Sell all (×{n})
+
+== boutique.vendre.n
+Sell ×{n}
+
+== boutique.vendu.n
+Sold: *{nom}* ×{n} · +{prix} g
 
 == carte.ici
 You are at: *{lieu}*.

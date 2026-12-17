@@ -175,23 +175,44 @@ async function boutique(pnj) {
     if (k.startsWith('tab:')) { tab = k.slice(4); if (tab === 'vendre') line = tx('boutique.vente.accueil'); continue; }
     const [ty, id] = k.split(':');
     if (tab === 'vendre') {
+      // on confirme toujours une vente, avec le nombre à vendre (fini les ventes par erreur)
+      const n = await ficheVente(ty, id); closeModal();
+      if (!n) continue;
       SON.bruitage('or');
-      if (ty === 'i') { S.inv[id]--; S.gold += OBJETS[id].v; line = tx('boutique.vendu', { nom: t('objet.' + id), prix: OBJETS[id].v }); }
-      else { const v = eqVal(id); S.bag[id]--; S.gold += v; line = tx('boutique.vendu', { nom: nomEq(id), prix: v }); logR('journal.log.vente', { nom: 'equip.' + id }); }
+      const nom = ty === 'i' ? t('objet.' + id) : nomEq(id), v = (ty === 'i' ? OBJETS[id].v : eqVal(id)) * n;
+      if (ty === 'i') S.inv[id] -= n; else { S.bag[id] -= n; logR('journal.log.vente', { nom: 'equip.' + id }); }
+      S.gold += v; finTicket(tx(n > 1 ? 'boutique.vendu.n' : 'boutique.vendu', { nom, n, prix: v }), 'vente');
       save(); continue;
     }
     const r = ty === 'i' ? await ficheObjet(id, P[k]) : await ficheEquipement(id, P[k]);
     closeModal();
     if (!r) continue;
     SON.bruitage('or');
-    if (ty === 'i') { S.gold -= P[k] * r; addItem(id, r); line = tx(r > 1 ? 'boutique.achete.n' : 'boutique.achete', { nom: t('objet.' + id), n: r }); }
+    // l'achat s'affiche dans un cadre flottant sur le décor ; la réplique du marchand ne change pas
+    if (ty === 'i') { S.gold -= P[k] * r; addItem(id, r); finTicket(tx(r > 1 ? 'boutique.achete.n' : 'boutique.achete', { nom: t('objet.' + id), n: r }), 'achat'); }
     else {
       S.gold -= P[k]; logR('journal.log.achat', { nom: 'equip.' + id });
-      if (r === 'sac') { addEq(id); line = tx('boutique.achete.eq', { nom: nomEq(id) }); }
-      else { const h = char(r), p = EQUIPEMENT[id].place; if (h.eq[p]) addEq(h.eq[p]); h.eq[p] = id; clampC(h); line = tx('boutique.achete.porte', { nom: nomEq(id), heros: nomH(h) }); }
+      if (r === 'sac') { addEq(id); finTicket(tx('boutique.achete.eq', { nom: nomEq(id) }), 'achat'); }
+      else { const h = char(r), p = EQUIPEMENT[id].place; if (h.eq[p]) addEq(h.eq[p]); h.eq[p] = id; clampC(h); finTicket(tx('boutique.achete.porte', { nom: nomEq(id), heros: nomH(h) }), 'achat'); }
     }
     save();
   }
+}
+
+// Fiche de vente : prix de reprise, combien on en a, et combien en vendre (1, 5, tout). Renvoie le nombre, ou 0.
+function ficheVente(ty, id) {
+  const a = ty === 'i' ? S.inv[id] : S.bag[id], v = ty === 'i' ? OBJETS[id].v : eqVal(id);
+  const nom = ty === 'i' ? t('objet.' + id) : nomEq(id), desc = ty === 'i' ? t('objet.' + id + '.desc') : t('place.' + EQUIPEMENT[id].place) + ' · ' + stTxt(EQUIPEMENT[id].st, EQUIPEMENT[id].el);
+  return new Promise(res => {
+    const o = [{ k: 1, ic: 'coin', label: esc(t('boutique.vendre.n', { n: 1 })), sub: esc(`+${v} ${t('po')}`), cls: 'main' }];
+    if (a > 5) o.push({ k: 5, ic: 'coin', label: esc(t('boutique.vendre.n', { n: 5 })), sub: esc(`+${v * 5} ${t('po')}`) });
+    if (a > 1) o.push({ k: a, ic: 'coin', label: esc(t('boutique.vendre.tout', { n: a })), sub: esc(`+${v * a} ${t('po')}`) });
+    o.push({ k: 0, ic: 'back', label: esc(t('retour')), cls: 'ghost wide' });
+    const sh = modal(`<div class="sheet-h"><div><div class="ptitle">${esc(nom)}</div><p class="note">${esc(desc)}</p></div><span class="sp"></span><button class="ibtn" id="mclose" aria-label="${esc(t('fermer'))}">${ic('x')}</button></div>
+      <div class="prixl"><span>${esc(t('boutique.reprise'))}</span><b>${v} ${esc(t('po'))}</b><span>${esc(t('boutique.possede', { n: a }))}</span><b>${S.gold} ${esc(t('po'))}</b></div><div class="acts">${btns(o)}</div>`);
+    sh.querySelector('#mclose').onclick = () => res(0);
+    bind(sh, o, n => res(n));
+  });
 }
 
 // Fiche d'un consommable : combien en acheter. Renvoie 1, 5, 10 ou rien.
