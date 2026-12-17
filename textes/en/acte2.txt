@@ -255,6 +255,7 @@ The *Herald* prepares “Eyelid Shut”, a blow on the whole team. Break his gua
 The Herald falls to his knees, then flees through the window, into a boat of the Order.
 Kael breaks the cage. The sea-foam crystal lights up, and the lighthouse casts its beam over the sea.
 As in Lanterval, the crystal answers the lantern shard. It teaches you new ways to fight.
+Mira: “But no amber here. Where did Varen take it?”
 
 == a2.e7.classes
 ## Classes

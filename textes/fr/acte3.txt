@@ -179,7 +179,8 @@ Rejoindre la fête des mineurs
 ## L'auberge de Goran
 Ce soir, Forgecendre fête ses mineurs. Les bannières de l'Ordre brûlent dans un tonneau, et Goran sert à boire gratis.
 Goran : « Les sentinelles ont fui vers le volcan. Toutes. Comme si quelque chose les y appelait. »
-Nev : « Le cristal de braise. Il dort dans le cratère du Volcan endormi. L'Ordre veut le prendre avant que vous arriviez. »
+Kael : « Et le cristal d'ambre ? Il n'était pas dans la galerie. »
+Nev : « Ils l'ont emporté avec eux. Au volcan, il y a le cristal de braise, dans le cratère. L'Ordre veut le prendre avant que vous arriviez. »
 
 == a3.e6.mira
 ## Devant l'auberge
@@ -349,7 +350,7 @@ Kael : « Alors on va à Aerie. Et cette fois, on arrive avant eux. »
 
 == a3.e10.charrette
 ## La forge
-Hilde : « Ma charrette connaît toutes les routes, de Lanterval à Salvent. Prenez-la quand vous voulez. »
+Hilde : « Ma charrette connaît toutes les routes, de Lanterval à Salvent et jusqu'ici. Prenez-la quand vous voulez. »
 ? *Charrette de Hilde* : depuis la carte, tu peux maintenant aller directement dans n'importe quel village déjà visité, sans traverser les zones.
 
 == a3.e10.message
@@ -365,7 +366,7 @@ Goran : « Une nuit, {prix} po. Le lit est dur, mais la soupe est brûlante. »
 Agathe : « Potions, éthers, herbes. Tout ce qu'il faut pour remonter d'une mine. Ou d'un volcan. »
 
 == pnj.hilde.accueil.a3.e3
-Hilde : « Des haches, des épées, des bâtons. Le fer de Cendre est le meilleur du monde. Choisissez bien. »
+Hilde : « Des haches, des épées, des bâtons. Le fer de Forgecendre est le meilleur du monde. Choisissez bien. »
 
 == pnj.hilde.accueil.a3.e6
 Hilde : « Mira a pris ses armes sans me regarder. Elle a raison. Prends ce qu'il te faut, Kael. »

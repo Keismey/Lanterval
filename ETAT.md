@@ -13,6 +13,7 @@
 - Union qui achève un boss (14/12) : le coup final attend la fin de l’Union (`e.finDiffere`, cadre et barre à 0 gardés pendant l’Union).
 - Bandeau de boss (15/12) : seulement le nom du boss (plus gros PV), sans les renforts ; deux boss identiques = un seul nom.
 - Retours du 15-16/12 : Plaines de Cendre (région) et Forgecendre (ville) partout, plus de « forges de Cendre » ; transition Naïa → vision sur la jetée ; une semaine passe avant la réponse d’Orvan. Conseils de boutique : Attaque et Magie ne comptent que si la classe s’en sert (`usageClasse`). Ninja : Ninjutsu et Katon deviennent physiques (même puissance).
+- Relecture des dialogues (17/12) : Mira réveillée (Hilde), Sol a entendu Varen au col, Mira s’étonne de l’absence d’ambre au phare, Kael demande l’ambre après les mines, Nev et Sol « reviendront » vivre chez eux à la fin (ils continuent la tournée des cristaux), fer de Forgecendre, charrette jusqu’à Forgecendre.
 - AAB : versionCode 10 (le run 9 a été annulé).
 
 ## Version 1.0.1 (2026-12-12) : galerie, relire les dialogues, taille du texte

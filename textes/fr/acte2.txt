@@ -255,6 +255,7 @@ Le *Héraut* prépare « Paupière close », un coup sur toute l'équipe. Brise 
 Le Héraut tombe à genoux, puis s'enfuit par la fenêtre, dans une barque de l'Ordre.
 Kael brise la cage. Le cristal d'écume s'illumine, et le phare projette sa lumière sur la mer.
 Comme à Lanterval, le cristal répond à l'éclat de la lanterne. Il t'apprend de nouvelles façons de te battre.
+Mira : « Mais pas d'ambre, ici. Où est-ce que Varen l'a emporté ? »
 
 == a2.e7.classes
 ## Classes

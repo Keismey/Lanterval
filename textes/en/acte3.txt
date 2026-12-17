@@ -179,7 +179,8 @@ Join the miners' celebration
 ## Goran's inn
 Tonight, Forgecendre celebrates its miners. The Order's banners burn in a barrel, and Goran pours drinks for free.
 Goran: “The sentinels fled towards the volcano. All of them. As if something was calling them.”
-Nev: “The ember crystal. It sleeps in the crater of the Sleeping Volcano. The Order wants to take it before you get there.”
+Kael: “And the amber crystal? It wasn't in the gallery.”
+Nev: “They took it with them. At the volcano there's the ember crystal, in the crater. The Order wants to take it before you get there.”
 
 == a3.e6.mira
 ## Outside the inn
@@ -349,7 +350,7 @@ Kael: “Then we go to Aerie. And this time, we get there first.”
 
 == a3.e10.charrette
 ## The forge
-Hilde: “My cart knows every road, from Lanterval to Salvent. Take it whenever you like.”
+Hilde: “My cart knows every road, from Lanterval to Salvent and all the way here. Take it whenever you like.”
 ? *Hilde's cart*: from the map, you can now go straight to any village you've already visited, without crossing the areas.
 
 == a3.e10.message
@@ -367,7 +368,7 @@ Goran: “A night is {prix} gold. The bed is hard, but the soup is scalding.”
 Agathe: “Potions, ethers, herbs. Everything you need to climb out of a mine. Or a volcano.”
 
 == pnj.hilde.accueil.a3.e3
-Hilde: “Axes, swords, staves. Cendre iron is the best in the world. Choose well.”
+Hilde: “Axes, swords, staves. Forgecendre iron is the best in the world. Choose well.”
 
 == pnj.hilde.accueil.a3.e6
 Hilde: “Mira took her weapons without looking at me. She's right to. Take what you need, Kael.”

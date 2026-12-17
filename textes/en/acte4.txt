@@ -495,7 +495,7 @@ Nev: “Let's go back to the Nest. Grandmother must be waiting.”
 On the Nest's platform, Liss is waiting, one hand on the big blue kite. Varen stands beside her.
 Liss: “My two grandchildren, both home. I wasn't asking for that much.”
 Varen: “I'm staying, grandmother. There are sails to mend, and I can sew now.”
-Nev: “I'm staying too. Tavor needs a wind monk.”
+Nev: “I'll come back to live here too, once the crystals are returned. Tavor needs a wind monk.”
 In the evening, Varen and Nev fly the blue kite. Liss watches them until nightfall.
 
 == a4.e11.m1.route
@@ -504,7 +504,7 @@ Liss is waiting on the Nest's platform. Varen stops at the end of the walkway, n
 Liss: “Hello, Varen.”
 Varen: “I'm not staying, grandmother. I'm taking to the roads to repair what the Order broke, village after village.”
 Varen: “I'll come back when I've earned a seat at your table.”
-Nev stays at the Nest. Every evening, she watches the road, the way Liss used to watch the Peak.
+Nev will come back to live at the Nest. Every evening, she'll watch the road, the way Liss used to watch the Peak.
 
 == a4.e11.m1.message
 The *azure* crystal is back. The *amber* goes to the *Stone Pass* once the other three crystals are returned.
@@ -570,7 +570,7 @@ Naïa greets Sol on the harbour, like a polite neighbour.
 Naïa: “Everyone's getting memories back since the Eye opened. Not me.”
 Naïa: “It wasn't the mist that took mine, it was the shipwreck. I was two. The sea kept the rest.”
 Sol: “One day, I'll sing you a lullaby. Maybe the sea gave that one back.”
-Sol settles in Salvent, near the lighthouse. He waits for the right moment to tell her who he is.
+Sol will come back to settle in Salvent, near the lighthouse. He'll wait for the right moment to tell her who he is.
 
 == a4.e11.m3.message
 The *foam* crystal is back. The *amber* goes to the *Stone Pass* once the other three crystals are returned.
