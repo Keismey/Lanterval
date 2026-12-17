@@ -57,7 +57,7 @@ const IMAGES = {
   'pano.cage': { fichier: 'img/panoramas/cage.webp', sujet: 'Varen et le Sans-Nom encagent le cristal d\'ambre au sommet du col' },
   'pano.epee': { fichier: 'img/panoramas/epee.webp', sujet: 'Brann tend l\'épée du père à Kael, au poste de garde' },
   'pano.chevre': { fichier: 'img/panoramas/chevre.webp', sujet: 'La chèvre de Tilo file dans une faille de l\'éboulis' },
-  'pano.tisseuse': { fichier: 'img/panoramas/tisseuse.webp', sujet: 'La Tisseuse de pierre descend de sa toile au fond de la carrière, face à Kael, Mira et Sol' },
+  'pano.tisseuse': { fichier: 'img/panoramas/tisseuse.webp', sujet: 'La Tisseuse de pierre descend de sa toile au fond de la carrière, face à Kael, Mira et Sol ; un insigne à l\'œil fermé pris dans la soie de son flanc' },
   'pano.toile-feu': { fichier: 'img/panoramas/toile-feu.webp', sujet: 'Mira met le feu à la grande toile de la carrière' },
   'pano.loup-alpha': { fichier: 'img/panoramas/loup-alpha.webp', sujet: 'Le Loup alpha sur un rocher, sous la lune et la brume' },
   'pano.salvent': { fichier: 'img/panoramas/salvent.webp', sujet: 'Salvent sous la brume, le port vu d\'en haut' },
