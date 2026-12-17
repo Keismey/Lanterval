@@ -237,6 +237,9 @@ const IMAGES = {
   'pano.vol-azur': { fichier: 'img/panoramas/vol-azur.webp', sujet: 'Au sanctuaire, Varen fait sauter le cristal d\'azur dans sa paume, perché sur une colonne' },
   'pano.nev-varen': { fichier: 'img/panoramas/nev-varen.webp', sujet: 'Au sommet du Pic hurlant, Nev face à Varen ; Kael, Mira et Sol restent en arrière' },
   'pano.cristaux': { fichier: 'img/panoramas/cristaux.webp', sujet: 'Devant l\'Œil ouvert, les quatre cristaux descendent vers les héros ; Ysold à genoux' },
+  // 1.0.3 : la nuit de la fête, selon la fin (images de Keismey)
+  'pano.fleur-nuit': { fichier: 'img/panoramas/fleur-nuit.webp', sujet: 'La nuit de la fête, la fleur de Pia s\'ouvre au pied de la grande lanterne, de petites fleurs lumineuses entre les pavés' },
+  'pano.vallee-claire': { fichier: 'img/panoramas/vallee-claire.webp', sujet: 'La nuit de la fête, Lanterval et toute la vallée sans brume sous la lune, la lanterne bleue au centre de la place en fête' },
   'pano.aldric': { fichier: 'img/panoramas/aldric.webp', sujet: 'Sur l\'Escalier de brume, Aldric sans masque et Varen, côte à côte, retiennent une marée d\'Ombres pour laisser passer l\'équipe' },
   'pano.lanterne.fin': { fichier: 'img/panoramas/lanterne-fin.webp', sujet: 'Le soir de la fête, Kael pose la main sur le cristal de la grande lanterne de Lanterval, devant Aldric, Brann, Mira, Sol, Nev et le village' },
   'pano.tombe': { fichier: 'img/panoramas/tombe.webp', sujet: 'Sur la colline au-dessus de Lanterval, Aldric à genoux devant la tombe d\'Elna sous un pommier en fleurs, Kael y pose une fleur' },
