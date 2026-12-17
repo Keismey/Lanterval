@@ -31,8 +31,12 @@ function lueurDuLieu(lieu) {
 
 function setDecor(id, o) {
   o = o || {};
+  const avant = SCENE, box = $('#decor'), f = IMAGES[id] || {};
+  // 1.0.3 : fondu entre deux images (décor ou panorama) ; un souvenir passe par un voile lumineux
+  const souv = !!(f.souvenir || (avant && (IMAGES[avant.id] || {}).souvenir));
+  const ancien = avant && avant.id !== id && box.children.length && !matchMedia('(prefers-reduced-motion:reduce)').matches
+    ? [...box.children] : null;
   SCENE = { id, pano: !!o.pano, lueur: o.lueur || null };
-  const box = $('#decor'), f = IMAGES[id] || {};
   $('#scene').classList.toggle('pano', SCENE.pano);
   if (f.fichier) {
     box.innerHTML = (SCENE.pano ? `<img class="flou" alt="" src="${f.fichier}">` : '') +
@@ -46,6 +50,13 @@ function setDecor(id, o) {
     box.innerHTML = `<div class="cadre"><span>${esc(t('scene.image'))}</span><b>${esc(f.sujet || id)}</b></div>`;
   }
   finAmbiance(id, SCENE.pano);
+  box.classList.toggle('souvenir', !!f.souvenir);
+  if (ancien) {
+    const v = document.createElement('div'); v.className = 'dec-avant' + (souv ? ' souv' : '');
+    ancien.forEach(n => v.appendChild(n)); box.appendChild(v);
+    box.classList.remove('dec-entre', 'dec-souv'); void box.offsetWidth; box.classList.add(souv ? 'dec-souv' : 'dec-entre');
+    setTimeout(() => v.remove(), souv ? 1300 : 600);
+  }
 }
 function dessinerCanvas() {
   const cv = $('#cv'), sc = $('#scene'); if (!cv) return;

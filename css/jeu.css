@@ -53,6 +53,18 @@ button{font:inherit;color:inherit}
 #decor img.flou{position:absolute;inset:-6%;width:112%;height:112%;object-fit:cover;filter:blur(18px) brightness(.55)}
 #decor img.large{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
 #decor canvas{position:absolute;inset:0;width:100%;height:100%;image-rendering:pixelated}
+/* 1.0.3 : transitions entre décors et panoramas (l'ancienne image s'efface par-dessus la nouvelle) */
+#decor .dec-avant{position:absolute;inset:0;pointer-events:none;animation:decAvant .5s ease-out both}
+#decor.dec-entre>img:not(.flou){animation:decEntre .6s cubic-bezier(.2,.7,.3,1) both}
+@keyframes decAvant{to{opacity:0}}
+@keyframes decEntre{from{transform:scale(1.035)}to{transform:none}}
+/* souvenir : l'image se dissout dans un voile clair, le souvenir naît flou et sépia */
+#decor .dec-avant.souv{animation:decSouvAvant 1.2s ease-in-out both}
+#decor.dec-souv>img:not(.flou){animation:decSouv 1.3s ease-out both}
+@keyframes decSouvAvant{0%{opacity:1;filter:none}45%{opacity:1;filter:blur(6px) brightness(1.9) saturate(.3)}100%{opacity:0;filter:blur(10px) brightness(2.2) saturate(0)}}
+@keyframes decSouv{0%{opacity:0;filter:blur(10px) brightness(1.8) sepia(.8)}40%{opacity:0;filter:blur(10px) brightness(1.8) sepia(.8)}100%{opacity:1}}
+#decor.souvenir>img.large{filter:sepia(.35) saturate(.85)}
+#decor.souvenir::before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:radial-gradient(ellipse at center,transparent 55%,rgba(255,236,200,.28) 82%,rgba(255,240,215,.55));}
 .cadre{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:24px;text-align:center;
   background:repeating-linear-gradient(135deg,#141833 0 14px,#181d3d 14px 28px);border:2px dashed rgba(255,255,255,.18);border-radius:16px}
 .cadre span{font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
