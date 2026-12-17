@@ -214,10 +214,10 @@ Les vrais prix, avec 10 % de remise.
 Pour équiper ce que tu achètes, passe par l'écran Équipe.
 
 == boutique.achete
-Et voilà : *{nom}* rangé dans ton sac.
+Acheté : *{nom}*
 
 == boutique.achete.eq
-Et voilà : *{nom}* rangé dans ton sac. Va dans Équipe pour le porter.
+Acheté : *{nom}*, rangé dans le sac
 
 == boutique.possede
 tu en as {n}
@@ -253,10 +253,10 @@ Classes qui la portent : {liste}.
 Touche un héros pour choisir qui la portera.
 
 == boutique.achete.n
-Et voilà : *{nom}* ×{n} rangés dans ton sac.
+Acheté : *{nom}* ×{n}
 
 == boutique.achete.porte
-Et voilà : {heros} porte maintenant *{nom}*.
+{heros} porte maintenant *{nom}*
 
 == equipe.mieux
 mieux dans le sac
@@ -301,7 +301,19 @@ Ton sac est vide.
 « Autre chose ? »
 
 == boutique.vendu
-Vendu : *{nom}* pour {prix} po.
+Vendu : *{nom}* · +{prix} po
+
+== boutique.reprise
+Reprise
+
+== boutique.vendre.tout
+Tout vendre (×{n})
+
+== boutique.vendre.n
+Vendre ×{n}
+
+== boutique.vendu.n
+Vendu : *{nom}* ×{n} · +{prix} po
 
 # ================= Carte et traversées =================
 

@@ -102,6 +102,15 @@ function finMontrerQuete(genre, titre) {
 const finQuete = titre => finCadreQuete('fin', titre);
 const finQueteDebut = titre => finCadreQuete('debut', titre);
 
+/* ---------- Boutique : un petit cadre flottant sur le décor pour chaque achat ou vente ---------- */
+function finTicket(texteHtml, genre) {
+  const sc = $('#scene'); if (!sc) return;
+  sc.querySelectorAll('.fin-ticket').forEach(x => x.remove());
+  const d = document.createElement('div'); d.className = 'fin-ticket ' + genre;
+  d.innerHTML = `<span class="ft-ic">${ic('coin')}</span><span class="ft-t">${texteHtml}</span>`;
+  sc.appendChild(d); setTimeout(() => d.remove(), 2600);
+}
+
 /* ---------- 7. Or : halo qui pulse sur la bourse, doré au gain, rouge à la dépense ---------- */
 let FIN_OR = null;
 function finOr() {
