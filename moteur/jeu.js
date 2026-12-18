@@ -250,6 +250,7 @@ function confirmer(cle, oui) {
   S = loadSave() || newState();
   S.screen = 'title';
   acte2Anciens();
+  verifierAchat();
   KSBack.init({
     back: retour,
     lang: () => LANG,

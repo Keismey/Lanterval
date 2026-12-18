@@ -949,3 +949,8 @@ img[src^="img/"]{image-rendering:auto!important}
 .fin-ticket.achat{--ft:#f0a85a;--ft2:rgba(240,168,90,.35)}
 .fin-ticket.vente{--ft:#f3c95a;--ft2:rgba(243,201,90,.4)}
 @keyframes ftVie{0%{opacity:0;transform:translate(-50%,-10px) scale(.96)}10%{opacity:1;transform:translate(-50%,0) scale(1)}80%{opacity:1;transform:translate(-50%,0)}100%{opacity:0;transform:translate(-50%,-6px)}}
+/* 1.1 : fenêtre du verrou, champ du code examinateur (caché, 5 touches sur le cadenas) */
+#v-code{display:flex;gap:8px;margin-top:10px}
+#v-code[hidden]{display:none}
+#v-code input{flex:1;min-width:0;padding:10px 12px;border-radius:10px;border:1px solid rgba(255,255,255,.18);background:rgba(0,0,0,.25);color:inherit;font:inherit;letter-spacing:.04em}
+#v-etat:empty{display:none}

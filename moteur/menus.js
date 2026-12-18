@@ -392,10 +392,13 @@ function openOptions(vue) {
       { k: 'hub', ic: 'home', label: esc(t('options.hub')), sub: esc(t('options.hub.sous')) });
     if (S && (enJeu || loadSave())) o.push({ k: 'reset', ic: 'x', label: esc(t(confirmer ? 'options.reset.confirmer' : 'options.reset')), sub: esc(t(confirmer ? 'options.reset.confirmer.sous' : 'options.reset.sous')), dis: !libre, cls: confirmer ? 'danger' : '' });
     // version de test : pouvoir refermer l'acte 2 pour revoir la fenêtre du verrou
-    if (VERROU_ACTIF && !VERROU_ACHAT && acte2Achete()) o.push({ k: 'reverrou', ic: 'lock', label: esc(t('verrou.refermer')), sub: esc(t('verrou.refermer.sous')), cls: 'ghost' });
+    if (VERROU_ACTIF && !achatPlay() && acte2Achete()) o.push({ k: 'reverrou', ic: 'lock', label: esc(t('verrou.refermer')), sub: esc(t('verrou.refermer.sous')), cls: 'ghost' });
     if (DEBUG) o.push({ k: 'debug', ic: 'bug', label: esc(t('debug.titre')), sub: esc(t('debug.sous')), cls: 'ghost', dis: !libre });
-    const sh = modal('grand', sheetHead(t('menu.options')) + `<div class="acts" id="o-list"></div><p class="note centre">Lanterval ${esc(VERSION)} · Keismey Studio</p>`);
+    const sh = modal('grand', sheetHead(t('menu.options')) + `<div class="acts" id="o-list"></div><p class="note centre" id="o-version">Lanterval ${esc(VERSION)} · Keismey Studio</p>`);
     sh.querySelector('#mclose').onclick = fermerFenetre;
+    // accès examinateur Google Play (1.1) : 5 touches sur la ligne de version ouvrent la fenêtre de la suite, où le cadenas mène au code
+    let tv = 0;
+    sh.querySelector('#o-version').onclick = () => { if (++tv >= 5 && VERROU_ACTIF && S && !acte2Achete()) { closeModal(); ouvrirVerrou(); } };
     const el = sh.querySelector('#o-list'); el.innerHTML = btns(o);
     bind(el, o, k => {
       if (k === 'lang') { OPT.lang = LANG === 'fr' ? 'en' : 'fr'; sauverOptions(); choisirLangue(OPT.lang); document.documentElement.lang = LANG; hud(); if (libre) { closeModal(); renderStable(); openOptions(); } else draw(); }

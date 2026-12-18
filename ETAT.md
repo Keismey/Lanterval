@@ -28,6 +28,7 @@
 - 17/12 : fiche store prête pour la production : phrase « Pendant le test, tout est offert » et notes de version 1.0 retirées (FR/EN), notes 1.0.3 ajoutées.
 - 17/12 : œil de l'Ordre fermé sur le Sans-Nom (sprite, portrait, panorama masque) et le Gardien de cage ; portrait de Hilde vieilli (cadrage ajusté dans outils/images.py) ; image de présentation du store et affiche refaites (tenues des héros).
 - 18/12 : Esprit de braise, Feu follet, Gelée de quartz et décor du Marais salant refaits (style encre et aquarelle) ; Esprit de braise affiché plus grand (taille .21, visuel seulement).
+- 18/12 : 1.1.0 : achat unique Google Play de la suite (suite_aventure, @capgo/native-purchases dans le workflow), restauration au lancement et bouton « Restaurer l'achat », code examinateur (5 touches sur le cadenas, REVIEW-LANTERVAL-ACT2), notes de version 1.0.2 et 1.1 en jeu, notes store 1.1, console.md à jour. Web et mode test : bouton gratuit conservé.
 - AAB : versionCode 10 (le run 9 a été annulé).
 
 ## Version 1.0.1 (2026-12-12) : galerie, relire les dialogues, taille du texte

@@ -1,7 +1,7 @@
 /* Lanterval · petits outils communs (chargé en premier). */
 'use strict';
 
-const VERSION = '1.0.2';
+const VERSION = '1.1.0';
 const ACTES = [];   // rempli par donnees/acte1.js, acte2.js…
 // version appli Android (outils/appli.js met window.LV_APPLI) : pas de hub, pas de lien de soutien, plein écran natif
 const APPLI = !!window.LV_APPLI;
