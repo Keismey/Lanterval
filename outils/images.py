@@ -117,7 +117,7 @@ LISTE = [
     ('monstre-harpie-col.jpg', 'monstres/harpie.webp', 'detoure', {'largeur': 640, 'trous': 400}),
     ('monstre-crabe-sel.jpg', 'monstres/crabe.webp', 'detoure', {'largeur': 640}),
     ('monstre-sangsue.jpg', 'monstres/sangsue.webp', 'detoure', {'largeur': 640, 'trous': 400}),
-    ('monstre-follet.jpg', 'monstres/follet.webp', 'detoure', {'largeur': 520, 'trous': 400}),
+    ('monstre-follet.jpg', 'monstres/follet.webp', 'detoure', {'largeur': 520, 'trous': 150, 'garde': (.2, .28, .62, .62)}),
     ('monstre-crapaud.jpg', 'monstres/crapaud.webp', 'detoure', {'largeur': 640, 'trous': 400}),
     ('monstre-noye.jpg', 'monstres/noye.webp', 'detoure', {'hauteur': 520, 'trous': 400}),
     ('monstre-poisson-lame.jpg', 'monstres/poisson.webp', 'detoure', {'largeur': 640}),
