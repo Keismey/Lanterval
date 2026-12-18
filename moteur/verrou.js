@@ -10,7 +10,10 @@
                   dans l'appli Android ; la version web (aperçu, mode test) garde le bouton gratuit.
    L'achat est restauré à chaque lancement (getPurchases) et au bouton « Restaurer l'achat » : réinstaller ou
    changer de téléphone ne fait pas repayer. Code examinateur (Google n'achète rien pour examiner) : toucher 5 fois
-   le cadenas de la fenêtre, puis saisir CODE_EXAMEN.
+   le cadenas de la fenêtre, puis saisir le code (seule son empreinte SHA-256 est dans le jeu, EMPREINTE_EXAMEN).
+   1.1.1 : la clé lanterval-acte2 retient d'où vient le déblocage ('achat' = Google Play, 'examen' = code examinateur,
+   '1' = test et parties d'avant la 1.1). Un déblocage 'achat' est revérifié à chaque lancement : si Google Play répond
+   que l'achat n'existe plus (remboursé), la suite se referme (le bouton « Restaurer l'achat » reste là).
    Le déblocage est gardé sur l'appareil (clé lanterval-acte2), jamais dans la sauvegarde ni dans son code :
    un code de sauvegarde partagé ne débloque rien (0.10.5 : une sauvegarde importée qui a passé l'acte 1 demande
    le déblocage avant de reprendre, au bouton Continuer et à la Partie+). Les parties déjà avancées sur l'appareil
@@ -18,13 +21,16 @@
 const VERROU_ACTIF = true;
 const VERROU_ACHAT = true;
 const PRODUIT_SUITE = 'suite_aventure';
-const CODE_EXAMEN = 'REVIEW-LANTERVAL-ACT2';
+const EMPREINTE_EXAMEN = '39122f810f86ea97d5395d985efb6f48c2e032ada0d68b32fe865929fba9be2e';
 const CLE_ACTE2 = 'lanterval-acte2';
 const ZONE_VERROU = 'marais';
 const CLE_ACTE2_ANCIENS = 'lanterval-acte2-anciens';
 
-function acte2Achete() { try { return localStorage.getItem(CLE_ACTE2) === '1'; } catch (e) { return false; } }
-function acte2Debloquer(oui) { try { if (oui) localStorage.setItem(CLE_ACTE2, '1'); else localStorage.removeItem(CLE_ACTE2); } catch (e) {} }
+const SOURCES_ACTE2 = ['1', 'achat', 'examen'];
+function acte2Source() { try { return localStorage.getItem(CLE_ACTE2); } catch (e) { return null; } }
+function acte2Achete() { return SOURCES_ACTE2.includes(acte2Source()); }
+// oui : true (test, parties anciennes), 'achat' ou 'examen' ; false referme
+function acte2Debloquer(oui) { try { if (oui) localStorage.setItem(CLE_ACTE2, typeof oui === 'string' ? oui : '1'); else localStorage.removeItem(CLE_ACTE2); } catch (e) {} }
 // la partie a passé le verrou : une étape d'un autre acte finie, la fin vue, une partie+, ou l'équipe déjà au-delà
 function acte2DejaJoue() {
   if (!S) return false;
@@ -75,7 +81,7 @@ function ouvrirVerrou() {
       <button class="btn ghost wide" id="v-non"><span class="ic">${ic('back')}</span><span class="tx"><span>${esc(t('verrou.plus.tard'))}</span><small>${esc(t('verrou.plus.tard.sous'))}</small></span></button>
     </div>`);
     const etat = cle => { const e = sh.querySelector('#v-etat'); if (e) e.innerHTML = cle ? html(t(cle)) : ''; };
-    const ouvert = () => { acte2Debloquer(true); acte2Ouvert(); res(true); };
+    const ouvert = src => { acte2Debloquer(src || true); acte2Ouvert(); res(true); };
     let occupe = false;
     sh.querySelector('#mclose').onclick = sh.querySelector('#v-non').onclick = () => { fermerFenetre(); res(false); };
     sh.querySelector('#v-trailer').onclick = async () => { closeModal(); await trailer(); res(await ouvrirVerrou()); };
@@ -84,23 +90,23 @@ function ouvrirVerrou() {
       if (occupe) return; occupe = true; etat('verrou.achat.cours');
       const r = await acheterActe2();
       occupe = false;
-      if (r === 'ok') ouvert(); else etat(r === 'annule' ? null : 'verrou.achat.' + r);
+      if (r === 'ok') ouvert('achat'); else etat(r === 'annule' ? null : 'verrou.achat.' + r);
     };
     if (achat) {
       sh.querySelector('#v-restaurer').onclick = async () => {
         if (occupe) return; occupe = true; etat('verrou.restaurer.cours');
         const r = await restaurerAchat();
         occupe = false;
-        if (r === 'ok') ouvert(); else etat(r === 'aucun' ? 'verrou.restaurer.aucun' : 'verrou.achat.erreur');
+        if (r === 'ok') ouvert('achat'); else etat(r === 'aucun' ? 'verrou.restaurer.aucun' : 'verrou.achat.erreur');
       };
       prixSuite().then(p => { const el = sh.querySelector('#v-prix'); if (el && p) el.textContent = p; });
     }
     // code examinateur : 5 touches sur le cadenas font apparaître le champ
     let touches = 0;
     sh.querySelector('#v-ic').onclick = () => { if (++touches >= 5) { const c = sh.querySelector('#v-code'); c.hidden = false; sh.querySelector('#v-code-in').focus(); } };
-    const essayer = () => {
+    const essayer = async () => {
       const v = sh.querySelector('#v-code-in').value.trim().toUpperCase().replace(/\s+/g, '');
-      if (v === CODE_EXAMEN) ouvert(); else etat('verrou.code.faux');
+      if (v && await empreinte(v) === EMPREINTE_EXAMEN) ouvert('examen'); else etat('verrou.code.faux');
     };
     sh.querySelector('#v-code-ok').onclick = essayer;
     sh.querySelector('#v-code-in').onkeydown = e => { if (e.key === 'Enter') essayer(); };
@@ -111,6 +117,11 @@ function acte2Ouvert() {
   SON.bruitage('trouve');
   S.msg = tx('verrou.ouvert', { lieu: nomLieu(ZONE_VERROU) });
   if (!busy && !B) renderStable();
+}
+
+async function empreinte(txt) {
+  try { const h = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(txt)); return [...new Uint8Array(h)].map(b => b.toString(16).padStart(2, '0')).join(''); }
+  catch (e) { return ''; }
 }
 
 // ---------- Achat Google Play (appli Android) ----------
@@ -148,7 +159,7 @@ async function restaurerAchat() {
     const a = ((r && r.purchases) || []).find(x => x.productIdentifier === PRODUIT_SUITE && x.purchaseState === '1');
     if (!a) return 'aucun';
     if (a.isAcknowledged === false && a.purchaseToken) { try { await P.acknowledgePurchase({ purchaseToken: a.purchaseToken }); } catch (e) {} }
-    acte2Debloquer(true);
+    acte2Debloquer('achat');
     return 'ok';
   } catch (e) { return 'erreur'; }
 }
@@ -160,5 +171,16 @@ async function verifierAchat() {
       if (tr && tr.productIdentifier === PRODUIT_SUITE && tr.purchaseState === '1' && !acte2Achete()) restaurerAchat().then(r => { if (r === 'ok' && S && S.screen !== 'title' && !busy && !B) renderStable(); });
     });
   } catch (e) {}
-  if (!acte2Achete()) await restaurerAchat();
+  if (!acte2Achete()) { await restaurerAchat(); return; }
+  if (acte2Source() === 'achat') await revoirAchat(P);
+}
+// achat remboursé : Google Play répond (sans erreur) que l'achat n'existe plus → la suite se referme ;
+// sans réseau ou en cas d'erreur, rien ne change (un joueur qui a payé n'est jamais bloqué par une panne)
+async function revoirAchat(P) {
+  try {
+    const r = await P.getPurchases({ productType: 'inapp' });
+    if (!r || !Array.isArray(r.purchases)) return;
+    if (r.purchases.some(x => x.productIdentifier === PRODUIT_SUITE && x.purchaseState === '1')) return;
+    acte2Debloquer(false);
+  } catch (e) {}
 }
