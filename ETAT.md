@@ -27,6 +27,7 @@
 - 17/12 : nouveau panorama pano.pell-lettre (Kael lit la lettre d'Orvan ou d'Ysold), placé en branche si true devant a4.e12.pell (index d'étape inchangé), musique émotion.
 - 17/12 : fiche store prête pour la production : phrase « Pendant le test, tout est offert » et notes de version 1.0 retirées (FR/EN), notes 1.0.3 ajoutées.
 - 17/12 : œil de l'Ordre fermé sur le Sans-Nom (sprite, portrait, panorama masque) et le Gardien de cage ; portrait de Hilde vieilli (cadrage ajusté dans outils/images.py) ; image de présentation du store et affiche refaites (tenues des héros).
+- 18/12 : Esprit de braise, Feu follet, Gelée de quartz et décor du Marais salant refaits (style encre et aquarelle) ; Esprit de braise affiché plus grand (taille .21, visuel seulement).
 - AAB : versionCode 10 (le run 9 a été annulé).
 
 ## Version 1.0.1 (2026-12-12) : galerie, relire les dialogues, taille du texte

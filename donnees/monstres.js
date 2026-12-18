@@ -99,7 +99,7 @@ const MONSTRES = {
     capacites: [{ type: 'fort', chance: .3, mult: 1.35 }] },
   lezard: { pv: 190, atk: 63, def: 12, vit: 14, garde: 3, faible: ['E', 'V'], resiste: ['F'], xp: 35, or: 32, taille: .19, vol: 'herbe',
     capacites: [{ type: 'fort', chance: .3, mult: 1.4 }, { type: 'etat', etat: 'brulure', chance: .25 }] },
-  esprit: { pv: 145, atk: 64, def: 6, vit: 20, garde: 3, faible: ['E'], resiste: ['F', 'L'], xp: 34, or: 30, taille: .16, vol: 'ether',
+  esprit: { pv: 145, atk: 64, def: 6, vit: 20, garde: 3, faible: ['E'], resiste: ['F', 'L'], xp: 34, or: 30, taille: .21, vol: 'ether',
     capacites: [{ type: 'spores', chance: .35, mult: .7 }, { type: 'etat', etat: 'brulure', chance: .25 }] },
   // boss de l'acte 3
   forgeur: { pv: 2800, atk: 86, def: 18, vit: 24, garde: 13, faible: ['E', 'V'], resiste: ['F', 'L'], xp: 260, or: 275, taille: .4, boss: true, carapace: true, vol: 'potion',
