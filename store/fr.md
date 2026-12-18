@@ -38,13 +38,13 @@ JOUE À TON RYTHME
 
 Un jeu de Keismey Studio, un studio indépendant d'une seule personne.
 
-## Notes de version (1.0.3)
-Version 1.0.3 : l'histoire en images !
-• Nouveaux panoramas et illustrations retouchées, plus aucune scène sans image
-• Transitions douces entre lieux et panoramas, effet à part pour les souvenirs
+## Notes de version (1.1)
+Version 1.1 : l'aventure complète !
+• L'acte 1 reste gratuit ; la suite se débloque par un achat unique
+• Nouveaux panoramas et illustrations retouchées : chaque scène a son image
+• Transitions douces, voile à part pour les souvenirs
 • Dialogues relus de bout en bout
-• Boutique : achat et vente dans un cadre clair, vente par 1, par 5 ou tout
-• Conseils d'équipement adaptés à la classe
+• Boutique plus claire, vente par 1, par 5 ou tout
 
 ## Notes de version (1.0.2)
 Version 1.0.2 : des combats plus vivants !

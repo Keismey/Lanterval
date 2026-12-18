@@ -1403,6 +1403,17 @@ Sauter à une étape, donner de l'or…
 # Une ligne par point ; « ## » ouvre une version.
 
 == notes.version
+## Version 1.1
+La suite de l'aventure (actes 2 à 4, Partie+ et Échos) se débloque par un achat unique sur Google Play. L'acte 1 reste gratuit en entier. Un achat se récupère gratuitement sur un nouveau téléphone avec « Restaurer l'achat ».
+Plus de quinze panoramas nouveaux ou refaits, dont la lettre apportée par Pell. Plus aucune scène sans image.
+Transitions douces entre les lieux et les panoramas, et un voile à part pour les souvenirs.
+Dialogues relus de bout en bout : noms, lieux et histoire mis en cohérence.
+Boutique : achat et vente dans un cadre clair, vente par 1, par 5 ou tout. Conseils d'équipement selon la classe.
+Monstres retouchés : Esprit de braise, Feu follet, Gelée de quartz, Gardien de cage, Sans-Nom. Nouveau décor du Marais salant.
+## Version 1.0.2
+Combats plus vivants : Union, attaques et sorts animés aux couleurs de leur élément, nouveaux sons, nouvelle fanfare de victoire.
+Bonus et malus lisibles : une case chacun, détail en gardant le doigt appuyé. Gardes brisées, coups finaux de boss, barres de vie plus parlantes.
+L'appli prévient quand une mise à jour est nécessaire.
 ## Version 1.0.1
 Galerie dans le Codex : revois en grand tous les panoramas déjà découverts.
 Relire les dialogues : le petit bouton en haut du cadre de texte montre les dernières répliques.
@@ -1588,6 +1599,36 @@ Version de test : pour revoir la fenêtre du verrou
 
 == verrou.trailer
 Revoir la bande-annonce
+
+== verrou.restaurer
+Restaurer l'achat
+
+== verrou.restaurer.sous
+Déjà acheté sur ce compte Google ? Récupère-le gratuitement
+
+== verrou.restaurer.cours
+Recherche de ton achat…
+
+== verrou.restaurer.aucun
+Aucun achat trouvé sur ce compte Google.
+
+== verrou.achat.cours
+Ouverture de Google Play…
+
+== verrou.achat.attente
+Paiement en attente de validation : la suite s'ouvrira dès que Google Play l'aura confirmé.
+
+== verrou.achat.erreur
+Google Play ne répond pas. Vérifie ta connexion, puis réessaie.
+
+== verrou.code
+Code
+
+== verrou.code.ok
+Valider
+
+== verrou.code.faux
+Ce code n'est pas valable.
 
 # ---------- Bande-annonce de fin d'acte 1 (moteur/trailer.js) ----------
 

@@ -38,13 +38,13 @@ PLAY AT YOUR OWN PACE
 
 A game by Keismey Studio, a one-person independent studio.
 
-## Release notes (1.0.3)
-Version 1.0.3: the story in pictures!
-• New panoramas and retouched artwork, every scene now has its picture
-• Smooth transitions between places and panoramas, a special effect for memories
+## Release notes (1.1)
+Version 1.1: the complete adventure!
+• Act 1 stays free; the rest unlocks with a single purchase
+• New panoramas and retouched artwork: every scene has its picture
+• Smooth transitions, a veil of their own for memories
 • Dialogue proofread from start to finish
-• Shop: clearer buying and selling, sell 1, 5 or all at once
-• Equipment tips suited to each class
+• Clearer shop, sell 1, 5 or all at once
 
 ## Release notes (1.0.2)
 Version 1.0.2: livelier battles!
