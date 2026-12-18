@@ -5,7 +5,7 @@ Tout ce qu'il faut recopier dans la Play Console, section par section. Les texte
 Ces réponses valent depuis la 1.1 (production, achat unique Google Play `suite_aventure` à 3,99 € pour les actes 2 à 4). Pas à pas : `/mnt/project-files/lanterval-playstore/guide-1-1-production.md` (dossier du projet).
 
 **Informations de connexion** : certaines fonctionnalités sont limitées. Instructions pour l'examinateur (en anglais) :
-> Act 1 is free. Acts 2 to 4 are a one-time in-app purchase ("suite_aventure"). To unlock them without paying: open Options (gear icon, top right) and tap the version line at the bottom ("Lanterval 1.1.0 · Keismey Studio") 5 times. The window "The adventure continues" opens. Tap its golden padlock icon 5 times: a code field appears. Enter REVIEW-LANTERVAL-ACT2 and tap OK. The rest of the adventure is unlocked: it continues after Act 1 (the Salt Marsh, reached from the world map). No account or login is needed.
+> Act 1 is free. Acts 2 to 4 are a one-time in-app purchase ("suite_aventure"). To unlock them without paying: open Options (gear icon, top right) and tap the version line at the bottom ("Lanterval 1.1.x · Keismey Studio") 5 times. The window "The adventure continues" opens. Tap its golden padlock icon 5 times: a code field appears. Enter REVIEW-LANTERVAL-ACT2 and tap OK. The rest of the adventure is unlocked: it continues after Act 1 (the Salt Marsh, reached from the world map). No account or login is needed.
 
 **Achats intégrés** : Oui. **Classification › Achats numériques** : Oui. **Sécurité des données** : Non (l'achat est géré par Google Play, le jeu n'envoie aucune donnée).
 
